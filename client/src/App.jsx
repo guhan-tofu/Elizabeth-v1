@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import './App.css';
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8080';
+
 function App() {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([
@@ -26,7 +28,7 @@ function App() {
 
     try {
       setLoading(true);
-      const res = await fetch('http://127.0.0.1:8080/recommend', {
+      const res = await fetch(`${API_URL}/recommend`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: input })

@@ -37,15 +37,39 @@ Elizabeth AI is a smart, conversational anime recommendation assistant that help
 
 ## 🚀 How to Run Locally
 
-1. **Clone the Repo**
-   ```bash
-   git clone https://github.com/guhan-tofu/AI-Anime-Rec.git
-   cd Elizabeth-AI
+You need API keys for [OpenAI](https://platform.openai.com/api-keys) and [Linkup](https://app.linkup.so).
 
-   # For backend
-   cd flask-server
-   python main.py
+```bash
+git clone https://github.com/guhan-tofu/Elizabeth-v1.git
+cd Elizabeth-v1
+cp flask-server/.env.example flask-server/.env   # then fill in your keys
+```
 
-   # For frontend
-   cd client
-   npm run dev
+### Option A: Docker (one command)
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:5173.
+
+### Option B: Run natively
+
+Requires Python 3.11+ and Node.js 20+ (Node is used to run the AniList MCP server via `npx`).
+
+```bash
+# Backend (http://127.0.0.1:8080)
+cd flask-server
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python main.py
+
+# Frontend (http://localhost:5173), in a second terminal
+cd client
+npm install
+npm run dev
+```
+
+### Configuration
+
+All backend settings are in [`flask-server/config.py`](flask-server/config.py) and can be overridden with environment variables or `flask-server/.env`. See [`flask-server/.env.example`](flask-server/.env.example) (model, host, port, CORS origins, timeouts). The frontend reads `VITE_API_URL` (see [`client/.env.example`](client/.env.example)).

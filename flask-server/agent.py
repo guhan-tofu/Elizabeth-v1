@@ -3,12 +3,12 @@ import asyncio
 import os 
 import shutil
 from agents import Agent, Runner, function_tool, set_default_openai_key, gen_trace_id, handoff
-from dotenv import load_dotenv
 import json
 import requests
 from linkup import LinkupClient
 from datetime import datetime
 from agents.extensions.handoff_prompt import RECOMMENDED_PROMPT_PREFIX
+from config import settings
 
 
 class AnimeChatBot:
@@ -22,15 +22,15 @@ class AnimeChatBot:
         self.user_preferences = {}
 
     def load_environment(self):
-        load_dotenv()
-        self.openai_key = os.getenv("OPENAI_API_KEY")
-        self.linkup_key = os.getenv("LINKUP_API_KEY")
+        self.openai_key = settings.openai_api_key.get_secret_value()
+        self.linkup_key = settings.linkup_api_key.get_secret_value()
+        set_default_openai_key(self.openai_key)
 
     def setup_clients(self):
         self.linkup_client = LinkupClient(api_key=self.linkup_key)
 
     def load_tags(self):
-        with open('tags.json', 'r') as file:
+        with open(settings.tags_path, 'r') as file:
             tags = json.load(file)
 
         self.all_tags = [
@@ -110,8 +110,11 @@ class AnimeChatBot:
             }
             """
             variables = {"id": id}
-            url = 'https://graphql.anilist.co'
-            response = requests.post(url, json={'query': query, 'variables': variables})
+            response = requests.post(
+                settings.anilist_url,
+                json={'query': query, 'variables': variables},
+                timeout=settings.http_timeout_seconds,
+            )
             return self.parse_anime_response(response.json())
 
         @function_tool
@@ -136,7 +139,7 @@ class AnimeChatBot:
 
         anime_anilist_agent = Agent(
             name="Anime Recommender",
-            model="gpt-4o-mini",
+            model=settings.model,
             instructions=(
                 "You are an intelligent anime recommendation agent.\n"
                 "Your job is to understand user preferences and use the available AniList tools to recommend relevant anime.\n"
@@ -200,7 +203,7 @@ class AnimeChatBot:
 
         web_search_agent = Agent(
             name="Web Search Agent",
-            model="gpt-4o-mini",
+            model=settings.model,
             instructions=( 
                 "You are a web search agent focused on anime recommendations.\n "
             "When given a user query, your job is to search the web using the `search_web` tool \n"
@@ -227,7 +230,7 @@ class AnimeChatBot:
 
         self.main_agent = Agent(
             name="Anime Recommender Main Agent",
-            model="gpt-4o-mini",
+            model=settings.model,
             instructions=RECOMMENDED_PROMPT_PREFIX + (
             "You are an anime recommendation orchestrator. "
             "You manage two specialized agents:\n"

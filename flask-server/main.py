@@ -3,12 +3,13 @@ from flask_cors import CORS
 import asyncio
 from agent import AnimeChatBot 
 from parse import parse_titles_and_fetch_details
+from config import settings
 
 
 
 
 app = Flask(__name__)
-cors = CORS(app, origins="*")
+cors = CORS(app, origins=settings.cors_origin_list)
 
 
 @app.route('/api/users', methods=['GET'])
@@ -49,4 +50,4 @@ def recommend():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, port=8080)
+    app.run(host=settings.host, port=settings.port, debug=settings.debug)

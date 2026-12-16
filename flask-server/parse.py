@@ -2,6 +2,8 @@ import re
 import requests
 import json
 
+from config import settings
+
 
 
 def parse_titles_and_fetch_details(text):
@@ -22,8 +24,11 @@ def parse_titles_and_fetch_details(text):
         }
         """
         variables = {"search": title}
-        url = "https://graphql.anilist.co"
-        response = requests.post(url, json={"query": query, "variables": variables})
+        response = requests.post(
+            settings.anilist_url,
+            json={"query": query, "variables": variables},
+            timeout=settings.http_timeout_seconds,
+        )
         
         if response.status_code == 200:
             data = response.json()
