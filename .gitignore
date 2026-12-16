@@ -20,3 +20,7 @@ dist/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Backend runtime data (session database)
+backend/data/
+.pytest_cache/

@@ -1,185 +1,160 @@
-import { useState, useRef, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import './App.css';
+import { useChat } from './useChat';
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8080';
+// A single stage. Elizabeth (the original PNG) holds up one sign:
+// the latest reply. A live HTML board is laid exactly over the sign painted in
+// the PNG, so her own hand and pole hold whatever the board says.
+// Earlier exchanges collect in a history column; clicking one raises that sign again.
 
-function App() {
-  const [input, setInput] = useState('');
-  const [messages, setMessages] = useState([
-    { sender: 'bot', text: '...' }
-  ]);
-  const [loading, setLoading] = useState(false);
-  const messagesEndRef = useRef(null);
+const MASCOT = '/elizabeth-mascot.png';
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
-
-  const sendMessage = async () => {
-    if (!input.trim()) return;
-
-    const userMessage = { sender: 'user', text: input };
-    setMessages([...messages, userMessage]);
-    setInput('');
-
-    try {
-      setLoading(true);
-      const res = await fetch(`${API_URL}/recommend`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: input })
-      });
-      const data = await res.json();
-      console.log(data.recommendation);
-      
-      // Check if data.recommendation is an object with anime data
-      if (typeof data.recommendation === 'object' && data.recommendation !== null && !Array.isArray(data.recommendation)) {
-        const botMessage = { sender: 'bot', recommendations: data.recommendation };
-        setMessages((prev) => [...prev, botMessage]);
-      } else {
-        // Fallback for text responses
-        const botMessage = { sender: 'bot', text: data.recommendation };
-        setMessages((prev) => [...prev, botMessage]);
-      }
-    } catch (error) {
-      setMessages((prev) => [...prev, { sender: 'bot', text: '❌ Sorry, I encountered an error. Please try again.' }]);
-      console.error(error);
-    } finally {
-      setLoading(false);
+function toTurns(messages) {
+  const turns = [];
+  let pendingUser = null;
+  for (const m of messages) {
+    if (m.sender === 'user') pendingUser = m.text;
+    else {
+      turns.push({ user: pendingUser, bot: m });
+      pendingUser = null;
     }
-  };
+  }
+  return { turns, pendingUser };
+}
 
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      sendMessage();
-    }
-  };
+function Cover({ rec }) {
+  return (
+    <a
+      className="b-cover"
+      href={rec.site_url ?? `https://anilist.co/anime/${rec.anilist_id}`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img
+        src={rec.cover_image ?? ''}
+        alt=""
+        onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
+      />
+      <span>{rec.title}</span>
+    </a>
+  );
+}
 
-  const AnimeCard = ({ title, animeId, imageUrl, description }) => {
+function Board({ bot, busyText }) {
+  if (busyText !== undefined) {
     return (
-      <div className="anime-card">
-        <div className="anime-image-container">
-          <a 
-            href={`https://anilist.co/anime/${animeId}`} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="anime-link"
-          >
-            <img 
-              src={imageUrl} 
-              alt={title}
-              className="anime-image"
-              onError={(e) => {
-                e.target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjE2MCIgdmlld0JveD0iMCAwIDEyMCAxNjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTYwIiBmaWxsPSIjM0EzQTM5Ii8+Cjx0ZXh0IHg9IjYwIiB5PSI4MCIgZmlsbD0iI0Y5Qzg0NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5ObyBJbWFnZTwvdGV4dD4KPC9zdmc+';
-              }}
-            />
-          </a>
-          <div className="anime-tooltip">
-            <div dangerouslySetInnerHTML={{ __html: description }} />
-          </div>
-        </div>
-        <h4 className="anime-title">{title}</h4>
+      <div className="b-board busy" role="status">
+        <p className="b-sign-text">{busyText}</p>
       </div>
     );
-  };
-
+  }
+  const long = (bot.text ?? '').length > 70;
   return (
-    <div className="chat-app">
-      {/* Header */}
-      <div className="chat-header">
-        <div className="header-content">
-          <div className="bot-avatar">
-            <img src="/Elizabeth_AI_in_Minimalist_Style-ai-brush-removebg-awqmls8c.png" alt="Anime Assistant" />
-          </div>
-          <h1>Elizabeth AI</h1>
-          <div className="status-indicator"></div>
+    <div className={`b-board${bot.error ? ' error' : ''}`}>
+      {bot.text && <p className={`b-sign-text${long ? ' long' : ''}`}>{bot.text}</p>}
+      {bot.recommendations?.length > 0 && (
+        <div className="b-covers">
+          {bot.recommendations.map((rec) => <Cover key={rec.anilist_id} rec={rec} />)}
         </div>
-      </div>
-
-      {/* Chat Messages */}
-      <div className="chat-messages">
-        {messages.map((msg, i) => (
-          <div key={i} className={`message-container ${msg.sender}`}>
-            <div className="message-avatar">
-              {msg.sender === 'bot' ? (
-                <img src="/caption-elizabeth-the-mysterious-comrade-of-gintama-m8b59ru86t9907h3.jpg" alt="Bot" />
-              ) : (
-                <img src="/_ (1).jpeg" alt="User" />
-              )}
-            </div>
-            <div className={`message-bubble ${msg.sender}`}>
-              {msg.text && msg.text}
-              {msg.recommendations && (
-                <div className="recommendations-container">
-                  
-                  <div className="anime-grid">
-                    {Object.entries(msg.recommendations).map(([title, details], index) => (
-                      <AnimeCard
-                        key={`${details[0]}-${index}`}
-                        title={title}
-                        animeId={details['id']}
-                        imageUrl={details['image']}
-                        description={details['description']}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-
-        {loading && (
-          <div className="message-container bot">
-            <div className="message-avatar">🤖</div>
-            <div className="message-bubble bot">
-              <div className="typing-indicator">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span className="typing-text">Thinking...</span>
-              </div>
-            </div>
-          </div>
-        )}
-        
-        <div ref={messagesEndRef} />
-      </div>
-
-      {/* Input Area */}
-      <div className="chat-input-container">
-        <div className="input-wrapper">
-          <textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyPress={handleKeyPress}
-            placeholder="Ask me about anime recommendations..."
-            disabled={loading}
-            rows={1}
-          />
-          <button
-            onClick={sendMessage}
-            disabled={loading || !input.trim()}
-            className="send-button"
-          >
-            {loading ? (
-              <div className="loading-spinner"></div>
-            ) : (
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                <path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            )}
-          </button>
-        </div>
-        <p className="input-hint">Press Enter to send, Shift + Enter for new line</p>
-      </div>
+      )}
     </div>
   );
 }
 
-export default App;
+export default function App() {
+  const { input, setInput, messages, loading, status, inputRef, sendMessage, startNewChat, handleKeyDown } = useChat();
+  const { turns, pendingUser } = useMemo(() => toTurns(messages), [messages]);
+  const [pinned, setPinned] = useState(null); // index of a past turn raised from history
+  const [historyOpen, setHistoryOpen] = useState(false);
+
+  // A new message always brings the stage back to the latest sign.
+  useEffect(() => { setPinned(null); }, [messages.length]);
+
+  const latest = turns.length - 1;
+  const shownIndex = loading ? null : (pinned ?? latest);
+  const shown = shownIndex === null ? null : turns[shownIndex];
+  const asked = loading ? pendingUser : shown?.user;
+  const past = turns.filter((t) => t.user); // the greeting has no question
+
+  const raise = (i) => {
+    setPinned(i === latest ? null : i);
+    setHistoryOpen(false);
+  };
+
+  return (
+    <div className="b-app">
+      <header className="b-header">
+        <span className="b-logo">Elizabeth AI</span>
+        <nav className="b-header-actions">
+          <button
+            className="b-history-toggle"
+            onClick={() => setHistoryOpen((v) => !v)}
+            aria-expanded={historyOpen}
+            aria-controls="b-history"
+          >
+            Earlier signs ({past.length})
+          </button>
+          <button className="b-button" onClick={startNewChat} disabled={loading}>New chat</button>
+        </nav>
+      </header>
+
+      <div className="b-body">
+        <aside id="b-history" className={`b-history${historyOpen ? ' open' : ''}`} aria-label="Earlier signs">
+          {past.length === 0 ? (
+            <p className="b-history-empty">Signs Elizabeth has held up will collect here.</p>
+          ) : (
+            <ol>
+              {turns.map((t, i) => t.user && (
+                <li key={i}>
+                  <button
+                    className={`b-history-item${i === shownIndex ? ' current' : ''}`}
+                    onClick={() => raise(i)}
+                    aria-current={i === shownIndex ? 'true' : undefined}
+                  >
+                    <span className="b-history-q">{t.user}</span>
+                    <span className="b-history-a">{t.bot.text}</span>
+                    {t.bot.recommendations?.length > 0 && (
+                      <span className="b-history-thumbs" aria-hidden="true">
+                        {t.bot.recommendations.map((r) => <img key={r.anilist_id} src={r.cover_image ?? ''} alt="" />)}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
+        </aside>
+
+        <main className="b-stage">
+          <div className="b-scene">
+            {asked && <p className="b-asked">{asked}</p>}
+            {pinned !== null && (
+              <button className="b-back" onClick={() => setPinned(null)}>Back to the latest sign</button>
+            )}
+            <div className="b-elizabeth">
+              <div className="b-board-slot" key={loading ? 'busy' : shownIndex} aria-live="polite">
+                {loading ? <Board busyText={status} /> : <Board bot={shown.bot} />}
+              </div>
+              <img className="b-mascot" src={MASCOT} alt="Elizabeth holding up a sign" />
+            </div>
+          </div>
+
+          <div className="b-composer">
+            <textarea
+              ref={inputRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="A show you loved, a genre, a vibe…"
+              aria-label="Message Elizabeth"
+              disabled={loading}
+              maxLength={500}
+              rows={1}
+            />
+            <button className="b-send" onClick={sendMessage} disabled={loading || !input.trim()}>Send</button>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,234 @@
+"""Async AniList GraphQL client.
+
+Batches lookups into single requests with GraphQL aliases (AniList rate-limits
+per request, ~90/min), retries on 429/5xx, and returns typed Candidates.
+"""
+import asyncio
+import json
+import logging
+from pathlib import Path
+
+import httpx
+
+from app.models import Candidate, Constraints
+from app.text import strip_html
+
+log = logging.getLogger(__name__)
+
+MEDIA_FIELDS = """
+  id
+  title { english romaji }
+  format episodes genres
+  tags { name rank isMediaSpoiler }
+  averageScore popularity
+  description(asHtml: false)
+  coverImage { large }
+  siteUrl isAdult
+  startDate { year month }
+  relations { edges { relationType node { type startDate { year month } } } }
+"""
+
+ALLOWED_FORMATS = ["TV", "TV_SHORT", "MOVIE", "ONA", "OVA", "SPECIAL"]
+
+FALLBACK_GENRES = [
+    "Action", "Adventure", "Comedy", "Drama", "Ecchi", "Fantasy", "Horror",
+    "Mahou Shoujo", "Mecha", "Music", "Mystery", "Psychological", "Romance",
+    "Sci-Fi", "Slice of Life", "Sports", "Supernatural", "Thriller",
+]
+
+
+class AniListError(Exception):
+    pass
+
+
+def _date_key(d: dict | None) -> int | None:
+    if not d or not d.get("year"):
+        return None
+    return d["year"] * 100 + (d.get("month") or 0)
+
+
+def is_sequel(media: dict) -> bool:
+    """True if this is a follow-up entry rather than a starting point.
+
+    - PARENT anime: side stories and franchise movies (e.g. K-ON! The Movie).
+    - PREQUEL anime that started earlier or the same month (e.g. Gintama:
+      THE VERY FINAL). A PREQUEL relation alone is not enough: Jujutsu Kaisen
+      lists the later-released JJK 0 movie as its prequel.
+    """
+    own = _date_key(media.get("startDate"))
+    for edge in (media.get("relations") or {}).get("edges") or []:
+        node = edge.get("node") or {}
+        if node.get("type") != "ANIME":
+            continue
+        if edge.get("relationType") == "PARENT":
+            return True
+        if edge.get("relationType") != "PREQUEL":
+            continue
+        pre = _date_key(node.get("startDate"))
+        if own is None or pre is None or pre <= own:
+            return True
+    return False
+
+
+def to_candidate(media: dict, source: str) -> Candidate:
+    title = media.get("title") or {}
+    tags = [
+        t["name"]
+        for t in sorted(media.get("tags") or [], key=lambda t: -(t.get("rank") or 0))
+        if not t.get("isMediaSpoiler")
+    ][:8]
+    return Candidate(
+        id=media["id"],
+        title=title.get("english") or title.get("romaji") or "Unknown title",
+        format=media.get("format"),
+        episodes=media.get("episodes"),
+        genres=media.get("genres") or [],
+        tags=tags,
+        average_score=media.get("averageScore"),
+        popularity=media.get("popularity"),
+        year=(media.get("startDate") or {}).get("year"),
+        description=strip_html(media.get("description"), max_len=600),
+        cover_image=(media.get("coverImage") or {}).get("large"),
+        site_url=media.get("siteUrl"),
+        is_adult=bool(media.get("isAdult")),
+        is_sequel=is_sequel(media),
+        sources=[source],
+    )
+
+
+def _gql_str(value: str) -> str:
+    """Safely embed a user/LLM string as a GraphQL string literal."""
+    return json.dumps(value)
+
+
+class AniListClient:
+    def __init__(self, http: httpx.AsyncClient, url: str, tags_path: Path | None = None):
+        self.http = http
+        self.url = url
+        self.tags: list[str] = []
+        self.genres: list[str] = list(FALLBACK_GENRES)
+        if tags_path:
+            data = json.loads(Path(tags_path).read_text())
+            self.tags = [
+                t["name"] for t in data["data"]["MediaTagCollection"] if not t.get("isAdult", False)
+            ]
+
+    async def load_genres(self) -> None:
+        try:
+            data = await self.query("query { GenreCollection }")
+            self.genres = [g for g in data["GenreCollection"] if g != "Hentai"]
+        except Exception as e:  # noqa: BLE001 - fallback list is fine
+            log.warning("Could not load AniList genres, using fallback list: %s", e)
+
+    async def query(self, query: str, variables: dict | None = None, retries: int = 2) -> dict:
+        for attempt in range(retries + 1):
+            try:
+                resp = await self.http.post(self.url, json={"query": query, "variables": variables or {}})
+            except httpx.TransportError as e:
+                if attempt == retries:
+                    raise AniListError(f"AniList unreachable: {e}") from e
+                await asyncio.sleep(1 + attempt)
+                continue
+            if resp.status_code == 429 or resp.status_code >= 500:
+                if attempt == retries:
+                    raise AniListError(f"AniList returned {resp.status_code}")
+                wait = float(resp.headers.get("Retry-After", 1 + attempt))
+                await asyncio.sleep(min(wait, 10))
+                continue
+            body = resp.json()
+            if body.get("data") is None:
+                raise AniListError(f"AniList error: {body.get('errors')}")
+            if body.get("errors"):
+                log.warning("AniList partial errors: %s", body["errors"])
+            return body["data"]
+        raise AniListError("unreachable")
+
+    async def resolve_titles(self, titles: list[str], source: str) -> list[Candidate]:
+        """Map free-text titles to real AniList entries (one request for all)."""
+        titles = [t for t in dict.fromkeys(t.strip() for t in titles) if t][:12]
+        if not titles:
+            return []
+        parts = [
+            f"t{i}: Page(perPage: 1) {{ media(search: {_gql_str(t)}, type: ANIME, sort: SEARCH_MATCH) {{ {MEDIA_FIELDS} }} }}"
+            for i, t in enumerate(titles)
+        ]
+        data = await self.query("query {" + "\n".join(parts) + "}")
+        out = []
+        for i in range(len(titles)):
+            media = (data.get(f"t{i}") or {}).get("media") or []
+            if media:
+                out.append(to_candidate(media[0], source))
+        return out
+
+    async def similar_to(self, titles: list[str]) -> tuple[list[Candidate], list[Candidate]]:
+        """Resolve reference titles and fetch AniList's community recommendations for each.
+
+        Returns (reference_entries, recommended_candidates).
+        """
+        titles = [t for t in dict.fromkeys(t.strip() for t in titles) if t][:5]
+        if not titles:
+            return [], []
+        parts = [
+            f"""r{i}: Page(perPage: 1) {{ media(search: {_gql_str(t)}, type: ANIME, sort: SEARCH_MATCH) {{
+                {MEDIA_FIELDS}
+                recommendations(perPage: 15, sort: [RATING_DESC]) {{
+                  nodes {{ rating mediaRecommendation {{ {MEDIA_FIELDS} }} }}
+                }}
+            }} }}"""
+            for i, t in enumerate(titles)
+        ]
+        data = await self.query("query {" + "\n".join(parts) + "}")
+        refs, recs = [], []
+        for i in range(len(titles)):
+            media = (data.get(f"r{i}") or {}).get("media") or []
+            if not media:
+                continue
+            ref = media[0]
+            refs.append(to_candidate(ref, "reference"))
+            ref_title = refs[-1].title
+            for node in (ref.get("recommendations") or {}).get("nodes") or []:
+                rec = node.get("mediaRecommendation")
+                if rec and (node.get("rating") or 0) > 0:
+                    recs.append(to_candidate(rec, f"similar to {ref_title}"))
+        return refs, recs
+
+    async def search(self, genres: list[str], tags: list[str], c: Constraints) -> list[Candidate]:
+        """Filtered discovery search. AniList's genre_in/tag_in require ALL values,
+        so we run a strict and a relaxed variant in one aliased request."""
+        if not genres and not tags:
+            return []
+        filters = ["type: ANIME", "isAdult: false"]
+        if c.max_episodes:
+            filters.append(f"episodes_lesser: {c.max_episodes + 1}")
+        if c.min_episodes:
+            filters.append(f"episodes_greater: {c.min_episodes - 1}")
+        if c.year_from:
+            filters.append(f"startDate_greater: {c.year_from * 10000}")
+        if c.year_to:
+            filters.append(f"startDate_lesser: {(c.year_to + 1) * 10000}")
+        formats = [f for f in c.formats if f in ALLOWED_FORMATS] or ["TV", "MOVIE", "ONA", "OVA"]
+        filters.append(f"format_in: [{', '.join(formats)}]")
+        base = ", ".join(filters)
+
+        variants: dict[str, str] = {}
+        g = f"genre_in: {json.dumps(genres)}" if genres else ""
+        if genres and tags:
+            variants["strict"] = f"{g}, tag_in: {json.dumps(tags[:2])}"
+            variants["genres"] = g
+            variants["tags"] = f"tag_in: {json.dumps(tags[:1])}"
+        elif genres:
+            variants["genres"] = g
+        else:
+            variants["strict"] = f"tag_in: {json.dumps(tags[:2])}"
+            variants["tags"] = f"tag_in: {json.dumps(tags[:1])}"
+
+        parts = [
+            f"{name}: Page(perPage: 15) {{ media({base}, {extra}, sort: [SCORE_DESC, POPULARITY_DESC], popularity_greater: 5000) {{ {MEDIA_FIELDS} }} }}"
+            for name, extra in variants.items()
+        ]
+        data = await self.query("query {" + "\n".join(parts) + "}")
+        out = []
+        for name in variants:
+            for media in (data.get(name) or {}).get("media") or []:
+                out.append(to_candidate(media, f"search:{name}"))
+        return out

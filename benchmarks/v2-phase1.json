@@ -1,0 +1,468 @@
+{
+  "summary": {
+    "label": "v2-phase1",
+    "n": 6,
+    "errors": 0,
+    "median_s": 6.619999999999999,
+    "p90_s": 7.18,
+    "max_s": 8.19
+  },
+  "results": [
+    {
+      "query": "anime like Cowboy Bebop",
+      "ok": true,
+      "seconds": 6.56,
+      "response": {
+        "mode": "recommend",
+        "message": "Here are some great picks that capture the spirit of Cowboy Bebop! Enjoy these adventures!",
+        "recommendations": [
+          {
+            "anilist_id": 205,
+            "title": "Samurai Champloo",
+            "score": 9,
+            "reason": "Combines action and a unique character dynamic with a stylish soundtrack, much like Cowboy Bebop.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx205-7tHVFu6dPBm9.png",
+            "description": "Let's break it down. Mugen's a reckless sword-slinger with a style that's more b-boy than Shaolin. He's got a nasty streak that makes people want to stick a knife in his throat. Then there's Jin, a deadbeat ronin who speaks softly but carries a big blade. He runs game old-school style, but he can make your blood spray with the quickness. When these roughnecks bring the ruckus, it ain't good for anybody, especially them. Enter Fuu, the ditzy waitress who springs her new friends from a deadly jam. All she wants in return is help solving a riddle from her past. She and the boys are tracking the…",
+            "site_url": "https://anilist.co/anime/205",
+            "year": 2004,
+            "episodes": 26,
+            "format": "TV",
+            "genres": [
+              "Action",
+              "Adventure",
+              "Comedy"
+            ]
+          },
+          {
+            "anilist_id": 889,
+            "title": "Black Lagoon",
+            "score": 8,
+            "reason": "Features an ensemble cast in criminal underworlds, resonating with the themes of Cowboy Bebop.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx889-4S7N2ciq2cwA.png",
+            "description": "Okajima Rokuro is a Japanese businessman in a town full of Japanese businessmen. His normal day consists of social drinking with clients and being kicked around by his bosses. He finally gets a break though, as he's sent by his company to the tropical seas of Eastern China to deliver a disc. But his boat gets hijacked by a band of mercenaries hired to retrieve the disc. Rock (as he is newly dubbed by his captors) catches the interest of the only female merc Revy as she thinks he's worth a ransom, taking him hostage. However, the disc that was stolen has a terrible secret that's unknown to…",
+            "site_url": "https://anilist.co/anime/889",
+            "year": 2006,
+            "episodes": 12,
+            "format": "TV",
+            "genres": [
+              "Action",
+              "Adventure",
+              "Drama",
+              "Thriller"
+            ]
+          },
+          {
+            "anilist_id": 2251,
+            "title": "Baccano!",
+            "score": 7,
+            "reason": "Offers an intricate story with a colorful cast and a stylish presentation reminiscent of Cowboy Bebop.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx2251-tTQoWxVy4472.jpg",
+            "description": "During the early 1930s in Chicago, the transcontinental train, Flying Pussyfoot, is starting its legendary journey that will leave a trail of blood all over the country. At the same time in New York, the ambitious scientist Szilard and his unwilling aide Ennis, are looking for missing bottles of the immortality elixir. In addition, a war between the mafia groups is getting worse. On board the Advena Avis, in 1711, alchemists are about to learn the price of immortality.\n\nBased on the award winning light novels of the same name, this anime adaptation follows several events that initially seem…",
+            "site_url": "https://anilist.co/anime/2251",
+            "year": 2007,
+            "episodes": 13,
+            "format": "TV",
+            "genres": [
+              "Action",
+              "Mystery",
+              "Supernatural"
+            ]
+          }
+        ],
+        "meta": {
+          "timings_ms": {
+            "understand": 2610,
+            "retrieve": 605,
+            "filter": 3,
+            "rank": 3333,
+            "total": 6553
+          },
+          "sources": {
+            "similar": 15,
+            "search": 0,
+            "suggested": 5,
+            "web": 0,
+            "matched_genres": "",
+            "matched_tags": ""
+          },
+          "candidates_retrieved": 20,
+          "candidates_after_filter": 15,
+          "session_id": "85f449cf-5ba2-49c2-9f36-79118d47dea3"
+        }
+      }
+    },
+    {
+      "query": "best fantasy romance anime",
+      "ok": true,
+      "seconds": 6.68,
+      "response": {
+        "mode": "recommend",
+        "message": "I have some fantastic fantasy romance anime recommendations for you! Here are my top picks:",
+        "recommendations": [
+          {
+            "anilist_id": 21355,
+            "title": "Re:ZERO -Starting Life in Another World-",
+            "score": 8,
+            "reason": "It masterfully blends fantasy elements with a deep romantic plot in an alternate world.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21355-wRVUrGxpvIQQ.jpg",
+            "description": "In the story, Subaru Natsuki is an ordinary high school student who is lost in an alternate world, where he is rescued by a beautiful, silver-haired girl. He stays near her to return the favor, but the destiny she is burdened with is more than Subaru can imagine. Enemies attack one by one, and both of them are killed. He then finds out he has the power to rewind death, back to the time he first came to this world. But only he remembers what has happened since.\n\n(Source: Anime News Network)\n\nNotes:\n\n- The first episode aired with a runtime of ~50 minutes as opposed to the standard 25 minute…",
+            "site_url": "https://anilist.co/anime/21355",
+            "year": 2016,
+            "episodes": 25,
+            "format": "TV",
+            "genres": [
+              "Action",
+              "Adventure",
+              "Drama",
+              "Fantasy",
+              "Psychological",
+              "Romance",
+              "Thriller"
+            ]
+          },
+          {
+            "anilist_id": 431,
+            "title": "Howl‘s Moving Castle",
+            "score": 8,
+            "reason": "This enchanting film combines a rich fantasy universe with a beautiful love story.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx431-o8Lj3XkjHm2k.jpg",
+            "description": "Sophie, a quiet girl working in a hat shop, finds her life thrown into turmoil when she is literally swept off her feet by a handsome but mysterious wizard named Howl. The vain and vengeful Witch of the Waste, jealous of their friendship, puts a spell on Sophie. In a life-changing adventure, Sophie climbs aboard Howl's magnificent flying castle and enters a magical world on a quest to break the spell.\n\n(Source: Disney)",
+            "site_url": "https://anilist.co/anime/431",
+            "year": 2004,
+            "episodes": 1,
+            "format": "MOVIE",
+            "genres": [
+              "Adventure",
+              "Drama",
+              "Fantasy",
+              "Romance"
+            ]
+          },
+          {
+            "anilist_id": 14713,
+            "title": "Kamisama Kiss",
+            "score": 7,
+            "reason": "It features a charming mix of gods and romance in a whimsical fantasy setting.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx14713-RyZ7bA7CdvGw.jpg",
+            "description": "Nanami Momozono is alone and homeless after her dad skips town to evade his gambling debts and the debt collectors kick her out of her apartment. So when a man she's just saved from a dog offers her his home, she jumps at the opportunity. But it turns out that his place is a shrine, and Nanami has unwittingly taken over his job as a local deity!\n\nNanami has all kinda of new responsibilities she doesn't understand, dangers she's unaware of, and a cranky ex-familiar who's... actually pretty hot. What's a new-fledged godling to do?\n\n(Source: VIZ Media)",
+            "site_url": "https://anilist.co/anime/14713",
+            "year": 2012,
+            "episodes": 13,
+            "format": "TV",
+            "genres": [
+              "Comedy",
+              "Fantasy",
+              "Romance",
+              "Supernatural"
+            ]
+          }
+        ],
+        "meta": {
+          "timings_ms": {
+            "understand": 3087,
+            "retrieve": 914,
+            "filter": 2,
+            "rank": 2667,
+            "total": 6674
+          },
+          "sources": {
+            "similar": 0,
+            "search": 15,
+            "suggested": 8,
+            "web": 0,
+            "matched_genres": "Fantasy, Romance",
+            "matched_tags": ""
+          },
+          "candidates_retrieved": 23,
+          "candidates_after_filter": 12,
+          "session_id": "bab7e7d4-e05f-45ad-95e3-b84f92650d15"
+        }
+      }
+    },
+    {
+      "query": "short comedy anime under 13 episodes",
+      "ok": true,
+      "seconds": 5.21,
+      "response": {
+        "mode": "recommend",
+        "message": "Here are some short comedy anime suggestions that fit your request!",
+        "recommendations": [
+          {
+            "anilist_id": 130003,
+            "title": "BOCCHI THE ROCK!",
+            "score": 8,
+            "reason": "Features humor centered around an introverted girl navigating band life, perfect for a lighthearted watch.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx130003-HTDmeL4RGeJ4.png",
+            "description": "Hitori Gotou, “Bocchi-chan,” is a girl who’s so introverted and shy around people that she’d always start her conversations with “Ah...”\n\nDuring her middle school years, she started playing the guitar, wanting to join a band because she thought it could be an opportunity for even someone shy like her to also shine. But because she had no friends, she ended up practicing guitar for six hours every day all by herself. After becoming a skilled guitar player, she uploaded videos of herself playing the guitar to the internet under the name “Guitar Hero” and fantasized about performing at her…",
+            "site_url": "https://anilist.co/anime/130003",
+            "year": 2022,
+            "episodes": 12,
+            "format": "TV",
+            "genres": [
+              "Comedy",
+              "Music",
+              "Slice of Life"
+            ]
+          }
+        ],
+        "meta": {
+          "timings_ms": {
+            "understand": 2402,
+            "retrieve": 584,
+            "filter": 2,
+            "rank": 2220,
+            "total": 5211
+          },
+          "sources": {
+            "similar": 0,
+            "search": 15,
+            "suggested": 0,
+            "web": 0,
+            "matched_genres": "Comedy",
+            "matched_tags": ""
+          },
+          "candidates_retrieved": 15,
+          "candidates_after_filter": 1,
+          "session_id": "0f7dfc01-1f5e-4fb1-9df0-d9d4ff645240"
+        }
+      }
+    },
+    {
+      "query": "anime with frogs that run a tea shop",
+      "ok": true,
+      "seconds": 8.19,
+      "response": {
+        "mode": "recommend",
+        "message": "Here are some delightful picks featuring frogs and a tea shop element!",
+        "recommendations": [
+          {
+            "anilist_id": 100727,
+            "title": "Yotsuiro Biyori",
+            "score": 8,
+            "reason": "Features a cozy tea shop run by warm-hearted characters, perfect for your request.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b100727-GYoFpP6jtjT6.jpg",
+            "description": "Four men—Gure, Sui, Tokitaka, and Tsubaki—each help run a Japanese tea shop together called Rokuhoudou. When one visits the shop, they are greeted warmly, is served tea, and are often helped with any problems they may have.\n\n(Source: Anime's Website)",
+            "site_url": "https://anilist.co/anime/100727",
+            "year": 2018,
+            "episodes": 12,
+            "format": "TV",
+            "genres": [
+              "Comedy",
+              "Slice of Life"
+            ]
+          },
+          {
+            "anilist_id": 2074,
+            "title": "Kero Kero Chime",
+            "score": 6,
+            "reason": "Includes frog references in a whimsical adventure, though not a tea shop per se.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/2074.jpg",
+            "description": "Aoi, a regular boy, is cused with a spell that turns him into a frog whenever he gets wet. He is sent to another world with a frog kingdom to find the princess to undo the spell. When he finds out that she doesn't know how to lift the curse, they set out to find the spell that will. Along the way they meet many interesting creatures, come accross many dangers, and make many new friends.\n\n(Source: Anime News Network)",
+            "site_url": "https://anilist.co/anime/2074",
+            "year": 1997,
+            "episodes": 30,
+            "format": "TV",
+            "genres": [
+              "Adventure",
+              "Comedy",
+              "Fantasy"
+            ]
+          }
+        ],
+        "meta": {
+          "timings_ms": {
+            "understand": 2582,
+            "retrieve": 3003,
+            "filter": 2,
+            "rank": 2591,
+            "total": 8182
+          },
+          "sources": {
+            "similar": 0,
+            "search": 30,
+            "suggested": 0,
+            "web": 5,
+            "matched_genres": "",
+            "matched_tags": "Animals"
+          },
+          "candidates_retrieved": 35,
+          "candidates_after_filter": 12,
+          "session_id": "48ceb6b4-1a4a-4c46-84db-e3f30ddaaac6"
+        }
+      }
+    },
+    {
+      "query": "dark psychological thriller anime from the 2010s",
+      "ok": true,
+      "seconds": 6.43,
+      "response": {
+        "mode": "recommend",
+        "message": "Here are some dark psychological thrillers from the 2010s that you might enjoy!",
+        "recommendations": [
+          {
+            "anilist_id": 101759,
+            "title": "The Promised Neverland",
+            "score": 9,
+            "reason": "The Promised Neverland features a gripping tale of survival and dark secrets in an orphanage.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101759-8UR7r9MNVpz2.jpg",
+            "description": "Emma, Norman and Ray are the brightest kids at the Grace Field House orphanage. And under the care of the woman they refer to as “Mom,” all the kids have enjoyed a comfortable life. Good food, clean clothes and the perfect environment to learn—what more could an orphan ask for? One day, though, Emma and Norman uncover the dark truth of the outside world they are forbidden from seeing.\n\n(Source: VIZ Media)",
+            "site_url": "https://anilist.co/anime/101759",
+            "year": 2019,
+            "episodes": 12,
+            "format": "TV",
+            "genres": [
+              "Drama",
+              "Fantasy",
+              "Horror",
+              "Mystery",
+              "Psychological",
+              "Thriller"
+            ]
+          },
+          {
+            "anilist_id": 21234,
+            "title": "ERASED",
+            "score": 8,
+            "reason": "ERASED involves time travel to prevent horrific events, delivering a psychological and thrilling experience.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21234-XmqW39aQ9o7O.jpg",
+            "description": "When tragedy is about to strike, Satoru Fujinuma finds himself sent back several minutes before the accident occurs. The detached, 29-year-old manga artist has taken advantage of this powerful yet mysterious phenomenon, which he calls \"Revival,\" to save many lives.\n\nHowever, when he is wrongfully accused of murdering someone close to him, Satoru is sent back to the past once again, but this time to 1988, 18 years in the past. Soon, he realizes that the murder may be connected to the abduction and killing of one of his classmates, the solitary and mysterious Kayo Hinazuki, that took place…",
+            "site_url": "https://anilist.co/anime/21234",
+            "year": 2016,
+            "episodes": 12,
+            "format": "TV",
+            "genres": [
+              "Drama",
+              "Mystery",
+              "Psychological",
+              "Supernatural",
+              "Thriller"
+            ]
+          },
+          {
+            "anilist_id": 13601,
+            "title": "PSYCHO-PASS",
+            "score": 7,
+            "reason": "PSYCHO-PASS explores a dystopian society's psychological conflict over morality and justice, fitting your request perfectly.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx13601-i42VFuHpqEOJ.jpg",
+            "description": "Justice, and the enforcement of it, has changed. In the 22nd century, Japan enforces the Sibyl System, an objective means of determining the threat level of each citizen by examining their mental state for signs of criminal intent, known as their Psycho-Pass. Inspectors uphold the law by subjugating, often with lethal force, anyone harboring the slightest ill-will; alongside them are Enforcers, jaded Inspectors that have become latent criminals, granted relative freedom in exchange for carrying out the Inspectors' dirty work.\n\nInto this world steps Akane Tsunemori, a young woman with an…",
+            "site_url": "https://anilist.co/anime/13601",
+            "year": 2012,
+            "episodes": 22,
+            "format": "TV",
+            "genres": [
+              "Action",
+              "Psychological",
+              "Sci-Fi",
+              "Thriller"
+            ]
+          }
+        ],
+        "meta": {
+          "timings_ms": {
+            "understand": 2200,
+            "retrieve": 467,
+            "filter": 2,
+            "rank": 3753,
+            "total": 6426
+          },
+          "sources": {
+            "similar": 0,
+            "search": 15,
+            "suggested": 0,
+            "web": 0,
+            "matched_genres": "Psychological, Thriller",
+            "matched_tags": ""
+          },
+          "candidates_retrieved": 15,
+          "candidates_after_filter": 10,
+          "session_id": "024c49dc-0d87-46b7-ab33-30e457b1805e"
+        }
+      }
+    },
+    {
+      "query": "something cozy and slice of life to relax with",
+      "ok": true,
+      "seconds": 7.18,
+      "response": {
+        "mode": "recommend",
+        "message": "Here are some cozy slice-of-life recommendations to help you relax!",
+        "recommendations": [
+          {
+            "anilist_id": 130003,
+            "title": "BOCCHI THE ROCK!",
+            "score": 8,
+            "reason": "Follows the heartwarming journey of introverted girls bonding over music in a delightful slice-of-life setting.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx130003-HTDmeL4RGeJ4.png",
+            "description": "Hitori Gotou, “Bocchi-chan,” is a girl who’s so introverted and shy around people that she’d always start her conversations with “Ah...”\n\nDuring her middle school years, she started playing the guitar, wanting to join a band because she thought it could be an opportunity for even someone shy like her to also shine. But because she had no friends, she ended up practicing guitar for six hours every day all by herself. After becoming a skilled guitar player, she uploaded videos of herself playing the guitar to the internet under the name “Guitar Hero” and fantasized about performing at her…",
+            "site_url": "https://anilist.co/anime/130003",
+            "year": 2022,
+            "episodes": 12,
+            "format": "TV",
+            "genres": [
+              "Comedy",
+              "Music",
+              "Slice of Life"
+            ]
+          },
+          {
+            "anilist_id": 457,
+            "title": "MUSHI-SHI",
+            "score": 7,
+            "reason": "Episodic tales of connection with nature and the supernatural create a calming, philosophical atmosphere.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx457-l6cTtNgI9Bi6.png",
+            "description": "Neither good nor evil, they are life in its purest form. Vulgar and strange, they have inspired fear in humans since the dawn of time and have, over the ages, come to be known as \"mushi.\" The stories of the Mushi and the people they affect are all linked together by a traveling Mushi-shi, or \"Mushi Master,\" who seeks rare Mushi sightings and uses his shaman-like knowledge of Mushi to help the affected people.\n\nWhat are the Mushi and what do they want?\n\n(Source: Funimation)",
+            "site_url": "https://anilist.co/anime/457",
+            "year": 2005,
+            "episodes": 26,
+            "format": "TV",
+            "genres": [
+              "Adventure",
+              "Fantasy",
+              "Mystery",
+              "Psychological",
+              "Slice of Life",
+              "Supernatural"
+            ]
+          },
+          {
+            "anilist_id": 181444,
+            "title": "The Fragrant Flower Blooms With Dignity",
+            "score": 6,
+            "reason": "A lighthearted blend of comedy and drama in a school environment offers a gentle, cozy experience.",
+            "cover_image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181444-Ut9DDUZdfHwg.jpg",
+            "description": "Chidori High is a boys’ school that takes in the dregs of society with the lowest grades. Next door stands Kikyo Girls’ High, where the wealthy, high-class families send their precious daughters. Chidori second-year Rintarou, who has a fierce face but a gentle heart, is helping at his family’s patisserie when he meets a girl named Kaoruko. The two hit it off right away…but this blissful peace is quickly disturbed when Rintarou discovers that Kaoruko is actually a student at Kikyo. Worse, she doesn’t seem to realize what a huge problem this really is! Will these two be able to forge a path…",
+            "site_url": "https://anilist.co/anime/181444",
+            "year": 2025,
+            "episodes": 13,
+            "format": "TV",
+            "genres": [
+              "Comedy",
+              "Drama",
+              "Romance"
+            ]
+          }
+        ],
+        "meta": {
+          "timings_ms": {
+            "understand": 2485,
+            "retrieve": 910,
+            "filter": 2,
+            "rank": 3779,
+            "total": 7181
+          },
+          "sources": {
+            "similar": 0,
+            "search": 45,
+            "suggested": 0,
+            "web": 0,
+            "matched_genres": "Slice of Life",
+            "matched_tags": "Iyashikei"
+          },
+          "candidates_retrieved": 45,
+          "candidates_after_filter": 7,
+          "session_id": "91733b2b-ca29-4780-abde-d7595b8a75ee"
+        }
+      }
+    }
+  ]
+}

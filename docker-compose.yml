@@ -1,11 +1,13 @@
 services:
   backend:
-    build: ./flask-server
-    env_file: ./flask-server/.env
+    build: ./backend
+    env_file: ./backend/.env
     environment:
       CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
     ports:
       - "8080:8080"
+    volumes:
+      - sessions:/app/data
 
   frontend:
     build: ./client
@@ -16,3 +18,6 @@ services:
       - "5173:5173"
     depends_on:
       - backend
+
+volumes:
+  sessions:
