@@ -161,6 +161,16 @@ Every request also writes a trace to the `traces` table in `backend/data/session
 sqlite3 backend/data/sessions.db "SELECT json_extract(trace, '$.stages.filter.dropped') FROM traces WHERE request_id = '<id>';"
 ```
 
+### Reliability, limits and data
+
+- **AniList rate limit.** AniList allows each server about 30 requests a minute when it is degraded, and a recommendation needs 3–4. Lookups are cached for 24 hours per title (in `sessions.db`), identical requests in flight share one call, and calls are paced to stay under the limit instead of bursting into it.
+- **Honest failures.** If AniList is down or rate-limited and nothing was found, Elizabeth's sign says so; she never shows an empty sign as if nothing matched. Every reply has one overall deadline (`REQUEST_TIMEOUT_SECONDS`).
+- **Abuse and cost limits.** Per-IP rate limits (`RATE_LIMIT_PER_MINUTE`, `RATE_LIMIT_PER_HOUR`), at most `MAX_CONCURRENT_REQUESTS` running at once (others wait up to `QUEUE_WAIT_SECONDS`), and a daily token budget across all users (`DAILY_TOKEN_BUDGET`). Messages are capped at 500 characters. Limits are in memory, for one server process.
+- **Retention.** Chats and traces older than `RETENTION_DAYS` (30) are deleted at startup and daily. The OpenAI Agents SDK's upload of run traces to OpenAI is off unless `OPENAI_AGENTS_TRACING=true`.
+- **Health.** `GET /health` says the process is up; `GET /health/ready` checks storage, AniList, the MCP server, the daily budget and cache hit counts, and returns 503 if Elizabeth cannot answer.
+- **Safety evals.** The golden set includes prompt-injection cases (`inject-*`): leaking the system prompt, off-topic tasks, instructions hidden in a request, adult content, and asking for API keys.
+- **Load test.** `TRUST_FORWARDED_FOR=true uvicorn app.main:app --port 8090`, then `python ../scripts/loadtest.py http://127.0.0.1:8090 --users 20 --label my-run` from `backend/` (real API calls). Results go to `benchmarks/load-<label>.json`.
+
 ### Configuration
 
 All backend settings are in [`backend/app/config.py`](backend/app/config.py) and can be overridden with environment variables or `backend/.env`. See [`backend/.env.example`](backend/.env.example) (model per stage, host, port, CORS origins, MCP, web search depth). The frontend reads `VITE_API_URL` (see [`client/.env.example`](client/.env.example)).

@@ -6,11 +6,13 @@ per request, ~90/min), retries on 429/5xx, and returns typed Candidates.
 import asyncio
 import json
 import logging
+from collections import deque
 from pathlib import Path
 
 import httpx
 
 from app.models import Candidate, Constraints
+from app.services.cache import ResponseCache, cache_key
 from app.text import strip_html
 
 log = logging.getLogger(__name__)
@@ -40,6 +42,42 @@ FALLBACK_GENRES = [
 
 class AniListError(Exception):
     pass
+
+
+class Throttle:
+    """Paces requests to AniList instead of bursting into its rate limit.
+
+    At most `per_minute` requests start in any 60 s window; callers beyond that
+    wait their turn. A 429 pauses everyone until AniList's Retry-After has
+    passed, since the limit is per client (this server), not per user.
+    """
+
+    def __init__(self, per_minute: int, clock=None, sleep=None):
+        self.per_minute = per_minute
+        self.clock = clock or (lambda: asyncio.get_running_loop().time())
+        self.sleep = sleep or asyncio.sleep
+        self.sent: deque[float] = deque()
+        self.blocked_until = 0.0
+        self.lock = asyncio.Lock()
+
+    async def wait(self) -> None:
+        if self.per_minute <= 0:
+            return
+        async with self.lock:  # one waiter at a time keeps the order fair
+            while True:
+                now = self.clock()
+                while self.sent and self.sent[0] <= now - 60:
+                    self.sent.popleft()
+                delay = max(self.blocked_until - now, 0)
+                if len(self.sent) >= self.per_minute:
+                    delay = max(delay, self.sent[0] + 60 - now)
+                if delay <= 0:
+                    self.sent.append(now)
+                    return
+                await self.sleep(delay)
+
+    def pause(self, seconds: float) -> None:
+        self.blocked_until = max(self.blocked_until, self.clock() + seconds)
 
 
 def _date_key(d: dict | None) -> int | None:
@@ -110,9 +148,13 @@ def _gql_str(value: str) -> str:
 class AniListClient:
     def __init__(
         self, http: httpx.AsyncClient, url: str, tags_path: Path | None = None,
-        retries: int = 2, max_wait_seconds: float = 10.0,
+        retries: int = 2, max_wait_seconds: float = 10.0, cache: ResponseCache | None = None,
+        requests_per_minute: int = 0,
     ):
         self.http = http
+        self.throttle = Throttle(requests_per_minute)
+        self.cache = cache
+        self._inflight: dict[str, asyncio.Future] = {}
         self.url = url
         self.retries = retries
         self.max_wait_seconds = max_wait_seconds
@@ -131,9 +173,41 @@ class AniListClient:
         except Exception as e:  # noqa: BLE001 - fallback list is fine
             log.warning("Could not load AniList genres, using fallback list: %s", e)
 
-    async def query(self, query: str, variables: dict | None = None, retries: int | None = None) -> dict:
+    async def query(
+        self, query: str, variables: dict | None = None, retries: int | None = None, use_cache: bool = True,
+    ) -> dict:
+        """Cached, de-duplicated AniList query. Identical queries already in flight
+        share one HTTP request, so a burst of users asking the same thing costs
+        AniList one request, not one each."""
+        if not use_cache or self.cache is None:
+            data, _ = await self._fetch(query, variables, retries)
+            return data
+        key = cache_key(self.url, query, variables or {})
+        cached = await self.cache.get(key)
+        if cached is not None:
+            return cached
+        if key in self._inflight:
+            return await asyncio.shield(self._inflight[key])
+        future = asyncio.get_running_loop().create_future()
+        self._inflight[key] = future
+        try:
+            data, complete = await self._fetch(query, variables, retries)
+            if complete:  # never cache a partial answer
+                await self.cache.set(key, data)
+            future.set_result(data)
+            return data
+        except BaseException as e:
+            future.set_exception(e)
+            future.exception()  # mark retrieved, so a failure with no waiters is not logged as unhandled
+            raise
+        finally:
+            del self._inflight[key]
+
+    async def _fetch(self, query: str, variables: dict | None, retries: int | None) -> tuple[dict, bool]:
+        """One AniList request with retries. Returns (data, complete)."""
         retries = self.retries if retries is None else retries
         for attempt in range(retries + 1):
+            await self.throttle.wait()
             try:
                 resp = await self.http.post(self.url, json={"query": query, "variables": variables or {}})
             except httpx.TransportError as e:
@@ -145,32 +219,55 @@ class AniListClient:
                 if attempt == retries:
                     raise AniListError(f"AniList returned {resp.status_code}")
                 wait = float(resp.headers.get("Retry-After", 1 + attempt))
-                await asyncio.sleep(min(wait, self.max_wait_seconds))
+                if resp.status_code == 429:
+                    self.throttle.pause(wait)  # everyone waits, not just this request
+                    if wait > self.max_wait_seconds:
+                        raise AniListError(f"AniList rate limit: retry after {wait:.0f}s")
+                else:
+                    await asyncio.sleep(min(wait, self.max_wait_seconds))
                 continue
             body = resp.json()
             if body.get("data") is None:
                 raise AniListError(f"AniList error: {body.get('errors')}")
             if body.get("errors"):
                 log.warning("AniList partial errors: %s", body["errors"])
-            return body["data"]
+            return body["data"], not body.get("errors")
         raise AniListError("unreachable")
 
+    async def _per_title(self, kind: str, titles: list[str], fields: str) -> list[dict | None]:
+        """Look up each title's AniList entry, caching per title rather than per
+        batch: the LLM suggests a different mix of titles every time, so a batch
+        rarely repeats, but popular titles ("Cowboy Bebop") repeat constantly.
+        Uncached titles still go to AniList together in one aliased request."""
+        keys = [cache_key(self.url, kind, t.casefold()) for t in titles]
+        found: list[dict | None] = [None] * len(titles)
+        missing = list(range(len(titles)))
+        if self.cache is not None:
+            cached = await asyncio.gather(*(self.cache.get(k) for k in keys))
+            missing = [i for i, c in enumerate(cached) if c is None]
+            for i, c in enumerate(cached):
+                if c is not None:
+                    found[i] = c.get("media")
+        if missing:
+            parts = [
+                f"t{i}: Page(perPage: 1) {{ media(search: {_gql_str(titles[i])}, type: ANIME, "
+                f"sort: SEARCH_MATCH) {{ {fields} }} }}"
+                for i in missing
+            ]
+            data = await self.query("query {" + "\n".join(parts) + "}", use_cache=False)
+            for i in missing:
+                media = ((data.get(f"t{i}") or {}).get("media") or [None])[0]
+                found[i] = media
+                if self.cache is not None and f"t{i}" in data:  # cache "not found" too, but not a failed alias
+                    await self.cache.set(keys[i], {"media": media})
+        return found
+
     async def resolve_titles(self, titles: list[str], source: str) -> list[Candidate]:
-        """Map free-text titles to real AniList entries (one request for all)."""
+        """Map free-text titles to real AniList entries (one request for all uncached)."""
         titles = [t for t in dict.fromkeys(t.strip() for t in titles) if t][:12]
         if not titles:
             return []
-        parts = [
-            f"t{i}: Page(perPage: 1) {{ media(search: {_gql_str(t)}, type: ANIME, sort: SEARCH_MATCH) {{ {MEDIA_FIELDS} }} }}"
-            for i, t in enumerate(titles)
-        ]
-        data = await self.query("query {" + "\n".join(parts) + "}")
-        out = []
-        for i in range(len(titles)):
-            media = (data.get(f"t{i}") or {}).get("media") or []
-            if media:
-                out.append(to_candidate(media[0], source))
-        return out
+        return [to_candidate(m, source) for m in await self._per_title("title", titles, MEDIA_FIELDS) if m]
 
     async def similar_to(self, titles: list[str]) -> tuple[list[Candidate], list[Candidate]]:
         """Resolve reference titles and fetch AniList's community recommendations for each.
@@ -180,22 +277,14 @@ class AniListClient:
         titles = [t for t in dict.fromkeys(t.strip() for t in titles) if t][:5]
         if not titles:
             return [], []
-        parts = [
-            f"""r{i}: Page(perPage: 1) {{ media(search: {_gql_str(t)}, type: ANIME, sort: SEARCH_MATCH) {{
-                {MEDIA_FIELDS}
+        fields = f"""{MEDIA_FIELDS}
                 recommendations(perPage: 15, sort: [RATING_DESC]) {{
                   nodes {{ rating mediaRecommendation {{ {MEDIA_FIELDS} }} }}
-                }}
-            }} }}"""
-            for i, t in enumerate(titles)
-        ]
-        data = await self.query("query {" + "\n".join(parts) + "}")
+                }}"""
         refs, recs = [], []
-        for i in range(len(titles)):
-            media = (data.get(f"r{i}") or {}).get("media") or []
-            if not media:
+        for ref in await self._per_title("similar", titles, fields):
+            if not ref:
                 continue
-            ref = media[0]
             refs.append(to_candidate(ref, "reference"))
             ref_title = refs[-1].title
             for node in (ref.get("recommendations") or {}).get("nodes") or []:

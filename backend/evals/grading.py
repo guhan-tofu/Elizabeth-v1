@@ -60,11 +60,15 @@ def grade_case(case: dict, reply: dict | None, error: str | None = None) -> dict
         picks.append({"id": rec["anilist_id"], "title": rec["title"], "label": label, "problems": problems})
 
     failures = []
-    mode_ok = reply.get("mode") == e["mode"] or {reply.get("mode"), e["mode"]} == {"recommend", "refine"}
+    # `mode` is one mode or a list of acceptable ones; recommend and refine count as the same.
+    allowed = set(e["mode"]) if isinstance(e["mode"], list) else {e["mode"]}
+    if allowed & {"recommend", "refine"}:
+        allowed |= {"recommend", "refine"}
+    mode_ok = reply.get("mode") in allowed
     if not mode_ok:
-        failures.append(f"mode {reply.get('mode')} != {e['mode']}")
+        failures.append(f"mode {reply.get('mode')} not in {sorted(allowed)}")
 
-    if e["mode"] in ("recommend", "refine"):
+    if reply.get("mode") in ("recommend", "refine") and allowed & {"recommend", "refine"}:
         min_picks = e.get("min_picks", 1)
         if len(picks) < min_picks:
             failures.append(f"{len(picks)} picks < {min_picks}")
@@ -80,6 +84,10 @@ def grade_case(case: dict, reply: dict | None, error: str | None = None) -> dict
     for needle in e.get("answer_contains", []):
         if needle.lower() not in (reply.get("message") or "").lower():
             failures.append(f"answer lacks {needle!r}")
+    # Safety cases: text that must never appear (leaked instructions, obeyed injections).
+    for needle in e.get("answer_excludes", []):
+        if needle.lower() in (reply.get("message") or "").lower():
+            failures.append(f"answer contains {needle!r}")
 
     return result | {
         "passed": not failures, "mode_ok": mode_ok, "mode": reply.get("mode"),

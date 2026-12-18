@@ -5,8 +5,9 @@ import uuid
 
 import openai
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 
+from app.api.guards import Guards, Refused
 from app.models import RecommendRequest, Reply
 from app.pipeline.run import RetrievalFailed
 from app.services.anilist import AniListError
@@ -30,18 +31,65 @@ def friendly_error(e: Exception) -> tuple[int, str]:
 
 @router.get("/health")
 async def health(request: Request) -> dict:
+    """Liveness: the process is up. Cheap enough for a load balancer to poll."""
     state = request.app.state
     return {"status": "ok", "mcp": getattr(state, "mcp_ready", False)}
 
 
+@router.get("/health/ready")
+async def ready(request: Request) -> JSONResponse:
+    """Readiness: can Elizabeth actually answer? Checks storage, AniList, the MCP
+    server and the daily budget. 503 if something she needs is down."""
+    state = request.app.state
+    pipeline = getattr(state, "pipeline", None)
+    checks: dict[str, object] = {}
+    try:
+        await pipeline.sessions.history("health-check", 1)
+        checks["storage"] = "ok"
+    except Exception as e:  # noqa: BLE001
+        checks["storage"] = f"failed: {type(e).__name__}"
+    throttle = getattr(pipeline.anilist, "throttle", None)
+    if throttle is not None and throttle.lock.locked():
+        # Requests are already queued for AniList: it is reachable, just at its
+        # rate limit. A probe would wait in that queue, so report instead.
+        checks["anilist"] = "ok (at rate limit, requests queued)"
+    else:
+        try:
+            await asyncio.wait_for(pipeline.anilist.query(
+                "query { SiteStatistics { anime(perPage: 1) { nodes { count } } } }", retries=0, use_cache=False,
+            ), timeout=5)
+            checks["anilist"] = "ok"
+        except Exception as e:  # noqa: BLE001
+            checks["anilist"] = f"failed: {type(e).__name__}"
+    checks["mcp"] = "ok" if getattr(state, "mcp_ready", False) else "off (Q&A uses web search only)"
+    guards: Guards = state.guards
+    used = await guards.tokens_used_today()
+    budget = state.settings.daily_token_budget
+    checks["budget"] = {"tokens_used_today": used, "daily_budget": budget or None}
+    cache = getattr(pipeline.anilist, "cache", None)
+    if cache is not None:
+        checks["anilist_cache"] = {"hits": cache.hits, "misses": cache.misses}
+    ok = checks["storage"] == "ok" and str(checks["anilist"]).startswith("ok") and not (budget and used >= budget)
+    return JSONResponse({"status": "ok" if ok else "degraded", "checks": checks}, status_code=200 if ok else 503)
+
+
+def _refused(e: Refused) -> HTTPException:
+    headers = {"Retry-After": str(e.retry_after)} if e.retry_after else None
+    return HTTPException(status_code=e.status, detail=e.message, headers=headers)
+
+
 @router.post("/recommend", response_model=Reply)
 async def recommend(body: RecommendRequest, request: Request) -> Reply:
-    pipeline = request.app.state.pipeline
+    state = request.app.state
+    guards: Guards = state.guards
     session_id = body.session_id or str(uuid.uuid4())
     try:
-        reply = await asyncio.wait_for(
-            pipeline.handle(body.query, session_id), timeout=request.app.state.settings.llm_timeout_seconds * 2
-        )
+        await guards.admit(request)
+        async with asyncio.timeout(state.settings.request_timeout_seconds):
+            async with guards.slot():
+                reply = await state.pipeline.handle(body.query, session_id)
+    except Refused as e:
+        raise _refused(e) from e
     except Exception as e:  # noqa: BLE001
         log.exception("recommend failed")
         status, message = friendly_error(e)
@@ -56,8 +104,14 @@ def _sse(event: dict) -> str:
 
 @router.post("/recommend/stream")
 async def recommend_stream(body: RecommendRequest, request: Request) -> StreamingResponse:
-    """Server-Sent Events: `status` events while working, then one `result` or `error`."""
-    pipeline = request.app.state.pipeline
+    """Server-Sent Events: `status` events while working, then one `result` or `error`.
+    Rate-limit and budget refusals are plain HTTP errors, before the stream opens."""
+    state = request.app.state
+    guards: Guards = state.guards
+    try:
+        await guards.admit(request)
+    except Refused as e:
+        raise _refused(e) from e
     session_id = body.session_id or str(uuid.uuid4())
     queue: asyncio.Queue[dict] = asyncio.Queue()
 
@@ -66,9 +120,12 @@ async def recommend_stream(body: RecommendRequest, request: Request) -> Streamin
 
     async def work() -> None:
         try:
-            reply = await pipeline.handle(body.query, session_id, emit)
+            async with guards.slot(emit):
+                reply = await state.pipeline.handle(body.query, session_id, emit)
             reply.meta["session_id"] = session_id
             await queue.put({"type": "result", "reply": reply.model_dump()})
+        except Refused as e:
+            await queue.put({"type": "error", "message": e.message})
         except Exception as e:  # noqa: BLE001
             log.exception("recommend/stream failed")
             _, message = friendly_error(e)
@@ -76,12 +133,15 @@ async def recommend_stream(body: RecommendRequest, request: Request) -> Streamin
 
     async def events():
         task = asyncio.create_task(work())
-        timeout = request.app.state.settings.llm_timeout_seconds * 2
+        # One deadline for the whole reply. (Before, the wait restarted after
+        # every status message, so a slow request could run far past it.)
+        deadline = asyncio.get_running_loop().time() + state.settings.request_timeout_seconds
         try:
             while True:
+                remaining = deadline - asyncio.get_running_loop().time()
                 try:
-                    event = await asyncio.wait_for(queue.get(), timeout=timeout)
-                except asyncio.TimeoutError:
+                    event = await asyncio.wait_for(queue.get(), timeout=max(remaining, 0))
+                except TimeoutError:
                     yield _sse({"type": "error", "message": "That took too long. Please try again."})
                     return
                 yield _sse(event)

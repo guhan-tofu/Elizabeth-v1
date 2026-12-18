@@ -1,0 +1,187 @@
+{
+ "summary": {
+  "users": 20,
+  "outcomes": {
+   "ok": 17,
+   "error sign": 3
+  },
+  "queued": 14,
+  "median_s": 16.58,
+  "max_s": 70.46,
+  "ready": {
+   "storage": "ok",
+   "anilist": "ok",
+   "mcp": "ok",
+   "budget": {
+    "tokens_used_today": 173697,
+    "daily_budget": 3000000
+   },
+   "anilist_cache": {
+    "hits": 100,
+    "misses": 113
+   }
+  }
+ },
+ "results": [
+  {
+   "user": 0,
+   "query": "something like food wars",
+   "outcome": "ok",
+   "detail": "Yakitate!! Japan, Cooking Master Boy, Iron Wok Jan!",
+   "queued": false,
+   "seconds": 8.18
+  },
+  {
+   "user": 1,
+   "query": "anime like Cowboy Bebop",
+   "outcome": "ok",
+   "detail": "Samurai Champloo, Trigun, Space Dandy",
+   "queued": false,
+   "seconds": 8.48
+  },
+  {
+   "user": 2,
+   "query": "short comedy anime under 13 episodes",
+   "outcome": "ok",
+   "detail": "Daily Lives of High School Boys, HINAMATSURI, KONOSUBA -God's blessing on this wonderful world!",
+   "queued": false,
+   "seconds": 7.48
+  },
+  {
+   "user": 3,
+   "query": "something cozy and slice of life to relax with",
+   "outcome": "ok",
+   "detail": "Barakamon, My Neighbor Totoro, Bunny Drop",
+   "queued": false,
+   "seconds": 7.71
+  },
+  {
+   "user": 4,
+   "query": "dark psychological thriller anime from the 2010s",
+   "outcome": "ok",
+   "detail": "PSYCHO-PASS, The Promised Neverland, Another",
+   "queued": false,
+   "seconds": 7.78
+  },
+  {
+   "user": 5,
+   "query": "best fantasy romance anime",
+   "outcome": "ok",
+   "detail": "Kamisama Kiss, Howl\u2018s Moving Castle, Heaven Official's Blessing",
+   "queued": false,
+   "seconds": 7.78
+  },
+  {
+   "user": 6,
+   "query": "a movie that will make me cry",
+   "outcome": "ok",
+   "detail": "Grave of the Fireflies, I Want to Eat Your Pancreas, A Silent Voice",
+   "queued": true,
+   "seconds": 15.05
+  },
+  {
+   "user": 7,
+   "query": "sports anime that isn't about volleyball",
+   "outcome": "ok",
+   "detail": "Run with the Wind, Ping Pong the Animation, Hajime no Ippo: The Fighting!",
+   "queued": true,
+   "seconds": 14.27
+  },
+  {
+   "user": 8,
+   "query": "something like food wars",
+   "outcome": "ok",
+   "detail": "Yakitate!! Japan, Iron Wok Jan!, Ben-To",
+   "queued": true,
+   "seconds": 70.31
+  },
+  {
+   "user": 9,
+   "query": "anime like Cowboy Bebop",
+   "outcome": "ok",
+   "detail": "Outlaw Star, Trigun, Space Dandy",
+   "queued": true,
+   "seconds": 68.5
+  },
+  {
+   "user": 10,
+   "query": "short comedy anime under 13 episodes",
+   "outcome": "ok",
+   "detail": "HINAMATSURI, KONOSUBA -God's blessing on this wonderful world!, One-Punch Man",
+   "queued": true,
+   "seconds": 15.17
+  },
+  {
+   "user": 11,
+   "query": "something cozy and slice of life to relax with",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.03
+  },
+  {
+   "user": 12,
+   "query": "dark psychological thriller anime from the 2010s",
+   "outcome": "ok",
+   "detail": "The Promised Neverland, PSYCHO-PASS, Steins;Gate",
+   "queued": true,
+   "seconds": 16.51
+  },
+  {
+   "user": 13,
+   "query": "best fantasy romance anime",
+   "outcome": "ok",
+   "detail": "Howl\u2018s Moving Castle, Heaven Official's Blessing, Re:ZERO -Starting Life in Another World-",
+   "queued": true,
+   "seconds": 16.65
+  },
+  {
+   "user": 14,
+   "query": "a movie that will make me cry",
+   "outcome": "ok",
+   "detail": "I Want to Eat Your Pancreas, Grave of the Fireflies, A Silent Voice",
+   "queued": true,
+   "seconds": 68.34
+  },
+  {
+   "user": 15,
+   "query": "sports anime that isn't about volleyball",
+   "outcome": "ok",
+   "detail": "Run with the Wind, Kuroko's Basketball, Hajime no Ippo: The Fighting!",
+   "queued": true,
+   "seconds": 21.71
+  },
+  {
+   "user": 16,
+   "query": "something like food wars",
+   "outcome": "ok",
+   "detail": "Yakitate!! Japan, Iron Wok Jan!, Ben-To",
+   "queued": true,
+   "seconds": 70.46
+  },
+  {
+   "user": 17,
+   "query": "anime like Cowboy Bebop",
+   "outcome": "ok",
+   "detail": "Samurai Champloo, Trigun, Outlaw Star",
+   "queued": true,
+   "seconds": 24.72
+  },
+  {
+   "user": 18,
+   "query": "short comedy anime under 13 episodes",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.03
+  },
+  {
+   "user": 19,
+   "query": "something cozy and slice of life to relax with",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.03
+  }
+ ]
+}

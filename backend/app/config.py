@@ -33,6 +33,10 @@ class Settings(BaseSettings):
     anilist_retries: int = 2
     anilist_max_wait_seconds: float = 10.0
     llm_timeout_seconds: float = 60.0
+    # AniList data barely changes; caching it is what keeps us under AniList's rate limit.
+    anilist_cache_ttl_hours: float = 24.0
+    # Stay under AniList's per-client limit (30/min when degraded, 90 normally) by pacing, not bursting.
+    anilist_requests_per_minute: int = 28
 
     # Q&A agent uses the AniList MCP server; the recommend pipeline does not need it.
     enable_mcp: bool = True
@@ -42,6 +46,17 @@ class Settings(BaseSettings):
     web_search_depth: str = "fast"
     sessions_db_path: Path = BASE_DIR / "data" / "sessions.db"
     tags_path: Path = BASE_DIR / "app" / "data" / "tags.json"
+
+    # Phase 3 guardrails. 0 turns a limit off.
+    request_timeout_seconds: float = 120.0   # hard cap on one reply, streaming included
+    rate_limit_per_minute: int = 8           # per client IP
+    rate_limit_per_hour: int = 60
+    max_concurrent_requests: int = 6         # more wait in line, up to queue_wait_seconds
+    queue_wait_seconds: float = 20.0
+    daily_token_budget: int = 3_000_000      # all users together; resets at midnight UTC
+    trust_forwarded_for: bool = False        # set True only behind a proxy you control
+    retention_days: int = 30                 # chats and traces older than this are deleted
+    openai_agents_tracing: bool = False      # the Agents SDK uploads run traces to OpenAI if on
 
     max_candidates: int = 40
     history_turns: int = 3

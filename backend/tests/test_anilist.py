@@ -101,3 +101,38 @@ def test_series_is_not_a_sequel_of_a_tie_in_movie():
     prev_season = {"relationType": "PREQUEL", "node": {"type": "ANIME", "format": "TV", "startDate": {"year": 2010, "month": 1}}}
     assert is_sequel(media(2, format="TV", relations={"edges": [prev_season]}))
     assert is_sequel(media(3, format="MOVIE", relations={"edges": [prev_season]}))
+
+
+def test_throttle_paces_requests_and_pauses_everyone_after_a_429():
+    from app.services.anilist import Throttle
+    now, slept = [0.0], []
+
+    async def fake_sleep(d):
+        slept.append(d)
+        now[0] += d
+
+    t = Throttle(per_minute=2, clock=lambda: now[0], sleep=fake_sleep)
+
+    async def go():
+        await t.wait()
+        await t.wait()
+        await t.wait()          # third in a minute waits for the first to age out
+        t.pause(30)             # AniList said Retry-After: 30
+        await t.wait()
+    asyncio.run(go())
+    assert slept[0] == 60 and slept[-1] >= 30
+
+
+def test_rate_limit_longer_than_max_wait_fails_fast():
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(429, headers={"Retry-After": "30"})
+    c = client(handler)
+    try:
+        run(c.query("q"))
+        raise AssertionError("expected AniListError")
+    except Exception as e:  # noqa: BLE001
+        assert "rate limit" in str(e)
+    assert len(calls) == 1 and c.throttle.blocked_until > 0

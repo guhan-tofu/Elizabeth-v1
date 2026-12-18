@@ -5,13 +5,14 @@ import shlex
 from contextlib import AsyncExitStack
 
 import httpx
-from agents import set_default_openai_client
+from agents import set_default_openai_client, set_tracing_disabled
 from openai import AsyncOpenAI
 
 from app.agents.qa import QAAgent, build_mcp_server
 from app.config import Settings
 from app.pipeline.run import Pipeline
 from app.services.anilist import AniListClient
+from app.services.cache import ResponseCache
 from app.services.llm import LLM
 from app.services.websearch import WebSearch
 from app.sessions import SessionStore
@@ -27,9 +28,15 @@ async def build_pipeline(s: Settings, stack: AsyncExitStack) -> tuple[Pipeline, 
         api_key=s.openai_api_key.get_secret_value(), timeout=s.llm_timeout_seconds, max_retries=2
     )
     set_default_openai_client(openai_client)
+    # The Agents SDK uploads every agent run (user questions included) to OpenAI's
+    # trace dashboard unless told not to. Our own traces stay in our database.
+    set_tracing_disabled(not s.openai_agents_tracing)
 
+    cache = ResponseCache(s.sessions_db_path, ttl_seconds=s.anilist_cache_ttl_hours * 3600)
+    await cache.init()
     anilist = AniListClient(
-        http, s.anilist_url, s.tags_path, retries=s.anilist_retries, max_wait_seconds=s.anilist_max_wait_seconds
+        http, s.anilist_url, s.tags_path, retries=s.anilist_retries, max_wait_seconds=s.anilist_max_wait_seconds,
+        cache=cache, requests_per_minute=s.anilist_requests_per_minute,
     )
     await anilist.load_genres()
     web = WebSearch(s.linkup_api_key.get_secret_value(), depth=s.web_search_depth)

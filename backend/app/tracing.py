@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS traces (
     trace TEXT NOT NULL          -- JSON of Trace
 );
 CREATE INDEX IF NOT EXISTS idx_traces_session ON traces(session_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_traces_created ON traces(created_at);
 """
 
 
@@ -111,3 +112,22 @@ class TraceStore:
 
     async def get(self, request_id: str) -> dict | None:
         return await asyncio.to_thread(self._get, request_id)
+
+    def _tokens_since(self, since: float) -> int:
+        with sqlite3.connect(self.path) as db:
+            (total,) = db.execute(
+                "SELECT COALESCE(SUM(COALESCE(input_tokens, 0) + COALESCE(output_tokens, 0)), 0) "
+                "FROM traces WHERE created_at >= ?", (since,)
+            ).fetchone()
+        return int(total)
+
+    async def tokens_since(self, since: float) -> int:
+        """Tokens used by all requests since a Unix time (for the daily budget)."""
+        return await asyncio.to_thread(self._tokens_since, since)
+
+    def _delete_before(self, cutoff: float) -> int:
+        with sqlite3.connect(self.path) as db:
+            return db.execute("DELETE FROM traces WHERE created_at < ?", (cutoff,)).rowcount
+
+    async def delete_before(self, cutoff: float) -> int:
+        return await asyncio.to_thread(self._delete_before, cutoff)

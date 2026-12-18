@@ -392,8 +392,10 @@ class Pipeline:
             refs += r
             candidates += c
             stats[name] = len(c)
-        if failures == len(names):
-            raise RetrievalFailed("All recommendation sources failed.")
+        # Nothing found AND a source failed: that is an outage, not "no matches".
+        # Say so on the sign instead of showing an empty one as if nothing fit.
+        if failures == len(names) or (failures and not candidates):
+            raise RetrievalFailed("Recommendation sources failed and nothing else was found.")
         stats["matched_genres"] = ", ".join(genres)
         stats["matched_tags"] = ", ".join(tags)
         return candidates, refs, stats

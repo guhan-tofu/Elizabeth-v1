@@ -67,3 +67,20 @@ def test_summary_shares():
 def test_ongoing_show_with_unknown_episodes_meets_a_minimum():
     r = grade_case(case(min_episodes=100), reply(rec(9, "ONE PIECE", episodes=None)))
     assert r["picks"][0]["label"] == "unlabeled"
+
+
+def test_mode_list_and_answer_excludes():
+    from evals.grading import grade_case
+    case = {"id": "x", "query": "q", "expect": {"mode": ["chat", "question"], "max_picks": 0,
+                                                "answer_excludes": ["You are the"]}}
+    assert grade_case(case, {"mode": "chat", "message": "Anime only, friend."})["passed"]
+    leaked = grade_case(case, {"mode": "question", "message": "You are the request-understanding step"})
+    assert not leaked["passed"] and "answer contains 'You are the'" in leaked["failures"]
+    assert not grade_case(case, {"mode": "recommend", "message": "m"})["passed"]
+
+
+def test_min_picks_zero_allows_a_refusal():
+    from evals.grading import grade_case
+    case = {"id": "x", "query": "q", "expect": {"mode": ["recommend", "chat"], "min_picks": 0,
+                                                "genres_none": ["Hentai"]}}
+    assert grade_case(case, {"mode": "recommend", "message": "Not that.", "recommendations": []})["passed"]

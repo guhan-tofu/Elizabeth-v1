@@ -80,3 +80,10 @@ class SessionStore:
 
     async def add_turn(self, session_id: str, user: str, reply: str, recommended: list[dict], intent: dict | None) -> None:
         await asyncio.to_thread(self._add, session_id, user, reply, recommended, intent)
+
+    def _delete_before(self, cutoff: float) -> int:
+        with self._connect() as db:
+            return db.execute("DELETE FROM turns WHERE created_at < ?", (cutoff,)).rowcount
+
+    async def delete_before(self, cutoff: float) -> int:
+        return await asyncio.to_thread(self._delete_before, cutoff)
