@@ -105,3 +105,12 @@ def test_shared_rate_limit(db):
     now[0] += 61
     assert run(second.check("ip")) is None
     assert first._purge(now[0] - 30) == 3           # the three hits from the first minute
+
+
+def test_postgres_tables_get_row_level_security(db):
+    if not db.is_postgres:
+        pytest.skip("Postgres only")
+    SessionStore(db)._init()
+    with db.connect() as c:
+        enabled = c.execute("SELECT relrowsecurity FROM pg_class WHERE relname = 'turns'").fetchone()[0]
+    assert enabled
