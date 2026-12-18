@@ -4,7 +4,7 @@
     ② retrieve   (code, parallel: AniList similar / search / LLM suggestions / web)
     ③ filter     (code: constraints, exclusions, sequels, already shown)
     ④ rank       (LLM → picks, may only reference candidate IDs)
-    ⑤ validate   (code: IDs must be in the candidate set, else retry once)
+    ⑤ validate   (code: IDs must be in the candidate set; invented IDs or no picks → retry once)
 
 Only ① and ④ are LLM calls (plus a small title-extraction call when web search
 runs), so cost and latency are predictable, and every stage can be evaluated
@@ -140,6 +140,17 @@ def resolve_exclusions(wanted: list[str], excluded: list[str]) -> list[str]:
     volleyball" the model sometimes excludes Sports itself (volleyball is not a
     genre), which used to filter out every candidate."""
     return [g for g in excluded if g not in wanted]
+
+
+def rank_retry_reason(cleaned: RankResult, invalid: list[int], pool: list[Candidate]) -> str | None:
+    """Why the ranker gets one more try, or None. An empty sign is the worst
+    outcome: if the pool has candidates (all already filtered for the user's
+    hard constraints), an answer with no picks is retried like invented IDs."""
+    if invalid:
+        return "invalid ids"
+    if not cleaned.picks and pool:
+        return "no picks"
+    return None
 
 
 # ---------- ⑤ validate (pure function, unit-tested) ----------
@@ -401,20 +412,28 @@ class Pipeline:
             model=self.s.model_rank, instructions=_prompt("rank"), input=base_input, schema=RankResult,
         )
         cleaned, invalid = validate_picks(result, ids)
+        retry_reason = rank_retry_reason(cleaned, invalid, pool)
         trace = current_trace.get()
         if trace is not None:
             trace.record("rank", pool_size=len(pool), raw_picks=[p.model_dump() for p in result.picks],
-                         invalid_ids=invalid, retried=bool(invalid))
-        if invalid:
-            log.warning("ranker returned unknown ids %s; retrying once", invalid)
-            retry_input = base_input + (
-                f"\n\nYour previous answer used ids that are NOT in the candidate list: {invalid}. "
-                "Choose only from the candidate ids above."
-            )
+                         invalid_ids=invalid, retried=retry_reason is not None, retry_reason=retry_reason)
+        if retry_reason is not None:
+            log.warning("ranker retry (%s); invalid ids %s", retry_reason, invalid)
+            if retry_reason == "invalid ids":
+                nudge = (f"Your previous answer used ids that are NOT in the candidate list: {invalid}. "
+                         "Choose only from the candidate ids above.")
+            else:
+                nudge = ("Your previous answer had no picks, but every candidate above already passed the "
+                         "user's hard filters. Pick the 1-3 closest candidates anyway; use `message` to say "
+                         "they are the nearest matches.")
             result = await self.llm.parse(
-                model=self.s.model_rank, instructions=_prompt("rank"), input=retry_input, schema=RankResult,
+                model=self.s.model_rank, instructions=_prompt("rank"),
+                input=f"{base_input}\n\n{nudge}", schema=RankResult,
             )
-            cleaned, _ = validate_picks(result, ids)
+            retried, _ = validate_picks(result, ids)
+            # Never trade a partly valid answer for an empty one.
+            if retried.picks or not cleaned.picks:
+                cleaned = retried
             if trace is not None:
                 trace.record("rank", retry_picks=[p.model_dump() for p in result.picks])
         if trace is not None:
