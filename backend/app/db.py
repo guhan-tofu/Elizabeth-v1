@@ -9,6 +9,7 @@ Stores write SQL once, with `?` placeholders and SQL both databases accept
 (ON CONFLICT upserts, DOUBLE PRECISION times). The few differences are here.
 Calls are blocking; stores run them in a worker thread, as before.
 """
+import re
 import sqlite3
 from contextlib import closing, contextmanager
 from pathlib import Path
@@ -32,7 +33,9 @@ class Database:
             from psycopg_pool import ConnectionPool
 
             # Small and lazy: a function instance handles a few requests at a time,
-            # and Neon's pooled endpoint multiplexes connections across instances.
+            # and the host's pooler (Supabase port 6543, Neon "-pooler") multiplexes
+            # connections across instances. Poolers in transaction mode can't keep
+            # prepared statements, hence prepare_threshold=None.
             self._pool = ConnectionPool(self.target, min_size=0, max_size=8, open=True,
                                         kwargs={"autocommit": False, "prepare_threshold": None})
         return self._pool
@@ -49,11 +52,20 @@ class Database:
                 yield _Conn(raw, postgres=False)
 
     def script(self, sql: str) -> None:
-        """Run several `;`-separated statements, e.g. a schema of CREATE ... IF NOT EXISTS."""
+        """Run several `;`-separated statements, e.g. a schema of CREATE ... IF NOT EXISTS.
+
+        On Postgres every table it creates gets row-level security switched on.
+        Hosts such as Supabase publish tables in the public schema through a web
+        API anyone can call with the project's public key; with RLS on and no
+        policies, that API sees nothing. The backend connects as the tables'
+        owner, which RLS doesn't restrict."""
+        statements = [s.strip() for s in sql.split(";") if s.strip()]
+        if self.is_postgres:
+            tables = re.findall(r"CREATE TABLE IF NOT EXISTS (\w+)", sql, flags=re.IGNORECASE)
+            statements += [f"ALTER TABLE {t} ENABLE ROW LEVEL SECURITY" for t in tables]
         with self.connect() as db:
-            for statement in (s.strip() for s in sql.split(";")):
-                if statement:
-                    db.execute(statement)
+            for statement in statements:
+                db.execute(statement)
 
     def close(self) -> None:
         if self._pool is not None:
