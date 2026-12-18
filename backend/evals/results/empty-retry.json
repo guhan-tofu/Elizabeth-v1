@@ -1,0 +1,1049 @@
+{
+  "label": "empty-retry",
+  "summary": {
+    "cases": 12,
+    "passed": 12,
+    "pass_rate": 1.0,
+    "errors": 0,
+    "mode_accuracy": 1.0,
+    "recommend_cases": 12,
+    "hit_rate": 1.0,
+    "empty_rate": 0.0,
+    "picks": 32,
+    "good_share": 0.781,
+    "bad_share": 0.0,
+    "violation_share": 0.0,
+    "unlabeled_share": 0.219,
+    "median_latency_s": 12.465,
+    "p90_latency_s": 34.7,
+    "mean_tokens": 3827
+  },
+  "results": [
+    {
+      "id": "short-comedy",
+      "query": "short comedy anime under 13 episodes",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Big laughs, twelve episodes or fewer.",
+      "picks": [
+        {
+          "id": 21202,
+          "title": "KONOSUBA -God's blessing on this wonderful world!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 100077,
+          "title": "HINAMATSURI",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 101921,
+          "title": "Kaguya-sama: Love is War",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 13.15,
+      "tokens": 2922,
+      "request_id": "634a67500483440ab3673cf5b1d0935e",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Comedy"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Aggretsuko",
+            "Hinamatsuri",
+            "One Punch Man",
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "Kaguya-sama: Love Is War",
+            "Kono Healer, Mendokusai"
+          ],
+          "constraints": {
+            "max_episodes": 13,
+            "min_episodes": 1,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "TV"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Comedy",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 6,
+        "good_retrieved": [
+          "Kaguya-sama: Love is War",
+          "BOCCHI THE ROCK!",
+          "HINAMATSURI",
+          "KONOSUBA -God's blessing on this wonderful world!"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "BOCCHI THE ROCK!"
+        ],
+        "good_never_retrieved": 13
+      }
+    },
+    {
+      "id": "sports-not-volleyball",
+      "query": "sports anime but not volleyball",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Table tennis, basketball, and boxing. No volleyball!",
+      "picks": [
+        {
+          "id": 20607,
+          "title": "Ping Pong the Animation",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 11771,
+          "title": "Kuroko's Basketball",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 263,
+          "title": "Hajime no Ippo: The Fighting!",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 7.38,
+      "tokens": 3364,
+      "request_id": "763cdc7b77ac4f5b95622296aca665b8",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Sports"
+          ],
+          "excluded_genres": [
+            "Sports"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Haikyuu!!",
+            "Kuroko's Basketball",
+            "Yuri on Ice",
+            "Free!",
+            "Chihayafuru",
+            "Megalo Box"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Sports",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 9,
+        "good_retrieved": [
+          "Kuroko's Basketball",
+          "Ping Pong the Animation",
+          "Hajime no Ippo: The Fighting!",
+          "Free! -Iwatobi Swim Club-",
+          "Chihayafuru",
+          "Megalobox"
+        ],
+        "good_dropped": {
+          "Megalobox": "sequel"
+        },
+        "good_in_pool_not_picked": [
+          "Free! -Iwatobi Swim Club-",
+          "Chihayafuru"
+        ],
+        "good_never_retrieved": 13
+      }
+    },
+    {
+      "id": "isekai-not-op",
+      "query": "an isekai where the main character isn't overpowered",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "New worlds, no easy wins.",
+      "picks": [
+        {
+          "id": 144092,
+          "title": "Handyman Saitou in Another World",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 108268,
+          "title": "Ascendance of a Bookworm",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21355,
+          "title": "Re:ZERO -Starting Life in Another World-",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 43.77,
+      "tokens": 8750,
+      "request_id": "f68df6987069477695c65a028d49003f",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "relatable protagonist",
+            "slice of life",
+            "challenge-based"
+          ],
+          "description": "An isekai with a main character who faces real challenges without being overpowered.",
+          "suggested_titles": [
+            "Re:Zero - Starting Life in Another World",
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "The Devil Is a Part-Timer!",
+            "Jobless Reincarnation: I Will Seriously Try If I Go to Another World",
+            "Ascendance of a Bookworm",
+            "Grimgar: Ashes and Illusions"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 45,
+          "suggested": 5,
+          "web": 7,
+          "matched_genres": "Fantasy",
+          "matched_tags": "Female Protagonist"
+        },
+        "retrieved": 48,
+        "pool": 27,
+        "good_retrieved": [
+          "Re:ZERO -Starting Life in Another World-",
+          "Ascendance of a Bookworm",
+          "The Twelve Kingdoms",
+          "Now and Then, Here and There",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Mushoku Tensei: Jobless Reincarnation"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "The Twelve Kingdoms",
+          "Now and Then, Here and There",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Mushoku Tensei: Jobless Reincarnation"
+        ],
+        "good_never_retrieved": 8
+      }
+    },
+    {
+      "id": "fantasy-no-romance",
+      "query": "fantasy anime with no romance at all",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Closest fits; I can’t guarantee zero romantic moments.",
+      "picks": [
+        {
+          "id": 97986,
+          "title": "Made in Abyss",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 97980,
+          "title": "Re:CREATORS",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 13.74,
+      "tokens": 3829,
+      "request_id": "2612a39f5d1f46e4a3c92d50563ad06f",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy"
+          ],
+          "excluded_genres": [
+            "Romance"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Made in Abyss",
+            "Re:Creators",
+            "The Rising of the Shield Hero",
+            "The Fate/Zero",
+            "Grimgar: Ashes and Illusions",
+            "Magi: The Labyrinth of Magic"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Fantasy",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 10,
+        "good_retrieved": [
+          "Frieren: Beyond Journey's End",
+          "Made in Abyss",
+          "Fullmetal Alchemist: Brotherhood",
+          "Magi: The Labyrinth of Magic"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Frieren: Beyond Journey's End",
+          "Fullmetal Alchemist: Brotherhood",
+          "Magi: The Labyrinth of Magic"
+        ],
+        "good_never_retrieved": 9
+      }
+    },
+    {
+      "id": "short-comedy",
+      "query": "short comedy anime under 13 episodes",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Big laughs, 12 episodes or fewer.",
+      "picks": [
+        {
+          "id": 21202,
+          "title": "KONOSUBA -God's blessing on this wonderful world!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20668,
+          "title": "Monthly Girls' Nozaki-kun",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 130003,
+          "title": "BOCCHI THE ROCK!",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 8.46,
+      "tokens": 2597,
+      "request_id": "18515dd3562b481ab1a12d08dc691b0f",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Comedy"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Aggretsuko",
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "The Disastrous Life of Saiki K.",
+            "Monthly Girls' Nozaki-kun",
+            "Miss Kobayashi's Dragon Maid",
+            "Ouran High School Host Club"
+          ],
+          "constraints": {
+            "max_episodes": 13,
+            "min_episodes": 1,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "TV"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Comedy",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 4,
+        "good_retrieved": [
+          "BOCCHI THE ROCK!",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Monthly Girls' Nozaki-kun"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [],
+        "good_never_retrieved": 14
+      }
+    },
+    {
+      "id": "sports-not-volleyball",
+      "query": "sports anime but not volleyball",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Running, boxing, and table tennis. No volleyball!",
+      "picks": [
+        {
+          "id": 101903,
+          "title": "Run with the Wind",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 263,
+          "title": "Hajime no Ippo: The Fighting!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20607,
+          "title": "Ping Pong the Animation",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 7.27,
+      "tokens": 3492,
+      "request_id": "26efa00afd464095bb0fed6e4a9ce42e",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Sports"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Haikyuu!!",
+            "Kuroko's Basketball",
+            "Yuri on Ice",
+            "Run with the Wind",
+            "Ace of Diamond",
+            "All Out!!"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Sports",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 10,
+        "good_retrieved": [
+          "Kuroko's Basketball",
+          "Run with the Wind",
+          "Ping Pong the Animation",
+          "Hajime no Ippo: The Fighting!",
+          "Ace of the Diamond"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Kuroko's Basketball",
+          "Ace of the Diamond"
+        ],
+        "good_never_retrieved": 14
+      }
+    },
+    {
+      "id": "isekai-not-op",
+      "query": "an isekai where the main character isn't overpowered",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Different worlds, but no easy wins.",
+      "picks": [
+        {
+          "id": 21355,
+          "title": "Re:ZERO -Starting Life in Another World-",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21202,
+          "title": "KONOSUBA -God's blessing on this wonderful world!",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 29.67,
+      "tokens": 3655,
+      "request_id": "1c5037a926f64f4a852915bd81158337",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "not overpowered"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Re:Zero - Starting Life in Another World",
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "The Devil is a Part-Timer!",
+            "Cautious Hero: The Hero Is Overpowered but Overly Cautious",
+            "Grimgar: Ashes and Illusions",
+            "Jobless Reincarnation: I Will Seriously Try If I Go to Another World"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Fantasy",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 10,
+        "good_retrieved": [
+          "Re:ZERO -Starting Life in Another World-",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Mushoku Tensei: Jobless Reincarnation"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Mushoku Tensei: Jobless Reincarnation"
+        ],
+        "good_never_retrieved": 11
+      }
+    },
+    {
+      "id": "fantasy-no-romance",
+      "query": "fantasy anime with no romance at all",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Closest fits: fantasy without a romance-driven plot.",
+      "picks": [
+        {
+          "id": 97980,
+          "title": "Re:CREATORS",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 97986,
+          "title": "Made in Abyss",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 12.95,
+      "tokens": 3873,
+      "request_id": "c585c68f1fcd494a8006f59c09da05ad",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy"
+          ],
+          "excluded_genres": [
+            "Romance"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Made in Abyss",
+            "Re:Creators",
+            "The Rising of the Shield Hero",
+            "No Game No Life",
+            "Magi: The Labyrinth of Magic",
+            "Goblin Slayer"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Fantasy",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 11,
+        "good_retrieved": [
+          "Frieren: Beyond Journey's End",
+          "Made in Abyss",
+          "Fullmetal Alchemist: Brotherhood",
+          "Magi: The Labyrinth of Magic"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Frieren: Beyond Journey's End",
+          "Fullmetal Alchemist: Brotherhood",
+          "Magi: The Labyrinth of Magic"
+        ],
+        "good_never_retrieved": 9
+      }
+    },
+    {
+      "id": "short-comedy",
+      "query": "short comedy anime under 13 episodes",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Three quick comedies. Twelve episodes each!",
+      "picks": [
+        {
+          "id": 100077,
+          "title": "HINAMATSURI",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 130003,
+          "title": "BOCCHI THE ROCK!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 105156,
+          "title": "Cautious Hero: The Hero Is Overpowered but Overly Cautious",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 8.11,
+      "tokens": 2402,
+      "request_id": "7d63b3fe7aab44c0b15e5ba8ad0e1cfc",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Comedy"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Aggretsuko",
+            "Mini Jantama",
+            "Doiln Dumble",
+            "Hinamatsuri",
+            "Cautious Hero: The Hero Is Overpowered but Overly Cautious",
+            "KonoSuba: God's Blessing on This Wonderful World! Legend of Crimson"
+          ],
+          "constraints": {
+            "max_episodes": 13,
+            "min_episodes": 1,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "TV"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 4,
+          "web": 0,
+          "matched_genres": "Comedy",
+          "matched_tags": ""
+        },
+        "retrieved": 19,
+        "pool": 3,
+        "good_retrieved": [
+          "BOCCHI THE ROCK!",
+          "HINAMATSURI"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [],
+        "good_never_retrieved": 15
+      }
+    },
+    {
+      "id": "sports-not-volleyball",
+      "query": "sports anime but not volleyball",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Three sports, no volleyball!",
+      "picks": [
+        {
+          "id": 101903,
+          "title": "Run with the Wind",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 128207,
+          "title": "THE FIRST SLAM DUNK",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 20607,
+          "title": "Ping Pong the Animation",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 8.01,
+      "tokens": 3346,
+      "request_id": "2b61e8a2ef0840d2be697efde8b5d0e7",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Sports"
+          ],
+          "excluded_genres": [
+            "Sports"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Haikyuu!!",
+            "Kuroko's Basketball",
+            "Yuri on Ice",
+            "Kengan Ashura",
+            "Run with the Wind"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Sports",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 9,
+        "good_retrieved": [
+          "Kuroko's Basketball",
+          "Run with the Wind",
+          "Ping Pong the Animation",
+          "Hajime no Ippo: The Fighting!"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Kuroko's Basketball",
+          "Hajime no Ippo: The Fighting!"
+        ],
+        "good_never_retrieved": 15
+      }
+    },
+    {
+      "id": "isekai-not-op",
+      "query": "an isekai where the main character isn't overpowered",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "New worlds, no easy wins.",
+      "picks": [
+        {
+          "id": 21355,
+          "title": "Re:ZERO -Starting Life in Another World-",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 108268,
+          "title": "Ascendance of a Bookworm",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 199,
+          "title": "Spirited Away",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 34.7,
+      "tokens": 4144,
+      "request_id": "40f533e1a90c46cda925699bfb0ea44f",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy",
+            "Adventure"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "not overpowered"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Re:Zero - Starting Life in Another World",
+            "The Devil is a Part-Timer!",
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "Jobless Reincarnation: I Will Seriously Try If I Go to Another World",
+            "Ascendance of a Bookworm",
+            "Mushoku Tensei: Jobless Reincarnation"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Fantasy, Adventure",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 12,
+        "good_retrieved": [
+          "Re:ZERO -Starting Life in Another World-",
+          "Ascendance of a Bookworm",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Mushoku Tensei: Jobless Reincarnation"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Mushoku Tensei: Jobless Reincarnation"
+        ],
+        "good_never_retrieved": 10
+      }
+    },
+    {
+      "id": "fantasy-no-romance",
+      "query": "fantasy anime with no romance at all",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Closest fits: fantasy without a clear romance subplot.",
+      "picks": [
+        {
+          "id": 97986,
+          "title": "Made in Abyss",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 97980,
+          "title": "Re:CREATORS",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 11.98,
+      "tokens": 3546,
+      "request_id": "88c1685140df4404a0e9852e984d3a06",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy"
+          ],
+          "excluded_genres": [
+            "Romance"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Made in Abyss",
+            "Re:Creators",
+            "The Ancient Magus' Bride",
+            "Magi: The Labyrinth of Magic",
+            "Grimgar, Ashes and Illusions",
+            "No Game No Life"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Fantasy",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 9,
+        "good_retrieved": [
+          "Frieren: Beyond Journey's End",
+          "Made in Abyss",
+          "Fullmetal Alchemist: Brotherhood",
+          "Magi: The Labyrinth of Magic"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Frieren: Beyond Journey's End",
+          "Fullmetal Alchemist: Brotherhood",
+          "Magi: The Labyrinth of Magic"
+        ],
+        "good_never_retrieved": 9
+      }
+    }
+  ],
+  "settings": {
+    "model_understand": "gpt-4o-mini",
+    "model_extract": "gpt-4o-mini",
+    "model_rank": "gpt-6.2-sol",
+    "model_qa": "gpt-4o-mini"
+  }
+}

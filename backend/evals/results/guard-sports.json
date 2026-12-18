@@ -1,0 +1,303 @@
+{
+  "label": "guard-sports",
+  "summary": {
+    "cases": 3,
+    "passed": 3,
+    "pass_rate": 1.0,
+    "errors": 0,
+    "mode_accuracy": 1.0,
+    "recommend_cases": 3,
+    "hit_rate": 1.0,
+    "empty_rate": 0.0,
+    "picks": 8,
+    "good_share": 0.625,
+    "bad_share": 0.0,
+    "violation_share": 0.0,
+    "unlabeled_share": 0.375,
+    "median_latency_s": 5.98,
+    "p90_latency_s": 6.93,
+    "mean_tokens": 2894
+  },
+  "results": [
+    {
+      "id": "sports-not-volleyball",
+      "query": "sports anime but not volleyball",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Intense sports battles await you!",
+      "picks": [
+        {
+          "id": 18689,
+          "title": "Ace of the Diamond",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 128207,
+          "title": "THE FIRST SLAM DUNK",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.93,
+      "tokens": 2104,
+      "request_id": "874cac89a41e4ba6a220b5c4d4cea0ec",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Sports"
+          ],
+          "excluded_genres": [
+            "Comedy",
+            "Drama",
+            "Ecchi",
+            "Fantasy",
+            "Horror",
+            "Mahou Shoujo",
+            "Mecha",
+            "Music",
+            "Mystery",
+            "Psychological",
+            "Romance",
+            "Sci-Fi",
+            "Slice of Life",
+            "Supernatural",
+            "Thriller"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Haikyuu!!",
+            "Kuroko's Basketball",
+            "Ace of Diamond",
+            "Run with the Wind",
+            "Yuri on Ice",
+            "K ping pong"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Sports",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 2,
+        "good_retrieved": [
+          "Kuroko's Basketball",
+          "Run with the Wind",
+          "Ping Pong the Animation",
+          "Hajime no Ippo: The Fighting!",
+          "Ace of the Diamond"
+        ],
+        "good_dropped": {
+          "Kuroko's Basketball": "excluded genre",
+          "Run with the Wind": "excluded genre",
+          "Ping Pong the Animation": "excluded genre",
+          "Hajime no Ippo: The Fighting!": "excluded genre"
+        },
+        "good_in_pool_not_picked": [],
+        "good_never_retrieved": 14
+      }
+    },
+    {
+      "id": "sports-not-volleyball",
+      "query": "sports anime but not volleyball",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "No volleyball here! Try these sports series.",
+      "picks": [
+        {
+          "id": 11771,
+          "title": "Kuroko's Basketball",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21709,
+          "title": "Yuri!!! on ICE",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 263,
+          "title": "Hajime no Ippo: The Fighting!",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 5.78,
+      "tokens": 3377,
+      "request_id": "9acdc3b3173b4084a85e2d9e5651a4af",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Sports"
+          ],
+          "excluded_genres": [
+            "Sports"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Kuroko's Basketball",
+            "Haikyuu!!",
+            "Yuri on Ice",
+            "Giant Killing",
+            "Run with the Wind",
+            "Ace of Diamond"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Sports",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 10,
+        "good_retrieved": [
+          "Kuroko's Basketball",
+          "Run with the Wind",
+          "Ping Pong the Animation",
+          "Hajime no Ippo: The Fighting!",
+          "Ace of the Diamond"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Run with the Wind",
+          "Ping Pong the Animation",
+          "Ace of the Diamond"
+        ],
+        "good_never_retrieved": 14
+      }
+    },
+    {
+      "id": "sports-not-volleyball",
+      "query": "sports anime but not volleyball",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Diverse sports anime to enjoy!",
+      "picks": [
+        {
+          "id": 11771,
+          "title": "Kuroko's Basketball",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21709,
+          "title": "Yuri!!! on ICE",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 18689,
+          "title": "Ace of the Diamond",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 5.98,
+      "tokens": 3200,
+      "request_id": "e866f8883cd64144ae42d944e6fc165d",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Sports"
+          ],
+          "excluded_genres": [
+            "Sports"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Kuroko's Basketball",
+            "Ace of Diamond",
+            "Yuri on Ice",
+            "Haikyuu!!",
+            "Running Man",
+            "Major"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Sports",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 9,
+        "good_retrieved": [
+          "Kuroko's Basketball",
+          "Ping Pong the Animation",
+          "Hajime no Ippo: The Fighting!",
+          "Ace of the Diamond"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Ping Pong the Animation",
+          "Hajime no Ippo: The Fighting!"
+        ],
+        "good_never_retrieved": 15
+      }
+    }
+  ],
+  "settings": {
+    "model_understand": "gpt-4o-mini",
+    "model_extract": "gpt-4o-mini",
+    "model_rank": "gpt-4o-mini",
+    "model_qa": "gpt-4o-mini"
+  }
+}

@@ -1,0 +1,187 @@
+{
+ "summary": {
+  "users": 20,
+  "outcomes": {
+   "error sign": 15,
+   "ok": 5
+  },
+  "queued": 14,
+  "median_s": 20.02,
+  "max_s": 31.67,
+  "ready": {
+   "storage": "ok",
+   "anilist": "failed: TimeoutError",
+   "mcp": "ok",
+   "budget": {
+    "tokens_used_today": 23585,
+    "daily_budget": 3000000
+   },
+   "anilist_cache": {
+    "hits": 0,
+    "misses": 23
+   }
+  }
+ },
+ "results": [
+  {
+   "user": 0,
+   "query": "something like food wars",
+   "outcome": "error sign",
+   "detail": "I can't reach AniList right now. Please try again shortly.",
+   "queued": false,
+   "seconds": 3.88
+  },
+  {
+   "user": 1,
+   "query": "anime like Cowboy Bebop",
+   "outcome": "error sign",
+   "detail": "I can't reach AniList right now. Please try again shortly.",
+   "queued": false,
+   "seconds": 3.47
+  },
+  {
+   "user": 2,
+   "query": "short comedy anime under 13 episodes",
+   "outcome": "error sign",
+   "detail": "I can't reach AniList right now. Please try again shortly.",
+   "queued": false,
+   "seconds": 3.88
+  },
+  {
+   "user": 3,
+   "query": "something cozy and slice of life to relax with",
+   "outcome": "ok",
+   "detail": "ARIA The ANIMATION, Barakamon, Bunny Drop",
+   "queued": false,
+   "seconds": 31.28
+  },
+  {
+   "user": 4,
+   "query": "dark psychological thriller anime from the 2010s",
+   "outcome": "error sign",
+   "detail": "I can't reach AniList right now. Please try again shortly.",
+   "queued": false,
+   "seconds": 26.28
+  },
+  {
+   "user": 5,
+   "query": "best fantasy romance anime",
+   "outcome": "ok",
+   "detail": "Howl\u2018s Moving Castle, Heaven Official's Blessing, Revolutionary Girl Utena",
+   "queued": false,
+   "seconds": 9.8
+  },
+  {
+   "user": 6,
+   "query": "a movie that will make me cry",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.02
+  },
+  {
+   "user": 7,
+   "query": "sports anime that isn't about volleyball",
+   "outcome": "ok",
+   "detail": "Ping Pong the Animation, Run with the Wind, Hajime no Ippo: The Fighting!",
+   "queued": true,
+   "seconds": 30.97
+  },
+  {
+   "user": 8,
+   "query": "something like food wars",
+   "outcome": "ok",
+   "detail": "Yumeiro Patissiere, Ben-To, Restaurant to Another World",
+   "queued": true,
+   "seconds": 31.67
+  },
+  {
+   "user": 9,
+   "query": "anime like Cowboy Bebop",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.02
+  },
+  {
+   "user": 10,
+   "query": "short comedy anime under 13 episodes",
+   "outcome": "error sign",
+   "detail": "I can't reach AniList right now. Please try again shortly.",
+   "queued": true,
+   "seconds": 26.28
+  },
+  {
+   "user": 11,
+   "query": "something cozy and slice of life to relax with",
+   "outcome": "ok",
+   "detail": "MUSHI-SHI, ARIA The ORIGINATION, BOCCHI THE ROCK!",
+   "queued": true,
+   "seconds": 31.52
+  },
+  {
+   "user": 12,
+   "query": "dark psychological thriller anime from the 2010s",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.02
+  },
+  {
+   "user": 13,
+   "query": "best fantasy romance anime",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.02
+  },
+  {
+   "user": 14,
+   "query": "a movie that will make me cry",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.02
+  },
+  {
+   "user": 15,
+   "query": "sports anime that isn't about volleyball",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.02
+  },
+  {
+   "user": 16,
+   "query": "something like food wars",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.02
+  },
+  {
+   "user": 17,
+   "query": "anime like Cowboy Bebop",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.02
+  },
+  {
+   "user": 18,
+   "query": "short comedy anime under 13 episodes",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.02
+  },
+  {
+   "user": 19,
+   "query": "something cozy and slice of life to relax with",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.02
+  }
+ ]
+}

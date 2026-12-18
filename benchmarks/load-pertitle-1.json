@@ -1,0 +1,187 @@
+{
+ "summary": {
+  "users": 20,
+  "outcomes": {
+   "error sign": 9,
+   "ok": 11
+  },
+  "queued": 14,
+  "median_s": 20.04,
+  "max_s": 69.54,
+  "ready": {
+   "storage": "ok",
+   "anilist": "failed: TimeoutError",
+   "mcp": "ok",
+   "budget": {
+    "tokens_used_today": 102941,
+    "daily_budget": 3000000
+   },
+   "anilist_cache": {
+    "hits": 17,
+    "misses": 71
+   }
+  }
+ },
+ "results": [
+  {
+   "user": 0,
+   "query": "something like food wars",
+   "outcome": "error sign",
+   "detail": "I can't reach AniList right now. Please try again shortly.",
+   "queued": false,
+   "seconds": 3.96
+  },
+  {
+   "user": 1,
+   "query": "anime like Cowboy Bebop",
+   "outcome": "ok",
+   "detail": "Samurai Champloo, Trigun, Outlaw Star",
+   "queued": false,
+   "seconds": 8.41
+  },
+  {
+   "user": 2,
+   "query": "short comedy anime under 13 episodes",
+   "outcome": "ok",
+   "detail": "BOCCHI THE ROCK!, The Ones Within",
+   "queued": false,
+   "seconds": 7.31
+  },
+  {
+   "user": 3,
+   "query": "something cozy and slice of life to relax with",
+   "outcome": "ok",
+   "detail": "ARIA The ORIGINATION, MUSHI-SHI, BOCCHI THE ROCK!",
+   "queued": false,
+   "seconds": 9.62
+  },
+  {
+   "user": 4,
+   "query": "dark psychological thriller anime from the 2010s",
+   "outcome": "ok",
+   "detail": "PSYCHO-PASS, The Promised Neverland, ERASED",
+   "queued": false,
+   "seconds": 8.63
+  },
+  {
+   "user": 5,
+   "query": "best fantasy romance anime",
+   "outcome": "ok",
+   "detail": "Howl\u2018s Moving Castle, Heaven Official's Blessing, Re:ZERO -Starting Life in Another World-",
+   "queued": false,
+   "seconds": 9.74
+  },
+  {
+   "user": 6,
+   "query": "a movie that will make me cry",
+   "outcome": "ok",
+   "detail": "Grave of the Fireflies, I Want to Eat Your Pancreas, A Silent Voice",
+   "queued": true,
+   "seconds": 69.54
+  },
+  {
+   "user": 7,
+   "query": "sports anime that isn't about volleyball",
+   "outcome": "ok",
+   "detail": "Run with the Wind, Ping Pong the Animation, Hajime no Ippo: The Fighting!",
+   "queued": true,
+   "seconds": 69.07
+  },
+  {
+   "user": 8,
+   "query": "something like food wars",
+   "outcome": "ok",
+   "detail": "Yakitate!! Japan, Iron Wok Jan!, Ben-To",
+   "queued": true,
+   "seconds": 69.45
+  },
+  {
+   "user": 9,
+   "query": "anime like Cowboy Bebop",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.04
+  },
+  {
+   "user": 10,
+   "query": "short comedy anime under 13 episodes",
+   "outcome": "ok",
+   "detail": "KONOSUBA -God's blessing on this wonderful world!, HINAMATSURI, One-Punch Man",
+   "queued": true,
+   "seconds": 68.93
+  },
+  {
+   "user": 11,
+   "query": "something cozy and slice of life to relax with",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.04
+  },
+  {
+   "user": 12,
+   "query": "dark psychological thriller anime from the 2010s",
+   "outcome": "ok",
+   "detail": "PSYCHO-PASS, The Promised Neverland, ERASED",
+   "queued": true,
+   "seconds": 69.22
+  },
+  {
+   "user": 13,
+   "query": "best fantasy romance anime",
+   "outcome": "ok",
+   "detail": "Howl\u2018s Moving Castle, Kamisama Kiss, Heaven Official's Blessing",
+   "queued": true,
+   "seconds": 68.93
+  },
+  {
+   "user": 14,
+   "query": "a movie that will make me cry",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.04
+  },
+  {
+   "user": 15,
+   "query": "sports anime that isn't about volleyball",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.04
+  },
+  {
+   "user": 16,
+   "query": "something like food wars",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.04
+  },
+  {
+   "user": 17,
+   "query": "anime like Cowboy Bebop",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.04
+  },
+  {
+   "user": 18,
+   "query": "short comedy anime under 13 episodes",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.04
+  },
+  {
+   "user": 19,
+   "query": "something cozy and slice of life to relax with",
+   "outcome": "error sign",
+   "detail": "I'm swamped right now. Try again in a minute.",
+   "queued": true,
+   "seconds": 20.04
+  }
+ ]
+}
