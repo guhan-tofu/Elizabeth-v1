@@ -25,10 +25,11 @@ MEDIA_FIELDS = """
   coverImage { large }
   siteUrl isAdult
   startDate { year month }
-  relations { edges { relationType node { type startDate { year month } } } }
+  relations { edges { relationType node { type format startDate { year month } } } }
 """
 
 ALLOWED_FORMATS = ["TV", "TV_SHORT", "MOVIE", "ONA", "OVA", "SPECIAL"]
+SERIES_FORMATS = {"TV", "TV_SHORT", "ONA"}
 
 FALLBACK_GENRES = [
     "Action", "Adventure", "Comedy", "Drama", "Ecchi", "Fantasy", "Horror",
@@ -54,8 +55,11 @@ def is_sequel(media: dict) -> bool:
     - PREQUEL anime that started earlier or the same month (e.g. Gintama:
       THE VERY FINAL). A PREQUEL relation alone is not enough: Jujutsu Kaisen
       lists the later-released JJK 0 movie as its prequel.
+    - A series (TV/ONA) only counts as a sequel of another series: Toriko's TV
+      run lists a short 3D tie-in movie released a month earlier as its prequel.
     """
     own = _date_key(media.get("startDate"))
+    is_series = media.get("format") in SERIES_FORMATS
     for edge in (media.get("relations") or {}).get("edges") or []:
         node = edge.get("node") or {}
         if node.get("type") != "ANIME":
@@ -63,6 +67,8 @@ def is_sequel(media: dict) -> bool:
         if edge.get("relationType") == "PARENT":
             return True
         if edge.get("relationType") != "PREQUEL":
+            continue
+        if is_series and node.get("format") and node.get("format") not in SERIES_FORMATS:
             continue
         pre = _date_key(node.get("startDate"))
         if own is None or pre is None or pre <= own:
@@ -102,9 +108,14 @@ def _gql_str(value: str) -> str:
 
 
 class AniListClient:
-    def __init__(self, http: httpx.AsyncClient, url: str, tags_path: Path | None = None):
+    def __init__(
+        self, http: httpx.AsyncClient, url: str, tags_path: Path | None = None,
+        retries: int = 2, max_wait_seconds: float = 10.0,
+    ):
         self.http = http
         self.url = url
+        self.retries = retries
+        self.max_wait_seconds = max_wait_seconds
         self.tags: list[str] = []
         self.genres: list[str] = list(FALLBACK_GENRES)
         if tags_path:
@@ -120,7 +131,8 @@ class AniListClient:
         except Exception as e:  # noqa: BLE001 - fallback list is fine
             log.warning("Could not load AniList genres, using fallback list: %s", e)
 
-    async def query(self, query: str, variables: dict | None = None, retries: int = 2) -> dict:
+    async def query(self, query: str, variables: dict | None = None, retries: int | None = None) -> dict:
+        retries = self.retries if retries is None else retries
         for attempt in range(retries + 1):
             try:
                 resp = await self.http.post(self.url, json={"query": query, "variables": variables or {}})
@@ -133,7 +145,7 @@ class AniListClient:
                 if attempt == retries:
                     raise AniListError(f"AniList returned {resp.status_code}")
                 wait = float(resp.headers.get("Retry-After", 1 + attempt))
-                await asyncio.sleep(min(wait, 10))
+                await asyncio.sleep(min(wait, self.max_wait_seconds))
                 continue
             body = resp.json()
             if body.get("data") is None:
@@ -194,8 +206,11 @@ class AniListClient:
 
     async def search(self, genres: list[str], tags: list[str], c: Constraints) -> list[Candidate]:
         """Filtered discovery search. AniList's genre_in/tag_in require ALL values,
-        so we run a strict and a relaxed variant in one aliased request."""
-        if not genres and not tags:
+        so we run a strict and a relaxed variant in one aliased request. With no
+        genres or tags but real constraints ("a movie", "100+ episodes"), it
+        searches on the constraints alone so broad requests still get candidates."""
+        has_constraints = bool(c.formats or c.max_episodes or c.min_episodes or c.year_from or c.year_to)
+        if not genres and not tags and not has_constraints:
             return []
         filters = ["type: ANIME", "isAdult: false"]
         if c.max_episodes:
@@ -218,12 +233,15 @@ class AniListClient:
             variants["tags"] = f"tag_in: {json.dumps(tags[:1])}"
         elif genres:
             variants["genres"] = g
+        elif not tags:
+            variants["constraints"] = ""
         else:
             variants["strict"] = f"tag_in: {json.dumps(tags[:2])}"
             variants["tags"] = f"tag_in: {json.dumps(tags[:1])}"
 
         parts = [
-            f"{name}: Page(perPage: 15) {{ media({base}, {extra}, sort: [SCORE_DESC, POPULARITY_DESC], popularity_greater: 5000) {{ {MEDIA_FIELDS} }} }}"
+            f"{name}: Page(perPage: 15) {{ media({', '.join(x for x in (base, extra) if x)}, "
+            f"sort: [SCORE_DESC, POPULARITY_DESC], popularity_greater: 5000) {{ {MEDIA_FIELDS} }} }}"
             for name, extra in variants.items()
         ]
         data = await self.query("query {" + "\n".join(parts) + "}")

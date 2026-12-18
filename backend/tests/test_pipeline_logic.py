@@ -1,5 +1,5 @@
 from app.models import Pick, RankResult
-from app.pipeline.run import filter_candidates, history_text, validate_picks
+from app.pipeline.run import filter_candidates, history_text, resolve_exclusions, validate_picks
 from app.sessions import Turn
 from tests.factories import cand, constraints, intent
 
@@ -41,6 +41,14 @@ def test_filter_merges_duplicate_sources_and_ranks_by_agreement():
     assert out[0].sources == ["web", "search:genres"]
 
 
+def test_search_variants_count_as_one_source():
+    generic = cand(1, popularity=10**6, sources=["search:strict", "search:genres", "search:tags"])
+    agreed = cand(2, popularity=10, sources=["similar to Food Wars!"])
+    agreed_too = cand(2, popularity=10, sources=["suggested"])
+    out = filter_candidates([generic, agreed, agreed_too], intent(), set(), [], 10)
+    assert ids(out) == [2, 1]  # two real sources beat one source queried three ways
+
+
 def test_filter_caps_pool():
     assert len(filter_candidates([cand(i) for i in range(100)], intent(), set(), [], 40)) == 40
 
@@ -58,3 +66,7 @@ def test_validate_picks_drops_unknown_and_duplicates_and_clamps():
 def test_history_text_includes_recommended_titles():
     t = Turn("anime like Bebop", "Here you go", [{"id": 1, "title": "Trigun"}], None)
     assert history_text([t]) == "User: anime like Bebop\nElizabeth: Here you go [recommended: 1. Trigun]"
+
+
+def test_a_wanted_genre_is_never_excluded():
+    assert resolve_exclusions(["Sports"], ["Sports", "Romance"]) == ["Romance"]

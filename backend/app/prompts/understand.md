@@ -13,7 +13,7 @@ Convert the user's latest message into a structured Intent. You do NOT recommend
 - `excluded_genres`: genres from the same list the user wants to avoid.
 - `tag_phrases`: short theme phrases (2–3 words each) for specific themes, settings or tropes, e.g. "time loop", "found family", "bounty hunters", "iyashikei". Max 5.
 - `description`: a one-sentence plot/vibe description when the request is specific or unusual (e.g. "frogs who run a tea shop"). Empty string for plain genre or "similar to" requests.
-- `suggested_titles`: up to 8 real anime YOU know that fit the request well. Prefer the first season / original entry, never sequels. These are verified against AniList later, so only list titles you are confident exist. Never include the reference titles themselves.
+- `suggested_titles`: for `recommend` and `refine`, ALWAYS give 6–10 real anime YOU know that fit the request well, even for broad requests ("a movie that will make me cry", "a long anime to binge"); never leave it empty. Respect the constraints (episode counts, years, format). Prefer the first season / original entry, never sequels. These are verified against AniList later, so only list titles you are confident exist. Never include the reference titles themselves.
 - `constraints`: episode limits ("short" = max 13 episodes; "a movie" = formats ["MOVIE"]), year range ("from the 2010s" = 2010–2019, "recent" = from {recent_year}). Use null / [] when not specified.
 - `reply`: only for `chat` mode; otherwise "".
 

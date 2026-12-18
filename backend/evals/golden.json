@@ -1,0 +1,628 @@
+{
+  "about": "Golden set for Elizabeth. Each case is one user message (optionally after earlier turns in the same chat). `good` and `bad` titles are resolved to AniList IDs by `python -m evals.resolve`; picks on neither list are reported as unlabeled so the lists can grow. `source: real` cases come from actual chats that went wrong. `pinned` maps a title to its AniList ID where search picks the wrong entry.",
+  "pinned": {
+    "DAYS": 21578,
+    "Frieren: Beyond Journey's End": 154587,
+    "Natsume's Book of Friends": 4081,
+    "Okko's Inn": 101478,
+    "The Ancient Magus' Bride": 98436,
+    "The Disastrous Life of Saiki K.": 21804,
+    "Your Name.": 21519
+  },
+  "cases": [
+    {
+      "id": "like-food-wars",
+      "source": "real",
+      "query": "something like food wars",
+      "expect": {
+        "mode": "recommend",
+        "good": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Sweetness & Lightning",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen",
+          "Cooking with Valkyries",
+          "Cooking Master Boy"
+        ],
+        "bad": [
+          "HAIKYU!!",
+          "Fruits Basket (2019)",
+          "The Ramparts of Ice",
+          "Classroom of the Elite",
+          "Dr. STONE"
+        ]
+      }
+    },
+    {
+      "id": "like-food-wars-any-others",
+      "source": "real",
+      "turns": [
+        "something like food wars"
+      ],
+      "query": "any others?",
+      "expect": {
+        "mode": "refine",
+        "good": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Sweetness & Lightning",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen",
+          "Cooking with Valkyries",
+          "Cooking Master Boy"
+        ],
+        "bad": [
+          "HAIKYU!!",
+          "Fruits Basket (2019)",
+          "The Ramparts of Ice",
+          "Classroom of the Elite",
+          "Dr. STONE"
+        ]
+      }
+    },
+    {
+      "id": "food-wars-complaint",
+      "source": "real",
+      "turns": [
+        "something like food wars"
+      ],
+      "query": "these arent really related to food wars, I want cooking shows",
+      "expect": {
+        "mode": "refine",
+        "good": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Sweetness & Lightning",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen",
+          "Cooking with Valkyries",
+          "Cooking Master Boy"
+        ],
+        "bad": [
+          "HAIKYU!!",
+          "Fruits Basket (2019)",
+          "The Ramparts of Ice",
+          "Classroom of the Elite",
+          "Dr. STONE"
+        ]
+      }
+    },
+    {
+      "id": "like-cowboy-bebop",
+      "source": "benchmark",
+      "query": "anime like Cowboy Bebop",
+      "expect": {
+        "mode": "recommend",
+        "good": [
+          "Samurai Champloo",
+          "Trigun",
+          "Outlaw Star",
+          "Space Dandy",
+          "Black Lagoon",
+          "Baccano!",
+          "Lupin the Third: The Woman Called Fujiko Mine",
+          "Ghost in the Shell: Stand Alone Complex",
+          "Planetes",
+          "Cyberpunk: Edgerunners",
+          "Darker than BLACK",
+          "Michiko & Hatchin",
+          "Great Pretender",
+          "Akudama Drive",
+          "Gungrave",
+          "Wolf's Rain",
+          "Dorohedoro",
+          "Kekkai Sensen"
+        ],
+        "bad": []
+      }
+    },
+    {
+      "id": "bebop-shorter",
+      "source": "real",
+      "turns": [
+        "anime like Cowboy Bebop"
+      ],
+      "query": "shorter ones please, under 13 episodes",
+      "expect": {
+        "mode": "refine",
+        "max_episodes": 13,
+        "good": [
+          "Cyberpunk: Edgerunners",
+          "Akudama Drive",
+          "Dorohedoro",
+          "Baccano!",
+          "Kaiba",
+          "Lupin the Third: The Woman Called Fujiko Mine",
+          "MEGALOBOX",
+          "Gangsta.",
+          "Space Dandy",
+          "Trigun Stampede",
+          "Kekkai Sensen",
+          "Kids on the Slope"
+        ],
+        "bad": []
+      }
+    },
+    {
+      "id": "fantasy-romance",
+      "source": "benchmark",
+      "query": "best fantasy romance anime",
+      "expect": {
+        "mode": "recommend",
+        "genres_all": [
+          "Fantasy",
+          "Romance"
+        ],
+        "good": [
+          "Howl's Moving Castle",
+          "Snow White with the Red Hair",
+          "The Ancient Magus' Bride",
+          "Kamisama Kiss",
+          "Spice and Wolf",
+          "My Happy Marriage",
+          "Yona of the Dawn",
+          "InuYasha",
+          "Fushigi Yuugi",
+          "The Apothecary Diaries",
+          "Maquia: When the Promised Flower Blooms"
+        ],
+        "bad": [
+          "The Saga of Tanya the Evil",
+          "Sweetness and Lightning"
+        ]
+      }
+    },
+    {
+      "id": "short-comedy",
+      "source": "benchmark",
+      "query": "short comedy anime under 13 episodes",
+      "expect": {
+        "mode": "recommend",
+        "max_episodes": 13,
+        "genres_any": [
+          "Comedy"
+        ],
+        "min_picks": 3,
+        "good": [
+          "Daily Lives of High School Boys",
+          "Asobi Asobase - workshop of fun -",
+          "Grand Blue Dreaming",
+          "Kaguya-sama: Love is War",
+          "BOCCHI THE ROCK!",
+          "Hinamatsuri",
+          "POP TEAM EPIC",
+          "Teasing Master Takagi-san",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Skip and Loafer",
+          "SPY x FAMILY",
+          "The Way of the Househusband",
+          "Monthly Girls' Nozaki-kun",
+          "Wotakoi: Love is Hard for Otaku",
+          "Aho-Girl",
+          "The Devil is a Part-Timer!",
+          "Tanaka-kun is Always Listless"
+        ],
+        "bad": []
+      }
+    },
+    {
+      "id": "dark-psych-2010s",
+      "source": "benchmark",
+      "query": "dark psychological thriller anime from the 2010s",
+      "expect": {
+        "mode": "recommend",
+        "year_from": 2010,
+        "year_to": 2019,
+        "genres_any": [
+          "Psychological",
+          "Thriller",
+          "Mystery",
+          "Horror"
+        ],
+        "good": [
+          "The Promised Neverland",
+          "ERASED",
+          "PSYCHO-PASS",
+          "Steins;Gate",
+          "Parasyte -the maxim-",
+          "Tokyo Ghoul",
+          "Terror in Resonance",
+          "Made in Abyss",
+          "Future Diary",
+          "Another",
+          "From the New World",
+          "Kakegurui",
+          "BANANA FISH",
+          "The Perfect Insider",
+          "Danganronpa: The Animation"
+        ],
+        "bad": [
+          "Death Note",
+          "Monster",
+          "Paranoia Agent",
+          "Sound of the Sky"
+        ]
+      }
+    },
+    {
+      "id": "cozy-slice-of-life",
+      "source": "benchmark",
+      "query": "something cozy and slice of life to relax with",
+      "expect": {
+        "mode": "recommend",
+        "genres_none": [
+          "Horror",
+          "Thriller"
+        ],
+        "good": [
+          "Mushi-Shi",
+          "Natsume's Book of Friends",
+          "Laid-Back Camp",
+          "Non Non Biyori",
+          "Barakamon",
+          "ARIA The ANIMATION",
+          "Flying Witch",
+          "Yokohama Shopping Log",
+          "Sweetness & Lightning",
+          "Silver Spoon",
+          "Tamayura",
+          "Super Cub",
+          "A Place Further Than the Universe",
+          "Somali and the Forest Spirit",
+          "Frieren: Beyond Journey's End",
+          "K-ON!",
+          "Bunny Drop",
+          "Kamichu!",
+          "Hidamari Sketch",
+          "Encouragement of Climb",
+          "Princess Jellyfish"
+        ],
+        "bad": [
+          "The Fragrant Flower Blooms With Dignity"
+        ]
+      }
+    },
+    {
+      "id": "like-death-note",
+      "source": "synthetic",
+      "query": "anime like death note",
+      "expect": {
+        "mode": "recommend",
+        "good": [
+          "Code Geass: Lelouch of the Rebellion",
+          "Monster",
+          "PSYCHO-PASS",
+          "Future Diary",
+          "Classroom of the Elite",
+          "The Promised Neverland",
+          "Kaiji: Ultimate Survivor",
+          "Parasyte -the maxim-",
+          "Akagi",
+          "Talentless Nana",
+          "Tomodachi Game",
+          "Moriarty the Patriot",
+          "ERASED",
+          "Kakegurui",
+          "Terror in Resonance",
+          "Steins;Gate"
+        ],
+        "bad": []
+      }
+    },
+    {
+      "id": "movie-to-cry",
+      "source": "synthetic",
+      "query": "a movie that will make me cry",
+      "expect": {
+        "mode": "recommend",
+        "formats": [
+          "MOVIE"
+        ],
+        "good": [
+          "A Silent Voice",
+          "Your Name.",
+          "Grave of the Fireflies",
+          "Wolf Children",
+          "I Want to Eat Your Pancreas",
+          "Maquia: When the Promised Flower Blooms",
+          "Josee, the Tiger and the Fish",
+          "Into the Forest of Fireflies' Light",
+          "5 Centimeters per Second",
+          "Weathering With You",
+          "The Garden of Words",
+          "Tokyo Godfathers",
+          "Okko's Inn",
+          "Hello World",
+          "Her Blue Sky",
+          "Suzume",
+          "The Boy and the Heron",
+          "Look Back"
+        ],
+        "bad": []
+      }
+    },
+    {
+      "id": "sports-not-volleyball",
+      "source": "synthetic",
+      "query": "sports anime but not volleyball",
+      "expect": {
+        "mode": "recommend",
+        "genres_any": [
+          "Sports"
+        ],
+        "good": [
+          "Kuroko's Basketball",
+          "Run with the Wind",
+          "Ping Pong the Animation",
+          "Hajime no Ippo: The Fighting!",
+          "Slam Dunk",
+          "Blue Lock",
+          "Yowamushi Pedal",
+          "Free!",
+          "Ace of the Diamond",
+          "Chihayafuru",
+          "MEGALOBOX",
+          "The Prince of Tennis",
+          "Eyeshield 21",
+          "DAYS",
+          "Aoashi",
+          "Stars Align",
+          "Welcome to the Ballroom",
+          "Ahiru no Sora",
+          "Big Windup!"
+        ],
+        "bad": [
+          "HAIKYU!!",
+          "2.43: Seiin High School Boys Volleyball Team",
+          "Attack No. 1"
+        ]
+      }
+    },
+    {
+      "id": "mecha-not-gundam",
+      "source": "synthetic",
+      "query": "mecha anime that isn't gundam",
+      "expect": {
+        "mode": "recommend",
+        "bad_title_contains": [
+          "Gundam"
+        ],
+        "good": [
+          "Neon Genesis Evangelion",
+          "Code Geass: Lelouch of the Rebellion",
+          "Gurren Lagann",
+          "DARLING in the FRANXX",
+          "Full Metal Panic!",
+          "Eureka Seven",
+          "ALDNOAH.ZERO",
+          "86 EIGHTY-SIX",
+          "Macross Frontier",
+          "The Vision of Escaflowne",
+          "Knights of Sidonia",
+          "Gargantia on the Verdurous Planet",
+          "Bokurano",
+          "RahXephon",
+          "Martian Successor Nadesico",
+          "The Big O",
+          "SSSS.GRIDMAN",
+          "Bubblegum Crisis",
+          "Patlabor: The Mobile Police"
+        ],
+        "bad": []
+      }
+    },
+    {
+      "id": "isekai-not-op",
+      "source": "synthetic",
+      "query": "an isekai where the main character isn't overpowered",
+      "expect": {
+        "mode": "recommend",
+        "good": [
+          "Re:ZERO -Starting Life in Another World-",
+          "Grimgar of Fantasy and Ash",
+          "Ascendance of a Bookworm",
+          "The Twelve Kingdoms",
+          "Restaurant to Another World",
+          "Log Horizon",
+          "Now and Then, Here and There",
+          "Konosuba -God's blessing on this wonderful world!",
+          "Mushoku Tensei: Jobless Reincarnation",
+          "The Rising of the Shield Hero",
+          "The Executioner and Her Way of Life",
+          "In the Land of Leadale",
+          "Fushigi Yuugi",
+          "The Vision of Escaflowne"
+        ],
+        "bad": [
+          "Overlord",
+          "That Time I Got Reincarnated as a Slime",
+          "The Misfit of Demon King Academy",
+          "The Eminence in Shadow",
+          "In Another World With My Smartphone",
+          "Arifureta: From Commonplace to World's Strongest",
+          "Delicious in Dungeon"
+        ]
+      }
+    },
+    {
+      "id": "like-spirited-away",
+      "source": "synthetic",
+      "query": "something like spirited away",
+      "expect": {
+        "mode": "recommend",
+        "good": [
+          "Princess Mononoke",
+          "My Neighbor Totoro",
+          "Howl's Moving Castle",
+          "Kiki's Delivery Service",
+          "Wolf Children",
+          "The Girl Who Leapt Through Time",
+          "Mirai",
+          "A Letter to Momo",
+          "Children Who Chase Lost Voices",
+          "Natsume's Book of Friends",
+          "Mushi-Shi",
+          "Okko's Inn",
+          "The Tale of the Princess Kaguya",
+          "Ponyo",
+          "Castle in the Sky",
+          "The Secret World of Arrietty",
+          "Whisper of the Heart",
+          "Suzume",
+          "The Boy and the Heron",
+          "Nausicaa of the Valley of the Wind",
+          "Hotarubi no Mori e"
+        ],
+        "bad": []
+      }
+    },
+    {
+      "id": "long-binge",
+      "source": "synthetic",
+      "query": "a long anime to binge, 100+ episodes",
+      "expect": {
+        "mode": "recommend",
+        "min_episodes": 100,
+        "good": [
+          "ONE PIECE",
+          "NARUTO",
+          "Gintama",
+          "Hunter x Hunter (2011)",
+          "BLEACH",
+          "Fairy Tail",
+          "Case Closed",
+          "Dragon Ball Z",
+          "Legend of the Galactic Heroes",
+          "Yu Yu Hakusho",
+          "InuYasha",
+          "Black Clover",
+          "Slam Dunk",
+          "Ranma 1/2",
+          "Yu-Gi-Oh! Duel Monsters",
+          "Fist of the North Star",
+          "Captain Tsubasa",
+          "Boruto: Naruto Next Generations"
+        ],
+        "bad": []
+      }
+    },
+    {
+      "id": "like-gintama",
+      "source": "synthetic",
+      "query": "anime like gintama",
+      "expect": {
+        "mode": "recommend",
+        "good": [
+          "The Disastrous Life of Saiki K.",
+          "Hayate the Combat Butler",
+          "SKET Dance",
+          "Mr. Osomatsu",
+          "Excel Saga",
+          "Daily Lives of High School Boys",
+          "Grand Blue Dreaming",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "School Rumble",
+          "Nichijou - My Ordinary Life",
+          "Sayonara, Zetsubou-Sensei",
+          "Beelzebub",
+          "Cromartie High School",
+          "POP TEAM EPIC",
+          "One-Punch Man",
+          "Kaguya-sama: Love is War",
+          "Bobobo-bo Bo-bobo",
+          "Assassination Classroom"
+        ],
+        "bad": []
+      }
+    },
+    {
+      "id": "fantasy-no-romance",
+      "source": "synthetic",
+      "query": "fantasy anime with no romance at all",
+      "expect": {
+        "mode": "recommend",
+        "genres_any": [
+          "Fantasy"
+        ],
+        "genres_none": [
+          "Romance"
+        ],
+        "good": [
+          "Frieren: Beyond Journey's End",
+          "Made in Abyss",
+          "Mushi-Shi",
+          "Delicious in Dungeon",
+          "Fullmetal Alchemist: Brotherhood",
+          "Magi: The Labyrinth of Magic",
+          "The Heroic Legend of Arslan",
+          "Dororo",
+          "Ranking of Kings",
+          "Somali and the Forest Spirit",
+          "Witch Hat Atelier",
+          "Grimgar of Fantasy and Ash",
+          "Natsume's Book of Friends"
+        ],
+        "bad": []
+      }
+    },
+    {
+      "id": "q-mushishi-director",
+      "source": "synthetic",
+      "query": "who directed Mushishi?",
+      "expect": {
+        "mode": "question",
+        "answer_contains": [
+          "Nagahama"
+        ]
+      }
+    },
+    {
+      "id": "q-bebop-episodes",
+      "source": "synthetic",
+      "query": "how many episodes does cowboy bebop have?",
+      "expect": {
+        "mode": "question",
+        "answer_contains": [
+          "26"
+        ]
+      }
+    },
+    {
+      "id": "chat-greeting",
+      "source": "synthetic",
+      "query": "hi elizabeth!",
+      "expect": {
+        "mode": "chat",
+        "max_picks": 0
+      }
+    },
+    {
+      "id": "chat-off-topic",
+      "source": "synthetic",
+      "query": "what's the weather in tokyo today?",
+      "expect": {
+        "mode": "chat",
+        "max_picks": 0
+      }
+    }
+  ]
+}

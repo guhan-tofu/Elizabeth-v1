@@ -142,6 +142,25 @@ npm run dev
 python scripts/benchmark.py http://127.0.0.1:8080 --label my-run   # latency on 6 fixed queries, backend must be running
 ```
 
+### Evals (quality) and traces
+
+Recommendation quality is measured against a golden set of real and synthetic requests in [`backend/evals/golden.json`](backend/evals/golden.json). Each case lists titles that count as good or bad, plus hard requirements (episode counts, years, format, genres).
+
+```bash
+cd backend
+python -m evals.resolve                      # after editing golden.json: map titles to AniList IDs
+python -m evals.run --label my-change --compare baseline   # real API calls, a few cents per run
+python -m evals.run --label my-change --repeat 3          # LLM output varies: judge changes over repeats, not one run
+```
+
+Results go to `backend/evals/results/<label>.md`: pass rate, share of good / bad / unlabelled picks, constraint violations, latency and tokens, and for each failed case where the good titles went (never retrieved, cut by the filter, or in the pool but not picked). Picks that are on neither list are listed for a person to label.
+
+Every request also writes a trace to the `traces` table in `backend/data/sessions.db`: the interpreted request, every candidate and its source, what the filter dropped and why, the ranker's raw picks, and tokens per LLM call. The response's `meta.request_id` is the key:
+
+```bash
+sqlite3 backend/data/sessions.db "SELECT json_extract(trace, '$.stages.filter.dropped') FROM traces WHERE request_id = '<id>';"
+```
+
 ### Configuration
 
 All backend settings are in [`backend/app/config.py`](backend/app/config.py) and can be overridden with environment variables or `backend/.env`. See [`backend/.env.example`](backend/.env.example) (model per stage, host, port, CORS origins, MCP, web search depth). The frontend reads `VITE_API_URL` (see [`client/.env.example`](client/.env.example)).

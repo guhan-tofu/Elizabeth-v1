@@ -1,0 +1,973 @@
+{
+  "label": "foodwars-sol62-rank",
+  "summary": {
+    "cases": 9,
+    "passed": 9,
+    "pass_rate": 1.0,
+    "errors": 0,
+    "mode_accuracy": 1.0,
+    "recommend_cases": 9,
+    "hit_rate": 1.0,
+    "empty_rate": 0.0,
+    "picks": 27,
+    "good_share": 0.926,
+    "bad_share": 0.0,
+    "violation_share": 0.0,
+    "unlabeled_share": 0.074,
+    "median_latency_s": 10.36,
+    "p90_latency_s": 40.18,
+    "mean_tokens": 6422
+  },
+  "results": [
+    {
+      "id": "like-food-wars",
+      "query": "something like food wars",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Big appetites. Bigger rivalries.",
+      "picks": [
+        {
+          "id": 28,
+          "title": "Yakitate!! Japan",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 204060,
+          "title": "Iron Wok Jan!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 10396,
+          "title": "Ben-To",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 14.88,
+      "tokens": 7599,
+      "request_id": "42cb20ed3f0e422cb34986652ef8885a",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Fantasy"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking battles",
+            "high school",
+            "friendship",
+            "competition",
+            "food porn"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Koufuku Graffiti",
+            "Isekai Shokudou",
+            "Shokugeki no Soma: The Second Plate",
+            "Bamboo Blade",
+            "Yakitate!! Japan",
+            "Ben-To"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 45,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Fantasy",
+          "matched_tags": "School"
+        },
+        "retrieved": 54,
+        "pool": 32,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_never_retrieved": 4
+      }
+    },
+    {
+      "id": "like-food-wars-any-others",
+      "query": "any others?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "More food obsessions, from kitchen drama to bento battles.",
+      "picks": [
+        {
+          "id": 186003,
+          "title": "Fermat Kitchen",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 10396,
+          "title": "Ben-To",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 156067,
+          "title": "Campfire Cooking in Another World with my Absurd Skill",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "refine",
+      "latency_s": 10.77,
+      "tokens": 5473,
+      "request_id": "1299762c853447ab8c1f5719e4612f4b",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Slice of Life"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Koufuku Graffiti",
+            "Shokugeki no Souma: San no Sara",
+            "Isekai Izakaya: Japanese Food From Another World",
+            "Hoozuki's Coolheadedness",
+            "Yakitate!! Japan",
+            "Kono Oto Tomare!: Sounds of Life"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Slice of Life",
+          "matched_tags": ""
+        },
+        "retrieved": 33,
+        "pool": 19,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {
+          "Yakitate!! Japan": "already shown or a reference title",
+          "Iron Wok Jan!": "already shown or a reference title",
+          "Delicious in Dungeon": "already shown or a reference title"
+        },
+        "good_in_pool_not_picked": [
+          "Toriko",
+          "Restaurant to Another World",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Gourmet Girl Graffiti"
+        ],
+        "good_never_retrieved": 3
+      }
+    },
+    {
+      "id": "food-wars-complaint",
+      "query": "these arent really related to food wars, I want cooking shows",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "Cooking first: pastry school, pro kitchens, and campfire meals.",
+      "picks": [
+        {
+          "id": 6586,
+          "title": "Yumeiro Patissiere",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 186003,
+          "title": "Fermat Kitchen",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 156067,
+          "title": "Campfire Cooking in Another World with my Absurd Skill",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "refine",
+      "latency_s": 10.0,
+      "tokens": 5098,
+      "request_id": "d90321ba5813408895d9388de7116161",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Slice of Life"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking battles",
+            "high school rivalry"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Koufuku Graffiti",
+            "Isekai Izakaya: Japanese Food From Another World",
+            "Isekai Shokudou",
+            "Shokugeki no Soma: San no Sara",
+            "Cooked",
+            "Yumeiro Patissiere"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "TV"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Slice of Life",
+          "matched_tags": ""
+        },
+        "retrieved": 33,
+        "pool": 17,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {
+          "Yakitate!! Japan": "already shown or a reference title",
+          "Iron Wok Jan!": "already shown or a reference title",
+          "Ben-To": "already shown or a reference title",
+          "Isekai Izakaya: Japanese Food From Another World": "format ONA not requested"
+        },
+        "good_in_pool_not_picked": [
+          "Toriko",
+          "Restaurant to Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti"
+        ],
+        "good_never_retrieved": 3
+      }
+    },
+    {
+      "id": "like-food-wars",
+      "query": "something like food wars",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Big food rivalries and even bigger personalities.",
+      "picks": [
+        {
+          "id": 28,
+          "title": "Yakitate!! Japan",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 204060,
+          "title": "Iron Wok Jan!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 10396,
+          "title": "Ben-To",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 10.36,
+      "tokens": 7935,
+      "request_id": "d5efe74fcca34629ae1995effae2e17d",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Ecchi"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking battles",
+            "high school",
+            "competition"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "Shokugeki no Soma: The Fourth Plate",
+            "Matoi the Sacred Slayer",
+            "Bento: Zen and the Art of Food",
+            "Yakitate!! Japan",
+            "Koufuku Graffiti"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 45,
+          "suggested": 4,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Ecchi",
+          "matched_tags": "School"
+        },
+        "retrieved": 55,
+        "pool": 34,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_never_retrieved": 4
+      }
+    },
+    {
+      "id": "like-food-wars-any-others",
+      "query": "any others?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "Two old-school cook-offs and a math whiz in the kitchen.",
+      "picks": [
+        {
+          "id": 110,
+          "title": "Cooking Master Boy",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 3437,
+          "title": "Mister Ajikko",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 186003,
+          "title": "Fermat Kitchen",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "refine",
+      "latency_s": 8.79,
+      "tokens": 6282,
+      "request_id": "9de2a604ff514c269374493e819e222f",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Slice of Life"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking battles",
+            "food competitions",
+            "high school"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Yakitate!! Japan",
+            "Koufuku Graffiti",
+            "Shokugeki no Souma: Ni no Sara",
+            "Isekai Izakaya: Japanese Food From Another World",
+            "Bamboo Blade",
+            "Toriko",
+            "Mister Ajikko",
+            "Cooking Master Boy"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 45,
+          "suggested": 8,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Slice of Life",
+          "matched_tags": "School"
+        },
+        "retrieved": 49,
+        "pool": 24,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen",
+          "Cooking Master Boy"
+        ],
+        "good_dropped": {
+          "Yakitate!! Japan": "already shown or a reference title",
+          "Iron Wok Jan!": "already shown or a reference title",
+          "Ben-To": "already shown or a reference title"
+        },
+        "good_in_pool_not_picked": [
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti"
+        ],
+        "good_never_retrieved": 2
+      }
+    },
+    {
+      "id": "food-wars-complaint",
+      "query": "these arent really related to food wars, I want cooking shows",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "Cooking takes center stage this time.",
+      "picks": [
+        {
+          "id": 186003,
+          "title": "Fermat Kitchen",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 156067,
+          "title": "Campfire Cooking in Another World with my Absurd Skill",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20744,
+          "title": "Gourmet Girl Graffiti",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "refine",
+      "latency_s": 40.18,
+      "tokens": 5698,
+      "request_id": "5c50ac960bf845cd9e4fdddfc1a836ac",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Slice of Life"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "food battles",
+            "cooking school",
+            "friendship dynamics"
+          ],
+          "description": "",
+          "suggested_titles": [
+            " Shinmai Maou no Testament: Burst",
+            "Koufuku Graffiti",
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "Yuri!!! on ICE",
+            "Hanayamata",
+            "Isekai Izakaya: Japanese Food From Another World",
+            "Ramen Daisuki Koizumi-san"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "TV"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 15,
+          "suggested": 7,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Slice of Life",
+          "matched_tags": ""
+        },
+        "retrieved": 35,
+        "pool": 20,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {
+          "Yakitate!! Japan": "already shown or a reference title",
+          "Iron Wok Jan!": "already shown or a reference title",
+          "Isekai Izakaya: Japanese Food From Another World": "format ONA not requested",
+          "Delicious in Dungeon": "already shown or a reference title"
+        },
+        "good_in_pool_not_picked": [
+          "Toriko",
+          "Restaurant to Another World",
+          "Ben-To"
+        ],
+        "good_never_retrieved": 3
+      }
+    },
+    {
+      "id": "like-food-wars",
+      "query": "something like food wars",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Big appetites, bigger rivalries.",
+      "picks": [
+        {
+          "id": 28,
+          "title": "Yakitate!! Japan",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 204060,
+          "title": "Iron Wok Jan!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 10396,
+          "title": "Ben-To",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 8.91,
+      "tokens": 6510,
+      "request_id": "9257040404be4c2fb284f17fb56845c4",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking",
+            "competition",
+            "shonen"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Koufuku Graffiti",
+            "Yakitate!! Japan",
+            "Shokugeki no Soma: San no Sara",
+            "Isekai Izakaya: Koto Aither",
+            "Ben-To",
+            "Restaurant to Another World"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 30,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": "Food, Shounen"
+        },
+        "retrieved": 41,
+        "pool": 27,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_never_retrieved": 3
+      }
+    },
+    {
+      "id": "like-food-wars-any-others",
+      "query": "any others?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "Culinary prodigies, rare ingredients, and dinner with monsters.",
+      "picks": [
+        {
+          "id": 186003,
+          "title": "Fermat Kitchen",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 10033,
+          "title": "Toriko",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 153518,
+          "title": "Delicious in Dungeon",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "refine",
+      "latency_s": 43.05,
+      "tokens": 6193,
+      "request_id": "b2818366c6c544e1a243bfd60755bc50",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking competition",
+            "high school",
+            "food battles"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Yakitate!! Japan",
+            "Iron Wok Jan!",
+            "Ben-To",
+            "Kyou no Gononi",
+            "Isekai Izakaya: Japanese Food From Another World",
+            "Koufuku Graffiti"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 45,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Comedy, Drama",
+          "matched_tags": "School"
+        },
+        "retrieved": 51,
+        "pool": 23,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {
+          "Yakitate!! Japan": "already shown or a reference title",
+          "Iron Wok Jan!": "already shown or a reference title",
+          "Ben-To": "already shown or a reference title"
+        },
+        "good_in_pool_not_picked": [
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Gourmet Girl Graffiti"
+        ],
+        "good_never_retrieved": 3
+      }
+    },
+    {
+      "id": "food-wars-complaint",
+      "query": "these arent really related to food wars, I want cooking shows",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "Got it. Cooking first, rivalries optional.",
+      "picks": [
+        {
+          "id": 186003,
+          "title": "Fermat Kitchen",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 156067,
+          "title": "Campfire Cooking in Another World with my Absurd Skill",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20744,
+          "title": "Gourmet Girl Graffiti",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "refine",
+      "latency_s": 9.45,
+      "tokens": 7011,
+      "request_id": "5cc3dd9b1abc464480322c9e5dc46fa7",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Fantasy"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking competitions",
+            "food battles",
+            "high school"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Isekai Izakaya: Japanese Food From Another World",
+            "Koufuku Graffiti",
+            "Shokugeki no Soma",
+            "Ramen Daisuki Koizumi-san",
+            "Doraemon: Nobita's New Dinosaur (for cooking segments)",
+            "Sōmen Nara Matsuura"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "TV",
+              "OVA"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 45,
+          "suggested": 4,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Fantasy",
+          "matched_tags": "School"
+        },
+        "retrieved": 55,
+        "pool": 27,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {
+          "Yakitate!! Japan": "already shown or a reference title",
+          "Iron Wok Jan!": "already shown or a reference title",
+          "Ben-To": "already shown or a reference title",
+          "Isekai Izakaya: Japanese Food From Another World": "format ONA not requested"
+        },
+        "good_in_pool_not_picked": [
+          "Toriko",
+          "Restaurant to Another World",
+          "Delicious in Dungeon"
+        ],
+        "good_never_retrieved": 3
+      }
+    }
+  ],
+  "settings": {
+    "model_understand": "gpt-4o-mini",
+    "model_extract": "gpt-4o-mini",
+    "model_rank": "gpt-6.2-sol",
+    "model_qa": "gpt-4o-mini"
+  }
+}

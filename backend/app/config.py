@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     # One model per pipeline stage, so evals can compare cost/quality per stage.
     model_understand: str = "gpt-4o-mini"
     model_extract: str = "gpt-4o-mini"
-    model_rank: str = "gpt-4o-mini"
+    model_rank: str = "gpt-6.2-sol"  # chosen by evals: Food Wars cases 5/9 -> 9/9 vs gpt-4o-mini
     model_qa: str = "gpt-4o-mini"
 
     host: str = "127.0.0.1"
@@ -29,6 +29,9 @@ class Settings(BaseSettings):
 
     anilist_url: str = "https://graphql.anilist.co"
     http_timeout_seconds: float = 15.0
+    # AniList rate-limits per client (30/min when degraded). Evals raise these to wait it out.
+    anilist_retries: int = 2
+    anilist_max_wait_seconds: float = 10.0
     llm_timeout_seconds: float = 60.0
 
     # Q&A agent uses the AniList MCP server; the recommend pipeline does not need it.

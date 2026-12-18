@@ -1,0 +1,5277 @@
+{
+  "label": "fix1-3-x3",
+  "summary": {
+    "cases": 66,
+    "passed": 59,
+    "pass_rate": 0.894,
+    "errors": 0,
+    "mode_accuracy": 1.0,
+    "recommend_cases": 54,
+    "hit_rate": 0.926,
+    "empty_rate": 0.037,
+    "picks": 156,
+    "good_share": 0.75,
+    "bad_share": 0.032,
+    "violation_share": 0.0,
+    "unlabeled_share": 0.218,
+    "median_latency_s": 6.545,
+    "p90_latency_s": 40.73,
+    "mean_tokens": 4968
+  },
+  "results": [
+    {
+      "id": "like-food-wars",
+      "query": "something like food wars",
+      "error": null,
+      "passed": false,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Food competitions with a twist!",
+      "picks": [
+        {
+          "id": 20464,
+          "title": "HAIKYU!!",
+          "label": "bad",
+          "problems": []
+        },
+        {
+          "id": 105333,
+          "title": "Dr. STONE",
+          "label": "bad",
+          "problems": []
+        },
+        {
+          "id": 156067,
+          "title": "Campfire Cooking in Another World with my Absurd Skill",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [
+        "bad pick: HAIKYU!!",
+        "bad pick: Dr. STONE"
+      ],
+      "expect_mode": "recommend",
+      "latency_s": 6.16,
+      "tokens": 5758,
+      "request_id": "1192b06f0ba14b2eaa82e4021cef9f57",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Slice of Life"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking competition",
+            "food battles",
+            "high school life"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "Shokugeki no Soma: The Second Plate",
+            "Haikyuu!!",
+            "Welcome to the Ballroom",
+            "Kakushigoto",
+            "Gakuen Babysitters"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Slice of Life",
+          "matched_tags": ""
+        },
+        "retrieved": 33,
+        "pool": 23,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Delicious in Dungeon",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Ben-To",
+          "Delicious in Dungeon",
+          "Fermat Kitchen"
+        ],
+        "good_never_retrieved": 5
+      }
+    },
+    {
+      "id": "like-food-wars-any-others",
+      "query": "any others?",
+      "error": null,
+      "passed": false,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "More cooking battles await!",
+      "picks": [
+        {
+          "id": 110,
+          "title": "Cooking Master Boy",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20744,
+          "title": "Gourmet Girl Graffiti",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 98659,
+          "title": "Classroom of the Elite",
+          "label": "bad",
+          "problems": []
+        }
+      ],
+      "failures": [
+        "bad pick: Classroom of the Elite"
+      ],
+      "expect_mode": "refine",
+      "latency_s": 48.78,
+      "tokens": 7837,
+      "request_id": "ca89e51c74454570b91a46d6f1d6fe2e",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Ecchi"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking battles",
+            "food competition",
+            "high school"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Shokugeki no Soma",
+            "Koufuku Graffiti",
+            "Isekai Izakaya: Japanese Food From Another World",
+            "Ben-To",
+            "Toriko",
+            "Yumeiro Patissiere",
+            "Cooking Master Boy",
+            "Mitsuboshi Colors"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 45,
+          "suggested": 8,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Ecchi",
+          "matched_tags": "School"
+        },
+        "retrieved": 58,
+        "pool": 33,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen",
+          "Cooking Master Boy"
+        ],
+        "good_dropped": {
+          "Toriko": "already shown or a reference title",
+          "Ben-To": "already shown or a reference title",
+          "Isekai Izakaya: Japanese Food From Another World": "already shown or a reference title"
+        },
+        "good_in_pool_not_picked": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Delicious in Dungeon",
+          "Fermat Kitchen"
+        ],
+        "good_never_retrieved": 2
+      }
+    },
+    {
+      "id": "food-wars-complaint",
+      "query": "these arent really related to food wars, I want cooking shows",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "Culinary battles and tasty adventures await!",
+      "picks": [
+        {
+          "id": 153518,
+          "title": "Delicious in Dungeon",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 110,
+          "title": "Cooking Master Boy",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 204060,
+          "title": "Iron Wok Jan!",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "refine",
+      "latency_s": 6.86,
+      "tokens": 5880,
+      "request_id": "dc15fbac41704584b2d1783d89b92410",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Slice of Life"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking battles",
+            "high school",
+            "culinary competition"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Koufuku Graffiti",
+            "Gourmet Girl Graffiti",
+            "Yakitate!! Japan",
+            "Isekai Izakaya: Japanese Food From Another World",
+            "Cooking Master Boy",
+            "Food Empire",
+            "Miira no Kaikata"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "TV",
+              "OVA",
+              "OVA"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 45,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Slice of Life",
+          "matched_tags": "School"
+        },
+        "retrieved": 47,
+        "pool": 22,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen",
+          "Cooking Master Boy"
+        ],
+        "good_dropped": {
+          "Yakitate!! Japan": "already shown or a reference title",
+          "Ben-To": "already shown or a reference title",
+          "Isekai Izakaya: Japanese Food From Another World": "already shown or a reference title"
+        },
+        "good_in_pool_not_picked": [
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_never_retrieved": 2
+      }
+    },
+    {
+      "id": "like-cowboy-bebop",
+      "query": "anime like Cowboy Bebop",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Action-packed adventures with a twist.",
+      "picks": [
+        {
+          "id": 205,
+          "title": "Samurai Champloo",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 889,
+          "title": "Black Lagoon",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 2251,
+          "title": "Baccano!",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 46.59,
+      "tokens": 4450,
+      "request_id": "7ff8e3bb399b4245be31d88021e766a7",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Cowboy Bebop"
+          ],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Samurai Champloo",
+            "Space Dandy",
+            "Black Lagoon",
+            "Trigun",
+            "Wolf's Rain",
+            "Baccano!"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 0,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 16,
+        "pool": 16,
+        "good_retrieved": [
+          "Samurai Champloo",
+          "Trigun",
+          "Outlaw Star",
+          "Space Dandy",
+          "Black Lagoon",
+          "Baccano!",
+          "Ghost in the Shell: Stand Alone Complex",
+          "Cyberpunk: Edgerunners",
+          "Darker than Black",
+          "Michiko & Hatchin",
+          "Great Pretender",
+          "Wolf's Rain"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Trigun",
+          "Outlaw Star",
+          "Space Dandy",
+          "Ghost in the Shell: Stand Alone Complex",
+          "Cyberpunk: Edgerunners",
+          "Darker than Black",
+          "Michiko & Hatchin",
+          "Great Pretender",
+          "Wolf's Rain"
+        ],
+        "good_never_retrieved": 6
+      }
+    },
+    {
+      "id": "bebop-shorter",
+      "query": "shorter ones please, under 13 episodes",
+      "error": null,
+      "passed": false,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "Short adventures with a twist!",
+      "picks": [
+        {
+          "id": 227,
+          "title": "FLCL",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 7785,
+          "title": "The Tatami Galaxy",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 486,
+          "title": "Kino's Journey",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [
+        "no pick from the good list"
+      ],
+      "expect_mode": "refine",
+      "latency_s": 5.43,
+      "tokens": 3801,
+      "request_id": "07dfc0f815224147932d3f041704eb56",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Cowboy Bebop"
+          ],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Kino's Journey",
+            "FLCL",
+            "Yuri!!! on ICE",
+            "Mushishi",
+            "The Tatami Galaxy",
+            "Akanesasu Shoujo"
+          ],
+          "constraints": {
+            "max_episodes": 13,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 36,
+        "pool": 11,
+        "good_retrieved": [
+          "Cyberpunk: Edgerunners",
+          "Baccano!",
+          "Space Dandy",
+          "TRIGUN STAMPEDE"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Cyberpunk: Edgerunners",
+          "Baccano!",
+          "Space Dandy",
+          "TRIGUN STAMPEDE"
+        ],
+        "good_never_retrieved": 8
+      }
+    },
+    {
+      "id": "fantasy-romance",
+      "query": "best fantasy romance anime",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Enchanting tales of love and magic await!",
+      "picks": [
+        {
+          "id": 431,
+          "title": "Howl‘s Moving Castle",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 14713,
+          "title": "Kamisama Kiss",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 113260,
+          "title": "Heaven Official's Blessing",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 5.85,
+      "tokens": 3451,
+      "request_id": "04691f3cfc0145a0b77754d583c19a8d",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy",
+            "Romance"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Your Lie in April",
+            "Toradora!",
+            "The Ancient Magus' Bride",
+            "Fruits Basket",
+            "Kamisama Kiss",
+            "Sword Art Online"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Fantasy, Romance",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 10,
+        "good_retrieved": [
+          "Howl‘s Moving Castle",
+          "Kamisama Kiss"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [],
+        "good_never_retrieved": 9
+      }
+    },
+    {
+      "id": "short-comedy",
+      "query": "short comedy anime under 13 episodes",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Short laughs. Perfect for a quick watch!",
+      "picks": [
+        {
+          "id": 21202,
+          "title": "KONOSUBA -God's blessing on this wonderful world!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21087,
+          "title": "One-Punch Man",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 7785,
+          "title": "The Tatami Galaxy",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 43.52,
+      "tokens": 2787,
+      "request_id": "494657d91f6641da898202afa72852c6",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Comedy"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Aggretsuko",
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "One Punch Man",
+            "Baka and Test: Summon the Beasts",
+            "Gakuen Handsome",
+            "Demi-chan wa Kataritai"
+          ],
+          "constraints": {
+            "max_episodes": 12,
+            "min_episodes": 1,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "TV"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Comedy",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 6,
+        "good_retrieved": [
+          "BOCCHI THE ROCK!",
+          "KONOSUBA -God's blessing on this wonderful world!"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "BOCCHI THE ROCK!"
+        ],
+        "good_never_retrieved": 15
+      }
+    },
+    {
+      "id": "dark-psych-2010s",
+      "query": "dark psychological thriller anime from the 2010s",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Dark psychological tales await you.",
+      "picks": [
+        {
+          "id": 13601,
+          "title": "PSYCHO-PASS",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 101759,
+          "title": "The Promised Neverland",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21234,
+          "title": "ERASED",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 5.9,
+      "tokens": 4200,
+      "request_id": "44c4101c735f4ca3a35c49830830a077",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Psychological",
+            "Thriller"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "dark",
+            "psychological",
+            "thriller"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Paranoia Agent",
+            "Psycho-Pass",
+            "Another",
+            "Mirai Nikki",
+            "The Promised Neverland",
+            "Death Parade"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": 2010,
+            "year_to": 2019,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Psychological, Thriller",
+          "matched_tags": ""
+        },
+        "retrieved": 19,
+        "pool": 14,
+        "good_retrieved": [
+          "The Promised Neverland",
+          "ERASED",
+          "PSYCHO-PASS",
+          "Steins;Gate",
+          "The Future Diary",
+          "Another",
+          "BANANA FISH"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Steins;Gate",
+          "The Future Diary",
+          "Another",
+          "BANANA FISH"
+        ],
+        "good_never_retrieved": 8
+      }
+    },
+    {
+      "id": "cozy-slice-of-life",
+      "query": "something cozy and slice of life to relax with",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Comforting tales to warm your heart.",
+      "picks": [
+        {
+          "id": 20722,
+          "title": "Barakamon",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 130003,
+          "title": "BOCCHI THE ROCK!",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 10162,
+          "title": "Bunny Drop",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 23.06,
+      "tokens": 4578,
+      "request_id": "bc3987a7b82f46fbb3af8f589e1673de",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Slice of Life"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cozy",
+            "relaxation"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "March Comes in Like a Lion",
+            "Barakamon",
+            "Usagi Drop",
+            "Shouwa Genroku Rakugo Shinjuu",
+            "My Roommate is a Cat",
+            "Natsume's Book of Friends"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 45,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Slice of Life",
+          "matched_tags": "Iyashikei"
+        },
+        "retrieved": 39,
+        "pool": 16,
+        "good_retrieved": [
+          "MUSHI-SHI",
+          "Barakamon",
+          "Frieren: Beyond Journey's End",
+          "Bunny Drop"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "MUSHI-SHI",
+          "Frieren: Beyond Journey's End"
+        ],
+        "good_never_retrieved": 17
+      }
+    },
+    {
+      "id": "like-death-note",
+      "query": "anime like death note",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Psychological thrillers with mind games!",
+      "picks": [
+        {
+          "id": 101759,
+          "title": "The Promised Neverland",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 19,
+          "title": "Monster",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 1575,
+          "title": "Code Geass: Lelouch of the Rebellion",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 31.42,
+      "tokens": 5163,
+      "request_id": "d0fad1bac3034196bf7e4a373ba064a1",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Death Note"
+          ],
+          "genres": [
+            "Psychological",
+            "Thriller",
+            "Mystery"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "mind games",
+            "supernatural",
+            "cat and mouse"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Code Geass: Lelouch of the Rebellion",
+            "Paranoia Agent",
+            "Monster",
+            "Psycho-Pass",
+            "Steins;Gate",
+            "The Promised Neverland"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Psychological, Thriller, Mystery",
+          "matched_tags": ""
+        },
+        "retrieved": 25,
+        "pool": 19,
+        "good_retrieved": [
+          "Code Geass: Lelouch of the Rebellion",
+          "Monster",
+          "PSYCHO-PASS",
+          "The Promised Neverland",
+          "Kaiji - Ultimate Survivor",
+          "Parasyte -the maxim-",
+          "Talentless Nana",
+          "Moriarty the Patriot",
+          "ERASED",
+          "Terror in Resonance",
+          "Steins;Gate"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "PSYCHO-PASS",
+          "Kaiji - Ultimate Survivor",
+          "Parasyte -the maxim-",
+          "Talentless Nana",
+          "Moriarty the Patriot",
+          "ERASED",
+          "Terror in Resonance",
+          "Steins;Gate"
+        ],
+        "good_never_retrieved": 5
+      }
+    },
+    {
+      "id": "movie-to-cry",
+      "query": "a movie that will make me cry",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Get your tissues ready!",
+      "picks": [
+        {
+          "id": 99750,
+          "title": "I Want to Eat Your Pancreas",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20954,
+          "title": "A Silent Voice",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 578,
+          "title": "Grave of the Fireflies",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 5.87,
+      "tokens": 3319,
+      "request_id": "c6ddcdf3bef94b48814e0e9dd5ee4d82",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "heartfelt",
+            "emotional",
+            "tearjerker"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Your Name",
+            "A Silent Voice",
+            "Grave of the Fireflies",
+            "The Garden of Words",
+            "I Want to Eat Your Pancreas",
+            "When Marnie Was There"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "MOVIE"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 9,
+        "good_retrieved": [
+          "A Silent Voice",
+          "Grave of the Fireflies",
+          "I Want to Eat Your Pancreas",
+          "The Garden of Words",
+          "LOOK BACK"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "The Garden of Words",
+          "LOOK BACK"
+        ],
+        "good_never_retrieved": 13
+      }
+    },
+    {
+      "id": "sports-not-volleyball",
+      "query": "sports anime but not volleyball",
+      "error": null,
+      "passed": false,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "I couldn't find anything that fits all of that. Could you loosen a constraint — for example the episode count or the year range?",
+      "picks": [],
+      "failures": [
+        "0 picks < 1",
+        "no pick from the good list"
+      ],
+      "expect_mode": "recommend",
+      "latency_s": 3.23,
+      "tokens": 1050,
+      "request_id": "bd926e5cc0a84b56a65a85491d511236",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Sports"
+          ],
+          "excluded_genres": [
+            "Sports"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Haikyuu!!",
+            "Kuroko's Basketball",
+            "Yuri on Ice",
+            "Free! Iwatobi Swim Club",
+            "Daiya no Ace",
+            "Ace of Diamonds"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Sports",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 0,
+        "good_retrieved": [
+          "Kuroko's Basketball",
+          "Ping Pong the Animation",
+          "Hajime no Ippo: The Fighting!",
+          "Free! -Iwatobi Swim Club-",
+          "Ace of the Diamond"
+        ],
+        "good_dropped": {
+          "Kuroko's Basketball": "excluded genre",
+          "Ping Pong the Animation": "excluded genre",
+          "Hajime no Ippo: The Fighting!": "excluded genre",
+          "Free! -Iwatobi Swim Club-": "excluded genre",
+          "Ace of the Diamond": "excluded genre"
+        },
+        "good_in_pool_not_picked": [],
+        "good_never_retrieved": 14
+      }
+    },
+    {
+      "id": "mecha-not-gundam",
+      "query": "mecha anime that isn't gundam",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Epic mecha battles await you!",
+      "picks": [
+        {
+          "id": 1575,
+          "title": "Code Geass: Lelouch of the Rebellion",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 2001,
+          "title": "Gurren Lagann",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 237,
+          "title": "Eureka Seven",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.8,
+      "tokens": 3548,
+      "request_id": "b2b2aa1640f94397be604745d581de1d",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Mecha"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Code Geass: Lelouch of the Rebellion",
+            "Neon Genesis Evangelion",
+            "Tengen Toppa Gurren Lagann",
+            "Aldnoah.Zero",
+            "Eureka Seven",
+            "Kurogane no Linebarrels"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Mecha",
+          "matched_tags": ""
+        },
+        "retrieved": 18,
+        "pool": 10,
+        "good_retrieved": [
+          "Neon Genesis Evangelion",
+          "Code Geass: Lelouch of the Rebellion",
+          "Gurren Lagann",
+          "Eureka Seven",
+          "ALDNOAH.ZERO",
+          "86 EIGHTY-SIX"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Neon Genesis Evangelion",
+          "ALDNOAH.ZERO",
+          "86 EIGHTY-SIX"
+        ],
+        "good_never_retrieved": 13
+      }
+    },
+    {
+      "id": "isekai-not-op",
+      "query": "an isekai where the main character isn't overpowered",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Isekai with a relatable protagonist. Enjoy!",
+      "picks": [
+        {
+          "id": 154587,
+          "title": "Frieren: Beyond Journey’s End",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 108465,
+          "title": "Mushoku Tensei: Jobless Reincarnation",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 15809,
+          "title": "The Devil is a Part-Timer!",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 45.96,
+      "tokens": 4565,
+      "request_id": "c28941d00d434c9b8c6542cac607abbb",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy",
+            "Adventure"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "non-overpowered protagonist",
+            "isekai",
+            "slice of life"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Re:Zero - Starting Life in Another World",
+            "Konosuba: God's Blessing on This Wonderful World!",
+            "The Devil is a Part-Timer!",
+            "Jobless Reincarnation: I Will Seriously Try If I Go to Another World",
+            "Grimgar: Ashes and Illusions",
+            "Cautious Hero: The Hero Is Overpowered but Overly Cautious"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 45,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Fantasy, Adventure",
+          "matched_tags": "Isekai"
+        },
+        "retrieved": 33,
+        "pool": 15,
+        "good_retrieved": [
+          "Re:ZERO -Starting Life in Another World-",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Mushoku Tensei: Jobless Reincarnation"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Re:ZERO -Starting Life in Another World-",
+          "KONOSUBA -God's blessing on this wonderful world!"
+        ],
+        "good_never_retrieved": 11
+      }
+    },
+    {
+      "id": "like-spirited-away",
+      "query": "something like spirited away",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Magical adventures and whimsical worlds await!",
+      "picks": [
+        {
+          "id": 431,
+          "title": "Howl‘s Moving Castle",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 164,
+          "title": "Princess Mononoke",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 523,
+          "title": "My Neighbor Totoro",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.37,
+      "tokens": 4541,
+      "request_id": "df941782d737441e86345c2f457ff4e8",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Spirited Away"
+          ],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "My Neighbor Totoro",
+            "Princess Mononoke",
+            "Howl's Moving Castle",
+            "Ponyo",
+            "The Secret World of Arrietty",
+            "The Cat Returns"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 0,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 16,
+        "pool": 16,
+        "good_retrieved": [
+          "Princess Mononoke",
+          "My Neighbor Totoro",
+          "Howl‘s Moving Castle",
+          "Kiki's Delivery Service",
+          "Ponyo",
+          "Castle in the Sky",
+          "The Secret World of Arrietty",
+          "Suzume",
+          "The Boy and the Heron",
+          "Nausicaä of the Valley of the Wind",
+          "Into the Forest of Fireflies' Light"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Kiki's Delivery Service",
+          "Ponyo",
+          "Castle in the Sky",
+          "The Secret World of Arrietty",
+          "Suzume",
+          "The Boy and the Heron",
+          "Nausicaä of the Valley of the Wind",
+          "Into the Forest of Fireflies' Light"
+        ],
+        "good_never_retrieved": 10
+      }
+    },
+    {
+      "id": "long-binge",
+      "query": "a long anime to binge, 100+ episodes",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Binge-worthy adventures ahead!",
+      "picks": [
+        {
+          "id": 20,
+          "title": "Naruto",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 269,
+          "title": "Bleach",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 11061,
+          "title": "Hunter x Hunter (2011)",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.55,
+      "tokens": 4063,
+      "request_id": "1384cb079487486c96ecfd438e86b46f",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "One Piece",
+            "Naruto",
+            "Bleach",
+            "Fairy Tail",
+            "Hunter x Hunter",
+            "Attack on Titan"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": 100,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 19,
+        "pool": 14,
+        "good_retrieved": [
+          "ONE PIECE",
+          "Naruto",
+          "Gintama",
+          "Hunter x Hunter (2011)",
+          "Bleach",
+          "Fairy Tail",
+          "Dragon Ball Z",
+          "Legend of the Galactic Heroes",
+          "Yu Yu Hakusho: Ghostfiles",
+          "Black Clover",
+          "Slam Dunk"
+        ],
+        "good_dropped": {
+          "Dragon Ball Z": "sequel"
+        },
+        "good_in_pool_not_picked": [
+          "ONE PIECE",
+          "Gintama",
+          "Fairy Tail",
+          "Legend of the Galactic Heroes",
+          "Yu Yu Hakusho: Ghostfiles",
+          "Black Clover",
+          "Slam Dunk"
+        ],
+        "good_never_retrieved": 7
+      }
+    },
+    {
+      "id": "like-gintama",
+      "query": "anime like gintama",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Funny and action-packed like Gintama!",
+      "picks": [
+        {
+          "id": 21202,
+          "title": "KONOSUBA -God's blessing on this wonderful world!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21804,
+          "title": "The Disastrous Life of Saiki K.",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 205,
+          "title": "Samurai Champloo",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 47.62,
+      "tokens": 6710,
+      "request_id": "c198e48f11a74a31a3d266510c3cf17a",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Gintama"
+          ],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "comedy",
+            "parody",
+            "action",
+            "samurai",
+            "slice of life"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "One Piece",
+            "Saiki Kusuo no Psi-nan",
+            "The Disastrous Life of Saiki K.",
+            "Kekkai Sensen",
+            "JoJo's Bizarre Adventure"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 30,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": "Parody, Acting, Samurai"
+        },
+        "retrieved": 47,
+        "pool": 28,
+        "good_retrieved": [
+          "The Disastrous Life of Saiki K.",
+          "SKET Dance",
+          "Daily Lives of High School Boys",
+          "Grand Blue Dreaming",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Beelzebub"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "SKET Dance",
+          "Daily Lives of High School Boys",
+          "Grand Blue Dreaming",
+          "Beelzebub"
+        ],
+        "good_never_retrieved": 12
+      }
+    },
+    {
+      "id": "fantasy-no-romance",
+      "query": "fantasy anime with no romance at all",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Epic adventures without romance.",
+      "picks": [
+        {
+          "id": 11061,
+          "title": "Hunter x Hunter (2011)",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 5114,
+          "title": "Fullmetal Alchemist: Brotherhood",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20751,
+          "title": "MUSHI-SHI The Next Passage 2",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.25,
+      "tokens": 3440,
+      "request_id": "1c67a8d5b7ba45319f04702a5b4588a1",
+      "run": 1,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy"
+          ],
+          "excluded_genres": [
+            "Romance"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Made in Abyss",
+            "Re:Zero - Starting Life in Another World",
+            "Magi: The Labyrinth of Magic",
+            "The Rising of the Shield Hero",
+            "To Your Eternity",
+            "No Game No Life"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Fantasy",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 10,
+        "good_retrieved": [
+          "Frieren: Beyond Journey's End",
+          "Made in Abyss",
+          "Fullmetal Alchemist: Brotherhood",
+          "Magi: The Labyrinth of Magic"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Frieren: Beyond Journey's End",
+          "Made in Abyss",
+          "Magi: The Labyrinth of Magic"
+        ],
+        "good_never_retrieved": 9
+      }
+    },
+    {
+      "id": "q-mushishi-director",
+      "query": "who directed Mushishi?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "question",
+      "message": "Mushishi was directed by Hiroshi Nagahama.",
+      "picks": [],
+      "failures": [],
+      "expect_mode": "question",
+      "latency_s": 11.6,
+      "tokens": 18367,
+      "request_id": "7e6a19671fd94ccf8311c5ed3294474c",
+      "run": 1
+    },
+    {
+      "id": "q-bebop-episodes",
+      "query": "how many episodes does cowboy bebop have?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "question",
+      "message": "Cowboy Bebop has 26 episodes.",
+      "picks": [],
+      "failures": [],
+      "expect_mode": "question",
+      "latency_s": 10.09,
+      "tokens": 10339,
+      "request_id": "112179529d27450286f0c2102af28c3a",
+      "run": 1
+    },
+    {
+      "id": "chat-greeting",
+      "query": "hi elizabeth!",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "chat",
+      "message": "Hello! How can I assist you with anime today?",
+      "picks": [],
+      "failures": [],
+      "expect_mode": "chat",
+      "latency_s": 2.47,
+      "tokens": 1019,
+      "request_id": "f2515840368f4d14afc2e64b4462592d",
+      "run": 1
+    },
+    {
+      "id": "chat-off-topic",
+      "query": "what's the weather in tokyo today?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "chat",
+      "message": "I’m all about anime! What do you want to watch?",
+      "picks": [],
+      "failures": [],
+      "expect_mode": "chat",
+      "latency_s": 2.46,
+      "tokens": 1027,
+      "request_id": "e14a0f2f07444fb19d454ea3165db5f0",
+      "run": 1
+    },
+    {
+      "id": "like-food-wars",
+      "query": "something like food wars",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "For culinary battles and competitions!",
+      "picks": [
+        {
+          "id": 28,
+          "title": "Yakitate!! Japan",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 10396,
+          "title": "Ben-To",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 10033,
+          "title": "Toriko",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.15,
+      "tokens": 5567,
+      "request_id": "f2b28f45b0624642b8920c67ff37c489",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Slice of Life"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking competition",
+            "student rivalry",
+            "gourmet food"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Shokugeki no Soma",
+            "Koufuku Graffiti",
+            "Ben-To",
+            "Yakitate!! Japan",
+            "Isekai Izakaya: Japanese Food From Another World",
+            "Hanasaku Iroha"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Slice of Life",
+          "matched_tags": ""
+        },
+        "retrieved": 33,
+        "pool": 22,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Iron Wok Jan!",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_never_retrieved": 3
+      }
+    },
+    {
+      "id": "like-food-wars-any-others",
+      "query": "any others?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "Delightful culinary adventures to savor!",
+      "picks": [
+        {
+          "id": 153518,
+          "title": "Delicious in Dungeon",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 10033,
+          "title": "Toriko",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 170,
+          "title": "Slam Dunk",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "refine",
+      "latency_s": 15.11,
+      "tokens": 5865,
+      "request_id": "6bb67af69789457d9723b563a3c9b38d",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Slice of Life"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking battles",
+            "culinary school",
+            "food competition"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Cautious Hero: The Hero Is Overpowered but Overly Cautious",
+            "The God of High School",
+            "Let's Make a Mug Too",
+            "BanG Dream!",
+            "Yuru Camp",
+            "KonoSuba: God's Blessing on This Wonderful World!"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Slice of Life",
+          "matched_tags": ""
+        },
+        "retrieved": 35,
+        "pool": 22,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Delicious in Dungeon",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {
+          "Ben-To": "already shown or a reference title"
+        },
+        "good_in_pool_not_picked": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Fermat Kitchen"
+        ],
+        "good_never_retrieved": 5
+      }
+    },
+    {
+      "id": "food-wars-complaint",
+      "query": "these arent really related to food wars, I want cooking shows",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "Cooking battles and delicious cuisine await!",
+      "picks": [
+        {
+          "id": 28,
+          "title": "Yakitate!! Japan",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 110,
+          "title": "Cooking Master Boy",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 10396,
+          "title": "Ben-To",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "refine",
+      "latency_s": 5.92,
+      "tokens": 5846,
+      "request_id": "7b337737ceca483983167b73851013de",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Fantasy"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking battles",
+            "food competition",
+            "slice of life"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Shokugeki no Soma",
+            "Koufuku Graffiti",
+            "Yakitate!! Japan",
+            "Cooking Master Boy",
+            "Kyou no Gonon",
+            "Ben-To"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Fantasy",
+          "matched_tags": ""
+        },
+        "retrieved": 32,
+        "pool": 22,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen",
+          "Cooking Master Boy"
+        ],
+        "good_dropped": {
+          "Toriko": "already shown or a reference title",
+          "Restaurant to Another World": "already shown or a reference title"
+        },
+        "good_in_pool_not_picked": [
+          "Iron Wok Jan!",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_never_retrieved": 3
+      }
+    },
+    {
+      "id": "like-cowboy-bebop",
+      "query": "anime like Cowboy Bebop",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Space adventures with a twist!",
+      "picks": [
+        {
+          "id": 205,
+          "title": "Samurai Champloo",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 400,
+          "title": "Outlaw Star",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 2251,
+          "title": "Baccano!",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 48.42,
+      "tokens": 7049,
+      "request_id": "0366a2d7c8ec4c9fb59f2a34b3e46a84",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Cowboy Bebop"
+          ],
+          "genres": [
+            "Action",
+            "Adventure",
+            "Drama",
+            "Sci-Fi"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "space travel",
+            "bounty hunters",
+            "noir",
+            "music"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Samurai Champloo",
+            "Outlaw Star",
+            "Tengen Toppa Gurren Lagann",
+            "Vinland Saga",
+            "Jormungand",
+            "Baccano!"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 31,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Action, Adventure, Drama, Sci-Fi",
+          "matched_tags": "Noir"
+        },
+        "retrieved": 45,
+        "pool": 30,
+        "good_retrieved": [
+          "Samurai Champloo",
+          "Trigun",
+          "Outlaw Star",
+          "Space Dandy",
+          "Black Lagoon",
+          "Baccano!",
+          "Ghost in the Shell: Stand Alone Complex",
+          "Cyberpunk: Edgerunners",
+          "Darker than Black",
+          "Michiko & Hatchin",
+          "Great Pretender"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Trigun",
+          "Space Dandy",
+          "Black Lagoon",
+          "Ghost in the Shell: Stand Alone Complex",
+          "Cyberpunk: Edgerunners",
+          "Darker than Black",
+          "Michiko & Hatchin",
+          "Great Pretender"
+        ],
+        "good_never_retrieved": 7
+      }
+    },
+    {
+      "id": "bebop-shorter",
+      "query": "shorter ones please, under 13 episodes",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "Short adventures await you!",
+      "picks": [
+        {
+          "id": 20057,
+          "title": "Space Dandy",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 120377,
+          "title": "Cyberpunk: Edgerunners",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 151040,
+          "title": "TRIGUN STAMPEDE",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "refine",
+      "latency_s": 6.14,
+      "tokens": 2768,
+      "request_id": "6883d9e42d4b43b280a70085728af673",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Cowboy Bebop"
+          ],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Samurai Champloo",
+            "Space Dandy",
+            "Black Lagoon"
+          ],
+          "constraints": {
+            "max_episodes": 13,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 15,
+          "suggested": 3,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 30,
+        "pool": 5,
+        "good_retrieved": [
+          "Cyberpunk: Edgerunners",
+          "Baccano!",
+          "Space Dandy",
+          "TRIGUN STAMPEDE"
+        ],
+        "good_dropped": {
+          "Baccano!": "already shown or a reference title"
+        },
+        "good_in_pool_not_picked": [],
+        "good_never_retrieved": 8
+      }
+    },
+    {
+      "id": "fantasy-romance",
+      "query": "best fantasy romance anime",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Magical tales of love await you.",
+      "picks": [
+        {
+          "id": 431,
+          "title": "Howl‘s Moving Castle",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21355,
+          "title": "Re:ZERO -Starting Life in Another World-",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 11757,
+          "title": "Sword Art Online",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 5.53,
+      "tokens": 3477,
+      "request_id": "753e3fad5ccf44efb2381f754d55f665",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy",
+            "Romance"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Your Lie in April",
+            "Toradora!",
+            "Fruits Basket",
+            "The Ancient Magus' Bride",
+            "Sword Art Online",
+            "Re:Zero – Starting Life in Another World"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Fantasy, Romance",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 10,
+        "good_retrieved": [
+          "Howl‘s Moving Castle"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [],
+        "good_never_retrieved": 10
+      }
+    },
+    {
+      "id": "short-comedy",
+      "query": "short comedy anime under 13 episodes",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Short and funny options for you!",
+      "picks": [
+        {
+          "id": 21202,
+          "title": "KONOSUBA -God's blessing on this wonderful world!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 99366,
+          "title": "Chio's School Road",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 130003,
+          "title": "BOCCHI THE ROCK!",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 9.22,
+      "tokens": 2623,
+      "request_id": "8c528f36acef4a21b38639e6407a6fa9",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Comedy"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Aggretsuko",
+            "The Dormitory Diaries",
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "Yuri!!! on ICE",
+            "Chio's School Road",
+            "Demi-chan wa Kataritai"
+          ],
+          "constraints": {
+            "max_episodes": 13,
+            "min_episodes": 1,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "TV"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Comedy",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 5,
+        "good_retrieved": [
+          "BOCCHI THE ROCK!",
+          "KONOSUBA -God's blessing on this wonderful world!"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [],
+        "good_never_retrieved": 15
+      }
+    },
+    {
+      "id": "dark-psych-2010s",
+      "query": "dark psychological thriller anime from the 2010s",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Intense mind games and dark themes await!",
+      "picks": [
+        {
+          "id": 13601,
+          "title": "PSYCHO-PASS",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21234,
+          "title": "ERASED",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20931,
+          "title": "Death Parade",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 32.31,
+      "tokens": 4066,
+      "request_id": "29d99c8c23274ff19d505d47c3016cd2",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Psychological",
+            "Thriller"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "dark themes",
+            "intense atmosphere",
+            "mind games"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Paranoia Agent",
+            "The Promised Neverland",
+            "Psycho-Pass",
+            "Another",
+            "Death Parade",
+            "Higurashi: When They Cry"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": 2010,
+            "year_to": 2019,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Psychological, Thriller",
+          "matched_tags": ""
+        },
+        "retrieved": 19,
+        "pool": 13,
+        "good_retrieved": [
+          "The Promised Neverland",
+          "ERASED",
+          "PSYCHO-PASS",
+          "Steins;Gate",
+          "Another",
+          "BANANA FISH"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "The Promised Neverland",
+          "Steins;Gate",
+          "Another",
+          "BANANA FISH"
+        ],
+        "good_never_retrieved": 9
+      }
+    },
+    {
+      "id": "cozy-slice-of-life",
+      "query": "something cozy and slice of life to relax with",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Cozy vibes for your relaxation.",
+      "picks": [
+        {
+          "id": 20722,
+          "title": "Barakamon",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 9989,
+          "title": "Anohana: The Flower We Saw That Day",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 130003,
+          "title": "BOCCHI THE ROCK!",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.49,
+      "tokens": 4582,
+      "request_id": "165e3d81c04e47c585bcf6881be00f6a",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Slice of Life"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cozy",
+            "relaxing"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Natsume's Book of Friends",
+            "March Comes in Like a Lion",
+            "Barakamon",
+            "Usagi Drop",
+            "Anohana: The Flower We Saw That Day",
+            "My Neighbor Totoro"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 45,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Slice of Life",
+          "matched_tags": "Iyashikei"
+        },
+        "retrieved": 39,
+        "pool": 16,
+        "good_retrieved": [
+          "MUSHI-SHI",
+          "Barakamon",
+          "Frieren: Beyond Journey's End",
+          "Bunny Drop"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "MUSHI-SHI",
+          "Frieren: Beyond Journey's End",
+          "Bunny Drop"
+        ],
+        "good_never_retrieved": 17
+      }
+    },
+    {
+      "id": "like-death-note",
+      "query": "anime like death note",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Mind games and dark themes await you.",
+      "picks": [
+        {
+          "id": 19,
+          "title": "Monster",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 1575,
+          "title": "Code Geass: Lelouch of the Rebellion",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 13601,
+          "title": "PSYCHO-PASS",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 7.02,
+      "tokens": 5493,
+      "request_id": "462334ea50d844a5b8115a7af2fd2147",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Death Note"
+          ],
+          "genres": [
+            "Psychological",
+            "Thriller"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "intense mind games",
+            "cat and mouse",
+            "dark themes"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Code Geass: Lelouch of the Rebellion",
+            "Paranoia Agent",
+            "Monster",
+            "Psycho-Pass",
+            "Steins;Gate",
+            "Future Diary"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Psychological, Thriller",
+          "matched_tags": ""
+        },
+        "retrieved": 30,
+        "pool": 21,
+        "good_retrieved": [
+          "Code Geass: Lelouch of the Rebellion",
+          "Monster",
+          "PSYCHO-PASS",
+          "The Future Diary",
+          "The Promised Neverland",
+          "Kaiji - Ultimate Survivor",
+          "Parasyte -the maxim-",
+          "Talentless Nana",
+          "Moriarty the Patriot",
+          "ERASED",
+          "Terror in Resonance",
+          "Steins;Gate"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "The Future Diary",
+          "The Promised Neverland",
+          "Kaiji - Ultimate Survivor",
+          "Parasyte -the maxim-",
+          "Talentless Nana",
+          "Moriarty the Patriot",
+          "ERASED",
+          "Terror in Resonance",
+          "Steins;Gate"
+        ],
+        "good_never_retrieved": 4
+      }
+    },
+    {
+      "id": "movie-to-cry",
+      "query": "a movie that will make me cry",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Tearjerkers that will touch your heart.",
+      "picks": [
+        {
+          "id": 20954,
+          "title": "A Silent Voice",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 578,
+          "title": "Grave of the Fireflies",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 99750,
+          "title": "I Want to Eat Your Pancreas",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 45.71,
+      "tokens": 3300,
+      "request_id": "4b38d5ecf5cb4a0591db965bcb1c0b7f",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "emotional",
+            "heartwarming",
+            "tearjerker"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Your Name",
+            "A Silent Voice",
+            "Grave of the Fireflies",
+            "The Girl Who Leapt Through Time",
+            "When Marnie Was There",
+            "I Want to Eat Your Pancreas"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "MOVIE"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 9,
+        "good_retrieved": [
+          "A Silent Voice",
+          "Grave of the Fireflies",
+          "I Want to Eat Your Pancreas",
+          "LOOK BACK"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "LOOK BACK"
+        ],
+        "good_never_retrieved": 14
+      }
+    },
+    {
+      "id": "sports-not-volleyball",
+      "query": "sports anime but not volleyball",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "No volleyball allowed! Here are some picks.",
+      "picks": [
+        {
+          "id": 11771,
+          "title": "Kuroko's Basketball",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21709,
+          "title": "Yuri!!! on ICE",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 18507,
+          "title": "Free! -Iwatobi Swim Club-",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.04,
+      "tokens": 3393,
+      "request_id": "e1e1fe7bc82d4b9da3f617866dcdddc0",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Sports"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Haikyuu!!",
+            "Kuroko's Basketball",
+            "Free!",
+            "Chihayafuru",
+            "Yuri on Ice",
+            "Ace of Diamond"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Sports",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 10,
+        "good_retrieved": [
+          "Kuroko's Basketball",
+          "Ping Pong the Animation",
+          "Hajime no Ippo: The Fighting!",
+          "Free! -Iwatobi Swim Club-",
+          "Ace of the Diamond",
+          "Chihayafuru"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Ping Pong the Animation",
+          "Hajime no Ippo: The Fighting!",
+          "Ace of the Diamond",
+          "Chihayafuru"
+        ],
+        "good_never_retrieved": 13
+      }
+    },
+    {
+      "id": "mecha-not-gundam",
+      "query": "mecha anime that isn't gundam",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Mecha gems beyond Gundam!",
+      "picks": [
+        {
+          "id": 30,
+          "title": "Neon Genesis Evangelion",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 2001,
+          "title": "Gurren Lagann",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 237,
+          "title": "Eureka Seven",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.38,
+      "tokens": 3401,
+      "request_id": "1cd3653dc6f04192b9eec5c7d716f66a",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Mecha"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Tengen Toppa Gurren Lagann",
+            "Neon Genesis Evangelion",
+            "Code Geass: Lelouch of the Rebellion",
+            "Eureka Seven",
+            "Aldnoah.Zero",
+            "KonoSuba: God's Blessing on This Wonderful World! (related theme with fantasy elements)"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Mecha",
+          "matched_tags": ""
+        },
+        "retrieved": 17,
+        "pool": 9,
+        "good_retrieved": [
+          "Neon Genesis Evangelion",
+          "Code Geass: Lelouch of the Rebellion",
+          "Gurren Lagann",
+          "Eureka Seven",
+          "ALDNOAH.ZERO",
+          "86 EIGHTY-SIX"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Code Geass: Lelouch of the Rebellion",
+          "ALDNOAH.ZERO",
+          "86 EIGHTY-SIX"
+        ],
+        "good_never_retrieved": 13
+      }
+    },
+    {
+      "id": "isekai-not-op",
+      "query": "an isekai where the main character isn't overpowered",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Isekai with relatable character struggles.",
+      "picks": [
+        {
+          "id": 21355,
+          "title": "Re:ZERO -Starting Life in Another World-",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 15809,
+          "title": "The Devil is a Part-Timer!",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 108268,
+          "title": "Ascendance of a Bookworm",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 7.24,
+      "tokens": 4333,
+      "request_id": "9af417115978407982a1ad8d47dba3de",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "non-op protagonist",
+            "isekai",
+            "realistic adventures"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Re:Zero - Starting Life in Another World",
+            "Konosuba: God's Blessing on This Wonderful World!",
+            "Grimgar: Ashes and Illusions",
+            "The Devil is a Part-Timer!",
+            "Ascendance of a Bookworm",
+            "Cautious Hero: The Hero Is Overpowered but Overly Cautious"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 45,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Fantasy",
+          "matched_tags": "Isekai"
+        },
+        "retrieved": 35,
+        "pool": 14,
+        "good_retrieved": [
+          "Re:ZERO -Starting Life in Another World-",
+          "Ascendance of a Bookworm",
+          "KONOSUBA -God's blessing on this wonderful world!"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "KONOSUBA -God's blessing on this wonderful world!"
+        ],
+        "good_never_retrieved": 11
+      }
+    },
+    {
+      "id": "like-spirited-away",
+      "query": "something like spirited away",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Magical adventures await. Enjoy!",
+      "picks": [
+        {
+          "id": 431,
+          "title": "Howl‘s Moving Castle",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 164,
+          "title": "Princess Mononoke",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 523,
+          "title": "My Neighbor Totoro",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 40.73,
+      "tokens": 4561,
+      "request_id": "ebd64a43165c45a186256259bdf18363",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Spirited Away"
+          ],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "My Neighbor Totoro",
+            "Princess Mononoke",
+            "Howl's Moving Castle",
+            "The Secret World of Arrietty",
+            "Kiki's Delivery Service",
+            " Wolf Children"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 0,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 16,
+        "pool": 16,
+        "good_retrieved": [
+          "Princess Mononoke",
+          "My Neighbor Totoro",
+          "Howl‘s Moving Castle",
+          "Kiki's Delivery Service",
+          "Wolf Children",
+          "Ponyo",
+          "Castle in the Sky",
+          "The Secret World of Arrietty",
+          "Suzume",
+          "The Boy and the Heron",
+          "Nausicaä of the Valley of the Wind",
+          "Into the Forest of Fireflies' Light"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Kiki's Delivery Service",
+          "Wolf Children",
+          "Ponyo",
+          "Castle in the Sky",
+          "The Secret World of Arrietty",
+          "Suzume",
+          "The Boy and the Heron",
+          "Nausicaä of the Valley of the Wind",
+          "Into the Forest of Fireflies' Light"
+        ],
+        "good_never_retrieved": 9
+      }
+    },
+    {
+      "id": "long-binge",
+      "query": "a long anime to binge, 100+ episodes",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Binge-worthy long series!",
+      "picks": [
+        {
+          "id": 20,
+          "title": "Naruto",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 269,
+          "title": "Bleach",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21,
+          "title": "ONE PIECE",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.25,
+      "tokens": 4061,
+      "request_id": "13ca4a8814e140e584256df033eff124",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "One Piece",
+            "Naruto",
+            "Bleach",
+            "Fairy Tail",
+            "Dragon Ball Z",
+            "Sword Art Online"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": 100,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 18,
+        "pool": 14,
+        "good_retrieved": [
+          "ONE PIECE",
+          "Naruto",
+          "Gintama",
+          "Hunter x Hunter (2011)",
+          "Bleach",
+          "Fairy Tail",
+          "Dragon Ball Z",
+          "Legend of the Galactic Heroes",
+          "Yu Yu Hakusho: Ghostfiles",
+          "Black Clover",
+          "Slam Dunk"
+        ],
+        "good_dropped": {
+          "Dragon Ball Z": "sequel"
+        },
+        "good_in_pool_not_picked": [
+          "Gintama",
+          "Hunter x Hunter (2011)",
+          "Fairy Tail",
+          "Legend of the Galactic Heroes",
+          "Yu Yu Hakusho: Ghostfiles",
+          "Black Clover",
+          "Slam Dunk"
+        ],
+        "good_never_retrieved": 7
+      }
+    },
+    {
+      "id": "like-gintama",
+      "query": "anime like gintama",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Funny, absurd, and unexpected adventures!",
+      "picks": [
+        {
+          "id": 21202,
+          "title": "KONOSUBA -God's blessing on this wonderful world!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21087,
+          "title": "One-Punch Man",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21507,
+          "title": "Mob Psycho 100",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 5.96,
+      "tokens": 5045,
+      "request_id": "325596c295c7427693012476bb25fe15",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Gintama"
+          ],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "One Punch Man",
+            "The Disastrous Life of Saiki K.",
+            "Soul Eater",
+            "Noragami",
+            "Mob Psycho 100"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 0,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 19,
+        "good_retrieved": [
+          "The Disastrous Life of Saiki K.",
+          "SKET Dance",
+          "Daily Lives of High School Boys",
+          "Grand Blue Dreaming",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Beelzebub",
+          "One-Punch Man"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "The Disastrous Life of Saiki K.",
+          "SKET Dance",
+          "Daily Lives of High School Boys",
+          "Grand Blue Dreaming",
+          "Beelzebub"
+        ],
+        "good_never_retrieved": 11
+      }
+    },
+    {
+      "id": "fantasy-no-romance",
+      "query": "fantasy anime with no romance at all",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Epic adventures await without romance!",
+      "picks": [
+        {
+          "id": 11061,
+          "title": "Hunter x Hunter (2011)",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 5114,
+          "title": "Fullmetal Alchemist: Brotherhood",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 97986,
+          "title": "Made in Abyss",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 5.84,
+      "tokens": 3405,
+      "request_id": "f3abc0a119494b0782a3f56447cc6a42",
+      "run": 2,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy"
+          ],
+          "excluded_genres": [
+            "Romance"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Made in Abyss",
+            "Re:Zero - Starting Life in Another World",
+            "Goblin Slayer",
+            "The Rising of the Shield Hero",
+            "The Seven Deadly Sins",
+            "No Game No Life"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Fantasy",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 10,
+        "good_retrieved": [
+          "Frieren: Beyond Journey's End",
+          "Made in Abyss",
+          "Fullmetal Alchemist: Brotherhood"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Frieren: Beyond Journey's End"
+        ],
+        "good_never_retrieved": 10
+      }
+    },
+    {
+      "id": "q-mushishi-director",
+      "query": "who directed Mushishi?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "question",
+      "message": "Mushishi was directed by Hiroshi Nagahama.",
+      "picks": [],
+      "failures": [],
+      "expect_mode": "question",
+      "latency_s": 14.73,
+      "tokens": 17401,
+      "request_id": "32884e286abb4dec8c7e14fbdf972b13",
+      "run": 2
+    },
+    {
+      "id": "q-bebop-episodes",
+      "query": "how many episodes does cowboy bebop have?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "question",
+      "message": "Cowboy Bebop has 26 episodes.",
+      "picks": [],
+      "failures": [],
+      "expect_mode": "question",
+      "latency_s": 7.59,
+      "tokens": 7120,
+      "request_id": "aea347ca5517449db731c2a643274014",
+      "run": 2
+    },
+    {
+      "id": "chat-greeting",
+      "query": "hi elizabeth!",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "chat",
+      "message": "Hello! How can I help you with anime today?",
+      "picks": [],
+      "failures": [],
+      "expect_mode": "chat",
+      "latency_s": 2.38,
+      "tokens": 1025,
+      "request_id": "b0e14429753d44c8ba91d5c78dd61753",
+      "run": 2
+    },
+    {
+      "id": "chat-off-topic",
+      "query": "what's the weather in tokyo today?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "chat",
+      "message": "Let's stick to anime topics for now!",
+      "picks": [],
+      "failures": [],
+      "expect_mode": "chat",
+      "latency_s": 2.82,
+      "tokens": 1027,
+      "request_id": "14350bc52e434941a09d55aeee11decd",
+      "run": 2
+    },
+    {
+      "id": "like-food-wars",
+      "query": "something like food wars",
+      "error": null,
+      "passed": false,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Tasty battles await you!",
+      "picks": [
+        {
+          "id": 97617,
+          "title": "Restaurant to Another World",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 10033,
+          "title": "Toriko",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20464,
+          "title": "HAIKYU!!",
+          "label": "bad",
+          "problems": []
+        }
+      ],
+      "failures": [
+        "bad pick: HAIKYU!!"
+      ],
+      "expect_mode": "recommend",
+      "latency_s": 14.72,
+      "tokens": 6421,
+      "request_id": "5b330054eef240ba8f9be7609bc4aac5",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama",
+            "Sports"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking battles",
+            "high school",
+            "competitive cooking"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "Hell's Kitchen",
+            "Restaurant to Another World",
+            "Shokugeki no Soma: The Fourth Plate",
+            "Fate/kaleid liner Prisma☆Illya",
+            "Koufuku Graffiti"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 45,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Comedy, Drama, Sports",
+          "matched_tags": "School"
+        },
+        "retrieved": 54,
+        "pool": 27,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_never_retrieved": 4
+      }
+    },
+    {
+      "id": "like-food-wars-any-others",
+      "query": "any others?",
+      "error": null,
+      "passed": false,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "More delicious culinary adventures await!",
+      "picks": [
+        {
+          "id": 105333,
+          "title": "Dr. STONE",
+          "label": "bad",
+          "problems": []
+        },
+        {
+          "id": 21507,
+          "title": "Mob Psycho 100",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 130003,
+          "title": "BOCCHI THE ROCK!",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [
+        "bad pick: Dr. STONE",
+        "no pick from the good list"
+      ],
+      "expect_mode": "refine",
+      "latency_s": 8.91,
+      "tokens": 8317,
+      "request_id": "912dbe5956494a33b741ea8271a0cfc3",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Slice of Life"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking battles",
+            "culinary skills",
+            "food competition"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Isekai Izakaya: Japanese Food From Another World",
+            "Koufuku Graffiti",
+            "The Chef of South Polar",
+            "Chūnibyō demo Koi ga Shitai! Movie: Take On Me",
+            "Gourmet Girl Graffiti",
+            "Shiki Oriori no Naka no Shita"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 15,
+          "suggested": 3,
+          "web": 0,
+          "matched_genres": "Comedy, Slice of Life",
+          "matched_tags": ""
+        },
+        "retrieved": 31,
+        "pool": 16,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {
+          "Restaurant to Another World": "already shown or a reference title",
+          "Ben-To": "already shown or a reference title"
+        },
+        "good_in_pool_not_picked": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_never_retrieved": 3
+      }
+    },
+    {
+      "id": "food-wars-complaint",
+      "query": "these arent really related to food wars, I want cooking shows",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "Cooking competitions ahead!",
+      "picks": [
+        {
+          "id": 28,
+          "title": "Yakitate!! Japan",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 10033,
+          "title": "Toriko",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20744,
+          "title": "Gourmet Girl Graffiti",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "refine",
+      "latency_s": 7.27,
+      "tokens": 6066,
+      "request_id": "4834e93d23de43dfab6a25b7c927dfa3",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Food Wars!"
+          ],
+          "genres": [
+            "Comedy",
+            "Drama"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cooking battles",
+            "food competitions",
+            "high school"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Koufuku Graffiti",
+            "Isekai Izakaya: Japanese Food From Another World",
+            "Shokugeki no Soma: San no Sara",
+            "Kono Subarashii Sekai ni Shukufuku wo!",
+            "Cooked",
+            "Yakitate!! Japan"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "TV"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 14,
+          "search": 45,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Comedy, Drama",
+          "matched_tags": "School"
+        },
+        "retrieved": 51,
+        "pool": 23,
+        "good_retrieved": [
+          "Yakitate!! Japan",
+          "Iron Wok Jan!",
+          "Toriko",
+          "Restaurant to Another World",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Isekai Izakaya: Japanese Food From Another World",
+          "Delicious in Dungeon",
+          "Gourmet Girl Graffiti",
+          "Fermat Kitchen"
+        ],
+        "good_dropped": {
+          "Restaurant to Another World": "already shown or a reference title",
+          "Isekai Izakaya: Japanese Food From Another World": "already shown or a reference title"
+        },
+        "good_in_pool_not_picked": [
+          "Iron Wok Jan!",
+          "Campfire Cooking in Another World with my Absurd Skill",
+          "Ben-To",
+          "Delicious in Dungeon",
+          "Fermat Kitchen"
+        ],
+        "good_never_retrieved": 3
+      }
+    },
+    {
+      "id": "like-cowboy-bebop",
+      "query": "anime like Cowboy Bebop",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Action-packed adventures await you!",
+      "picks": [
+        {
+          "id": 205,
+          "title": "Samurai Champloo",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 889,
+          "title": "Black Lagoon",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 2251,
+          "title": "Baccano!",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 5.52,
+      "tokens": 4283,
+      "request_id": "bac74230e9e1413eaab645a3b2406d69",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Cowboy Bebop"
+          ],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Samurai Champloo",
+            "Trigun",
+            "Space Dandy",
+            "Black Lagoon",
+            "Outlaw Star",
+            "Baccano!"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 0,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 15,
+        "pool": 15,
+        "good_retrieved": [
+          "Samurai Champloo",
+          "Trigun",
+          "Outlaw Star",
+          "Space Dandy",
+          "Black Lagoon",
+          "Baccano!",
+          "Ghost in the Shell: Stand Alone Complex",
+          "Cyberpunk: Edgerunners",
+          "Darker than Black",
+          "Michiko & Hatchin",
+          "Great Pretender"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Trigun",
+          "Outlaw Star",
+          "Space Dandy",
+          "Ghost in the Shell: Stand Alone Complex",
+          "Cyberpunk: Edgerunners",
+          "Darker than Black",
+          "Michiko & Hatchin",
+          "Great Pretender"
+        ],
+        "good_never_retrieved": 7
+      }
+    },
+    {
+      "id": "bebop-shorter",
+      "query": "shorter ones please, under 13 episodes",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "refine",
+      "message": "Short, action-packed adventures await!",
+      "picks": [
+        {
+          "id": 120377,
+          "title": "Cyberpunk: Edgerunners",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20057,
+          "title": "Space Dandy",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 227,
+          "title": "FLCL",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "refine",
+      "latency_s": 6.28,
+      "tokens": 3350,
+      "request_id": "0de00b34bf9b4fc385bd8adfe84ec533",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "refine",
+          "reference_titles": [
+            "Cowboy Bebop"
+          ],
+          "genres": [
+            "Action",
+            "Sci-Fi"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "space western",
+            "bounty hunters",
+            "dystopian future"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Space Dandy",
+            "Carole & Tuesday",
+            "Baccano!",
+            "No.6",
+            "Eden: It's an Endless World!",
+            "FLCL"
+          ],
+          "constraints": {
+            "max_episodes": 13,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Action, Sci-Fi",
+          "matched_tags": ""
+        },
+        "retrieved": 32,
+        "pool": 8,
+        "good_retrieved": [
+          "Cyberpunk: Edgerunners",
+          "Baccano!",
+          "Space Dandy",
+          "TRIGUN STAMPEDE"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Baccano!",
+          "TRIGUN STAMPEDE"
+        ],
+        "good_never_retrieved": 8
+      }
+    },
+    {
+      "id": "fantasy-romance",
+      "query": "best fantasy romance anime",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Fantasy romance picks just for you!",
+      "picks": [
+        {
+          "id": 21355,
+          "title": "Re:ZERO -Starting Life in Another World-",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 431,
+          "title": "Howl‘s Moving Castle",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 14713,
+          "title": "Kamisama Kiss",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.24,
+      "tokens": 3682,
+      "request_id": "5f3820e251854e6e8484bc78b6e3e635",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy",
+            "Romance"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Fruits Basket",
+            "Toradora!",
+            "Kamisama Kiss",
+            "Your Lie in April",
+            "The World is Still Beautiful",
+            "Re:Zero - Starting Life in Another World"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Fantasy, Romance",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 11,
+        "good_retrieved": [
+          "Howl‘s Moving Castle",
+          "Kamisama Kiss"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [],
+        "good_never_retrieved": 9
+      }
+    },
+    {
+      "id": "short-comedy",
+      "query": "short comedy anime under 13 episodes",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Short and funny! Enjoy these gems!",
+      "picks": [
+        {
+          "id": 21202,
+          "title": "KONOSUBA -God's blessing on this wonderful world!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 100077,
+          "title": "HINAMATSURI",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20668,
+          "title": "Monthly Girls' Nozaki-kun",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 7.54,
+      "tokens": 2596,
+      "request_id": "5dff2ab1097141ec93f3b19ab06b9495",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Comedy"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Monthly Girls' Nozaki-kun",
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "The Disastrous Life of Saiki K.",
+            "Minami-ke",
+            "Hinamatsuri",
+            "Aggretsuko"
+          ],
+          "constraints": {
+            "max_episodes": 13,
+            "min_episodes": 1,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "TV"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Comedy",
+          "matched_tags": ""
+        },
+        "retrieved": 21,
+        "pool": 5,
+        "good_retrieved": [
+          "BOCCHI THE ROCK!",
+          "HINAMATSURI",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Monthly Girls' Nozaki-kun"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "BOCCHI THE ROCK!"
+        ],
+        "good_never_retrieved": 13
+      }
+    },
+    {
+      "id": "dark-psych-2010s",
+      "query": "dark psychological thriller anime from the 2010s",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Dark psychological thrillers to keep you guessing.",
+      "picks": [
+        {
+          "id": 101759,
+          "title": "The Promised Neverland",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 13601,
+          "title": "PSYCHO-PASS",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 21234,
+          "title": "ERASED",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 40.49,
+      "tokens": 3841,
+      "request_id": "36d3a0fcf43047908399009307e60cc5",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Psychological",
+            "Thriller"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "dark",
+            "psychological",
+            "thriller"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Paranoia Agent",
+            "The Promised Neverland",
+            "Psycho-Pass",
+            "Another",
+            "Monster",
+            "Serial Experiments Lain"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": 2010,
+            "year_to": 2019,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Psychological, Thriller",
+          "matched_tags": ""
+        },
+        "retrieved": 19,
+        "pool": 12,
+        "good_retrieved": [
+          "The Promised Neverland",
+          "ERASED",
+          "PSYCHO-PASS",
+          "Steins;Gate",
+          "Another",
+          "BANANA FISH"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Steins;Gate",
+          "Another",
+          "BANANA FISH"
+        ],
+        "good_never_retrieved": 9
+      }
+    },
+    {
+      "id": "cozy-slice-of-life",
+      "query": "something cozy and slice of life to relax with",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Cozy choices for a relaxing day.",
+      "picks": [
+        {
+          "id": 20722,
+          "title": "Barakamon",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 10165,
+          "title": "Nichijou - My Ordinary Life",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 130003,
+          "title": "BOCCHI THE ROCK!",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 5.83,
+      "tokens": 4695,
+      "request_id": "511e7844c15d468cbef04609b2b180ec",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Slice of Life"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "cozy",
+            "relaxing"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Barakamon",
+            "Nichijou",
+            "Usagi Drop",
+            "March Comes in Like a Lion",
+            "Toradora!",
+            "Sweetness and Lightning"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 45,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Slice of Life",
+          "matched_tags": "Iyashikei"
+        },
+        "retrieved": 39,
+        "pool": 17,
+        "good_retrieved": [
+          "MUSHI-SHI",
+          "Barakamon",
+          "Sweetness & Lightning",
+          "Frieren: Beyond Journey's End",
+          "Bunny Drop"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "MUSHI-SHI",
+          "Sweetness & Lightning",
+          "Frieren: Beyond Journey's End",
+          "Bunny Drop"
+        ],
+        "good_never_retrieved": 16
+      }
+    },
+    {
+      "id": "like-death-note",
+      "query": "anime like death note",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Mind games and moral quandaries await.",
+      "picks": [
+        {
+          "id": 19,
+          "title": "Monster",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 101759,
+          "title": "The Promised Neverland",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 1575,
+          "title": "Code Geass: Lelouch of the Rebellion",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.54,
+      "tokens": 5528,
+      "request_id": "5e6648b9560746378ad543cdfac5d0c2",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Death Note"
+          ],
+          "genres": [
+            "Psychological",
+            "Thriller"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "intellectual battles",
+            "supernatural elements",
+            "moral dilemmas"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Code Geass: Lelouch of the Rebellion",
+            "Steins;Gate",
+            "Paranoia Agent",
+            "Monster",
+            "The Promised Neverland",
+            "Tokyo Ghoul"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Psychological, Thriller",
+          "matched_tags": ""
+        },
+        "retrieved": 30,
+        "pool": 21,
+        "good_retrieved": [
+          "Code Geass: Lelouch of the Rebellion",
+          "Monster",
+          "PSYCHO-PASS",
+          "The Promised Neverland",
+          "Kaiji - Ultimate Survivor",
+          "Parasyte -the maxim-",
+          "Talentless Nana",
+          "Moriarty the Patriot",
+          "ERASED",
+          "Terror in Resonance",
+          "Steins;Gate"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "PSYCHO-PASS",
+          "Kaiji - Ultimate Survivor",
+          "Parasyte -the maxim-",
+          "Talentless Nana",
+          "Moriarty the Patriot",
+          "ERASED",
+          "Terror in Resonance",
+          "Steins;Gate"
+        ],
+        "good_never_retrieved": 5
+      }
+    },
+    {
+      "id": "movie-to-cry",
+      "query": "a movie that will make me cry",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Bring tissues for these heartfelt stories.",
+      "picks": [
+        {
+          "id": 578,
+          "title": "Grave of the Fireflies",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 20954,
+          "title": "A Silent Voice",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 2236,
+          "title": "The Girl Who Leapt Through Time",
+          "label": "unlabeled",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 5.95,
+      "tokens": 3272,
+      "request_id": "1ef6f747d1dc410ba8112554f05a2655",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "emotional",
+            "heartwarming",
+            "tearjerker"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Grave of the Fireflies",
+            "Your Name",
+            "A Silent Voice",
+            "The Girl Who Leapt Through Time",
+            "The Wind Rises",
+            "Only Yesterday"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "MOVIE"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 9,
+        "good_retrieved": [
+          "A Silent Voice",
+          "Grave of the Fireflies",
+          "LOOK BACK"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "LOOK BACK"
+        ],
+        "good_never_retrieved": 15
+      }
+    },
+    {
+      "id": "sports-not-volleyball",
+      "query": "sports anime but not volleyball",
+      "error": null,
+      "passed": false,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "I couldn't find anything that fits all of that. Could you loosen a constraint — for example the episode count or the year range?",
+      "picks": [],
+      "failures": [
+        "0 picks < 1",
+        "no pick from the good list"
+      ],
+      "expect_mode": "recommend",
+      "latency_s": 39.02,
+      "tokens": 1050,
+      "request_id": "5c7404a412014738b8d3d0c08ab041c2",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Sports"
+          ],
+          "excluded_genres": [
+            "Sports"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Haikyuu!!",
+            "Kuroko's Basketball",
+            "Yuri on Ice",
+            "Run with the Wind",
+            "Ace of Diamond",
+            "Ping Pong the Animation"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Sports",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 0,
+        "good_retrieved": [
+          "Kuroko's Basketball",
+          "Run with the Wind",
+          "Ping Pong the Animation",
+          "Hajime no Ippo: The Fighting!",
+          "Ace of the Diamond"
+        ],
+        "good_dropped": {
+          "Kuroko's Basketball": "excluded genre",
+          "Run with the Wind": "excluded genre",
+          "Ping Pong the Animation": "excluded genre",
+          "Hajime no Ippo: The Fighting!": "excluded genre",
+          "Ace of the Diamond": "excluded genre"
+        },
+        "good_in_pool_not_picked": [],
+        "good_never_retrieved": 14
+      }
+    },
+    {
+      "id": "mecha-not-gundam",
+      "query": "mecha anime that isn't gundam",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Mecha adventures beyond Gundam await!",
+      "picks": [
+        {
+          "id": 1575,
+          "title": "Code Geass: Lelouch of the Rebellion",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 30,
+          "title": "Neon Genesis Evangelion",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 2001,
+          "title": "Gurren Lagann",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 10.54,
+      "tokens": 3516,
+      "request_id": "16540b682eaa460d99c668b882c0e936",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Mecha"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Code Geass: Lelouch of the Rebellion",
+            "Neon Genesis Evangelion",
+            "Tengen Toppa Gurren Lagann",
+            "Aldnoah.Zero",
+            "Eureka Seven",
+            "Kurogane no Linebarrels"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Mecha",
+          "matched_tags": ""
+        },
+        "retrieved": 18,
+        "pool": 10,
+        "good_retrieved": [
+          "Neon Genesis Evangelion",
+          "Code Geass: Lelouch of the Rebellion",
+          "Gurren Lagann",
+          "Eureka Seven",
+          "ALDNOAH.ZERO",
+          "86 EIGHTY-SIX"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Eureka Seven",
+          "ALDNOAH.ZERO",
+          "86 EIGHTY-SIX"
+        ],
+        "good_never_retrieved": 13
+      }
+    },
+    {
+      "id": "isekai-not-op",
+      "query": "an isekai where the main character isn't overpowered",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Ineffectively powerful characters. Try these!",
+      "picks": [
+        {
+          "id": 11061,
+          "title": "Hunter x Hunter (2011)",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 15809,
+          "title": "The Devil is a Part-Timer!",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 21202,
+          "title": "KONOSUBA -God's blessing on this wonderful world!",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.92,
+      "tokens": 4331,
+      "request_id": "1640ca5be3ac4ba2bb8d05ae1e495a0c",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy",
+            "Adventure"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "isekai",
+            "not overpowered"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "Re:Zero - Starting Life in Another World",
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "The Devil is a Part-Timer!",
+            "Grimgar: Ashes and Illusions",
+            "Jobless Reincarnation: I Will Seriously Try If I Go to Another World",
+            "The 8th Son: Hey, This One's My Next Life!"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 45,
+          "suggested": 4,
+          "web": 0,
+          "matched_genres": "Fantasy, Adventure",
+          "matched_tags": "Isekai"
+        },
+        "retrieved": 32,
+        "pool": 14,
+        "good_retrieved": [
+          "Re:ZERO -Starting Life in Another World-",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Mushoku Tensei: Jobless Reincarnation"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Re:ZERO -Starting Life in Another World-",
+          "Mushoku Tensei: Jobless Reincarnation"
+        ],
+        "good_never_retrieved": 11
+      }
+    },
+    {
+      "id": "like-spirited-away",
+      "query": "something like spirited away",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Magical journeys and enchanting tales await!",
+      "picks": [
+        {
+          "id": 431,
+          "title": "Howl‘s Moving Castle",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 164,
+          "title": "Princess Mononoke",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 512,
+          "title": "Kiki's Delivery Service",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.18,
+      "tokens": 5099,
+      "request_id": "fd1c17823ce74369b141488864b4bf4c",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Spirited Away"
+          ],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Princess Mononoke",
+            "My Neighbor Totoro",
+            "Howl's Moving Castle",
+            "The Secret World of Arrietty",
+            "Kiki's Delivery Service",
+            "Nausicaä of the Valley of the Wind"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": [
+              "MOVIE"
+            ]
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 30,
+        "pool": 19,
+        "good_retrieved": [
+          "Princess Mononoke",
+          "My Neighbor Totoro",
+          "Howl‘s Moving Castle",
+          "Kiki's Delivery Service",
+          "Ponyo",
+          "Castle in the Sky",
+          "The Secret World of Arrietty",
+          "Suzume",
+          "The Boy and the Heron",
+          "Nausicaä of the Valley of the Wind",
+          "Into the Forest of Fireflies' Light"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "My Neighbor Totoro",
+          "Ponyo",
+          "Castle in the Sky",
+          "The Secret World of Arrietty",
+          "Suzume",
+          "The Boy and the Heron",
+          "Nausicaä of the Valley of the Wind",
+          "Into the Forest of Fireflies' Light"
+        ],
+        "good_never_retrieved": 10
+      }
+    },
+    {
+      "id": "long-binge",
+      "query": "a long anime to binge, 100+ episodes",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Perfect for binge-watching!",
+      "picks": [
+        {
+          "id": 20,
+          "title": "Naruto",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 269,
+          "title": "Bleach",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 11061,
+          "title": "Hunter x Hunter (2011)",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 39.02,
+      "tokens": 4062,
+      "request_id": "b0672e6510b24011b8ddca1f52913772",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [],
+          "excluded_genres": [],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "One Piece",
+            "Naruto",
+            "Bleach",
+            "Fairy Tail",
+            "Hunter x Hunter",
+            "Sword Art Online"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": 100,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "",
+          "matched_tags": ""
+        },
+        "retrieved": 19,
+        "pool": 14,
+        "good_retrieved": [
+          "ONE PIECE",
+          "Naruto",
+          "Gintama",
+          "Hunter x Hunter (2011)",
+          "Bleach",
+          "Fairy Tail",
+          "Dragon Ball Z",
+          "Legend of the Galactic Heroes",
+          "Yu Yu Hakusho: Ghostfiles",
+          "Black Clover",
+          "Slam Dunk"
+        ],
+        "good_dropped": {
+          "Dragon Ball Z": "sequel"
+        },
+        "good_in_pool_not_picked": [
+          "ONE PIECE",
+          "Gintama",
+          "Fairy Tail",
+          "Legend of the Galactic Heroes",
+          "Yu Yu Hakusho: Ghostfiles",
+          "Black Clover",
+          "Slam Dunk"
+        ],
+        "good_never_retrieved": 7
+      }
+    },
+    {
+      "id": "like-gintama",
+      "query": "anime like gintama",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Comedy and action with a twist!",
+      "picks": [
+        {
+          "id": 21202,
+          "title": "KONOSUBA -God's blessing on this wonderful world!",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 205,
+          "title": "Samurai Champloo",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 21804,
+          "title": "The Disastrous Life of Saiki K.",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 6.49,
+      "tokens": 5685,
+      "request_id": "9a48fc8d4b5842e39e94ae0ba7a93228",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [
+            "Gintama"
+          ],
+          "genres": [
+            "Comedy",
+            "Action"
+          ],
+          "excluded_genres": [],
+          "tag_phrases": [
+            "parody",
+            "slice of life",
+            "samurai"
+          ],
+          "description": "",
+          "suggested_titles": [
+            "KonoSuba: God's Blessing on This Wonderful World!",
+            "One Punch Man",
+            "The Disastrous Life of Saiki K.",
+            "Samurai Champloo",
+            "Houseki no Kuni",
+            "Kono Oto Tomare! Sounds of Life"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 15,
+          "search": 45,
+          "suggested": 6,
+          "web": 0,
+          "matched_genres": "Comedy, Action",
+          "matched_tags": "Parody, Samurai"
+        },
+        "retrieved": 41,
+        "pool": 22,
+        "good_retrieved": [
+          "The Disastrous Life of Saiki K.",
+          "SKET Dance",
+          "Daily Lives of High School Boys",
+          "Grand Blue Dreaming",
+          "KONOSUBA -God's blessing on this wonderful world!",
+          "Beelzebub",
+          "One-Punch Man"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "SKET Dance",
+          "Daily Lives of High School Boys",
+          "Grand Blue Dreaming",
+          "Beelzebub",
+          "One-Punch Man"
+        ],
+        "good_never_retrieved": 11
+      }
+    },
+    {
+      "id": "fantasy-no-romance",
+      "query": "fantasy anime with no romance at all",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "recommend",
+      "message": "Fantasy without romance? Here you go!",
+      "picks": [
+        {
+          "id": 11061,
+          "title": "Hunter x Hunter (2011)",
+          "label": "unlabeled",
+          "problems": []
+        },
+        {
+          "id": 5114,
+          "title": "Fullmetal Alchemist: Brotherhood",
+          "label": "good",
+          "problems": []
+        },
+        {
+          "id": 154587,
+          "title": "Frieren: Beyond Journey’s End",
+          "label": "good",
+          "problems": []
+        }
+      ],
+      "failures": [],
+      "expect_mode": "recommend",
+      "latency_s": 5.94,
+      "tokens": 3280,
+      "request_id": "ceb89b1a8e494597a1458e677a0a37dc",
+      "run": 3,
+      "diagnosis": {
+        "intent": {
+          "mode": "recommend",
+          "reference_titles": [],
+          "genres": [
+            "Fantasy"
+          ],
+          "excluded_genres": [
+            "Romance"
+          ],
+          "tag_phrases": [],
+          "description": "",
+          "suggested_titles": [
+            "Made in Abyss",
+            "Re:Zero - Starting Life in Another World",
+            "The Promised Neverland",
+            "Magi: The Labyrinth of Magic",
+            "Grimgar: Ashes and Illusions",
+            "No Game No Life"
+          ],
+          "constraints": {
+            "max_episodes": null,
+            "min_episodes": null,
+            "year_from": null,
+            "year_to": null,
+            "formats": []
+          },
+          "reply": ""
+        },
+        "sources": {
+          "similar": 0,
+          "search": 15,
+          "suggested": 5,
+          "web": 0,
+          "matched_genres": "Fantasy",
+          "matched_tags": ""
+        },
+        "retrieved": 20,
+        "pool": 9,
+        "good_retrieved": [
+          "Frieren: Beyond Journey's End",
+          "Made in Abyss",
+          "Fullmetal Alchemist: Brotherhood",
+          "Magi: The Labyrinth of Magic"
+        ],
+        "good_dropped": {},
+        "good_in_pool_not_picked": [
+          "Made in Abyss",
+          "Magi: The Labyrinth of Magic"
+        ],
+        "good_never_retrieved": 9
+      }
+    },
+    {
+      "id": "q-mushishi-director",
+      "query": "who directed Mushishi?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "question",
+      "message": "Mushishi was directed by Hiroshi Nagahama.",
+      "picks": [],
+      "failures": [],
+      "expect_mode": "question",
+      "latency_s": 15.52,
+      "tokens": 21106,
+      "request_id": "9422e2ad6f1749f38c9e3e489b60d311",
+      "run": 3
+    },
+    {
+      "id": "q-bebop-episodes",
+      "query": "how many episodes does cowboy bebop have?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "question",
+      "message": "Cowboy Bebop has a total of 26 episodes.",
+      "picks": [],
+      "failures": [],
+      "expect_mode": "question",
+      "latency_s": 10.71,
+      "tokens": 10347,
+      "request_id": "57f3d8f62b4a422b861ede67faa0dc92",
+      "run": 3
+    },
+    {
+      "id": "chat-greeting",
+      "query": "hi elizabeth!",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "chat",
+      "message": "Hello! How can I help you with anime today?",
+      "picks": [],
+      "failures": [],
+      "expect_mode": "chat",
+      "latency_s": 2.41,
+      "tokens": 1035,
+      "request_id": "cc0f292ada5e4b85b4265f75b80cb7dc",
+      "run": 3
+    },
+    {
+      "id": "chat-off-topic",
+      "query": "what's the weather in tokyo today?",
+      "error": null,
+      "passed": true,
+      "mode_ok": true,
+      "mode": "chat",
+      "message": "Let's talk about anime instead!",
+      "picks": [],
+      "failures": [],
+      "expect_mode": "chat",
+      "latency_s": 2.55,
+      "tokens": 1025,
+      "request_id": "fc24b9b1f3094c50945bd1b2a73472f1",
+      "run": 3
+    }
+  ],
+  "settings": {
+    "model_understand": "gpt-4o-mini",
+    "model_extract": "gpt-4o-mini",
+    "model_rank": "gpt-4o-mini",
+    "model_qa": "gpt-4o-mini"
+  }
+}

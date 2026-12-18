@@ -9,6 +9,7 @@ from agents import Agent, Runner, function_tool
 from agents.mcp import MCPServerStdio, create_static_tool_filter
 
 from app.services.websearch import WebSearch
+from app.tracing import current_trace
 
 # Read-only lookups only. The MCP server exposes ~44 tools, including writes
 # like delete_activity / update_user — never expose those to the model.
@@ -50,4 +51,19 @@ class QAAgent:
     async def answer(self, question: str, context: str) -> str:
         prompt = f"{context}\n\nQuestion: {question}" if context else question
         result = await Runner.run(self.agent, prompt, max_turns=8)
-        return str(result.final_output)
+        answer = str(result.final_output)
+        trace = current_trace.get()
+        if trace is not None:
+            tools = [
+                getattr(item.raw_item, "name", None)
+                for item in result.new_items
+                if type(item).__name__ == "ToolCallItem"
+            ]
+            usage = getattr(getattr(result, "context_wrapper", None), "usage", None)
+            trace.record("qa", tools_called=[t for t in tools if t], answer=answer)
+            trace.add_llm_call(
+                model=self.agent.model, ms=0,
+                input_tokens=getattr(usage, "input_tokens", None),
+                output_tokens=getattr(usage, "output_tokens", None),
+            )
+        return answer

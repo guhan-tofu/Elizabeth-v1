@@ -77,3 +77,27 @@ def test_retries_on_429_then_succeeds():
 def test_strip_html_truncates_on_word_boundary():
     assert strip_html("one two three four", max_len=10) == "one two…"
     assert strip_html(None) == ""
+
+
+def test_search_runs_on_constraints_alone():
+    from tests.factories import constraints
+    calls = []
+
+    def handler(req):
+        calls.append(json.loads(req.content)["query"])
+        return httpx.Response(200, json={"data": {"constraints": {"media": [media(1, "Movie", format="MOVIE")]}}})
+
+    out = run(client(handler).search([], [], constraints(formats=["MOVIE"])))
+    assert [c.id for c in out] == [1]
+    assert "format_in: [MOVIE]" in calls[0] and "genre_in" not in calls[0]
+    assert run(client(handler).search([], [], constraints())) == []  # nothing to search on
+    assert len(calls) == 1
+
+
+def test_series_is_not_a_sequel_of_a_tie_in_movie():
+    tie_in = {"relationType": "PREQUEL", "node": {"type": "ANIME", "format": "MOVIE", "startDate": {"year": 2011, "month": 3}}}
+    toriko = media(1, "Toriko", format="TV", startDate={"year": 2011, "month": 4}, relations={"edges": [tie_in]})
+    assert not is_sequel(toriko)
+    prev_season = {"relationType": "PREQUEL", "node": {"type": "ANIME", "format": "TV", "startDate": {"year": 2010, "month": 1}}}
+    assert is_sequel(media(2, format="TV", relations={"edges": [prev_season]}))
+    assert is_sequel(media(3, format="MOVIE", relations={"edges": [prev_season]}))
