@@ -44,6 +44,10 @@ class AniListError(Exception):
     pass
 
 
+class AniListAuthError(AniListError):
+    """AniList rejected a user's token (revoked or expired): they need to sign in again."""
+
+
 class Throttle:
     """Paces requests to AniList instead of bursting into its rate limit.
 
@@ -203,18 +207,26 @@ class AniListClient:
         finally:
             del self._inflight[key]
 
-    async def _fetch(self, query: str, variables: dict | None, retries: int | None) -> tuple[dict, bool]:
-        """One AniList request with retries. Returns (data, complete)."""
+    async def _fetch(
+        self, query: str, variables: dict | None, retries: int | None, token: str | None = None,
+    ) -> tuple[dict, bool]:
+        """One AniList request with retries. Returns (data, complete). With a
+        user's `token`, the request is made as that user (never cached)."""
+        headers = {"Authorization": f"Bearer {token}"} if token else None
         retries = self.retries if retries is None else retries
         for attempt in range(retries + 1):
             await self.throttle.wait()
             try:
-                resp = await self.http.post(self.url, json={"query": query, "variables": variables or {}})
+                resp = await self.http.post(
+                    self.url, json={"query": query, "variables": variables or {}}, headers=headers,
+                )
             except httpx.TransportError as e:
                 if attempt == retries:
                     raise AniListError(f"AniList unreachable: {e}") from e
                 await asyncio.sleep(1 + attempt)
                 continue
+            if token and resp.status_code in (400, 401):
+                raise AniListAuthError(f"AniList rejected the user's token ({resp.status_code})")
             if resp.status_code == 429 or resp.status_code >= 500:
                 if attempt == retries:
                     raise AniListError(f"AniList returned {resp.status_code}")
@@ -339,3 +351,20 @@ class AniListClient:
             for media in (data.get(name) or {}).get("media") or []:
                 out.append(to_candidate(media, f"search:{name}"))
         return out
+
+    # ---------- signed-in user (private data: never goes through the shared cache) ----------
+
+    async def viewer(self, token: str) -> dict:
+        """The AniList account a token belongs to: {id, name, avatar}."""
+        data, _ = await self._fetch("query { Viewer { id name avatar { medium } } }", None, None, token=token)
+        v = data.get("Viewer") or {}
+        if not v.get("id"):
+            raise AniListAuthError("AniList returned no Viewer for this token")
+        return {"id": v["id"], "name": v.get("name") or "you", "avatar": (v.get("avatar") or {}).get("medium")}
+
+    async def user_list(self, token: str, user_id: int) -> dict:
+        """The user's whole anime list, with scores out of 100."""
+        query = """query ($id: Int) { MediaListCollection(userId: $id, type: ANIME) { lists { entries {
+            mediaId status score(format: POINT_100) media { title { english romaji } } } } } }"""
+        data, _ = await self._fetch(query, {"id": user_id}, None, token=token)
+        return data.get("MediaListCollection") or {}

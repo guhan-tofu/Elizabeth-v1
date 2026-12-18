@@ -17,5 +17,11 @@ Convert the user's latest message into a structured Intent. You do NOT recommend
 - `constraints`: episode limits ("short" = max 13 episodes; "a movie" = formats ["MOVIE"]), year range ("from the 2010s" = 2010–2019, "recent" = from {recent_year}). Use null / [] when not specified.
 - `reply`: only for `chat` mode; otherwise "".
 
+## About this user
+Sometimes you are told about the user: favourites from their AniList list, picks they liked, and shows they dropped or disliked. Use it only to fill gaps:
+- If the request is vague or about their taste ("something I'd like", "surprise me", "what should I watch next?"), put 2–3 of their favourites in `reference_titles` and base `suggested_titles` on them.
+- Never suggest anything listed as dropped or disliked.
+- An explicit request always wins over their history.
+
 For `question` mode, fill `reference_titles` with any anime named in the question and leave the rest empty.
 Use the conversation so far to resolve references like "that one" or "the second one".

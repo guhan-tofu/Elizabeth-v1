@@ -1,5 +1,62 @@
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8080';
 const TIMEOUT_MS = 120_000;
+const LOGIN_KEY = 'elizabeth_login';
+
+// ---------- AniList sign-in ----------
+// The backend keeps the AniList token. The browser only holds our own login
+// token, which arrives once in the URL fragment after sign-in.
+
+export const loginUrl = `${API_URL}/auth/anilist/login`;
+
+/** Call once on page load: picks up #login=… or #login_error=… and clears the address bar. */
+export function takeLoginFromUrl() {
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const login = params.get('login');
+  const error = params.get('login_error');
+  if (login) localStorage.setItem(LOGIN_KEY, login);
+  if (login || error) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  return error;
+}
+
+function authHeaders() {
+  const login = localStorage.getItem(LOGIN_KEY);
+  return login ? { Authorization: `Bearer ${login}` } : {};
+}
+
+/** { login_enabled, user: {name, avatar, anilist_id} | null }. Never throws. */
+export async function fetchMe() {
+  try {
+    const res = await fetch(`${API_URL}/auth/me`, { headers: authHeaders() });
+    const me = await res.json();
+    if (!me.user) localStorage.removeItem(LOGIN_KEY); // expired or signed out elsewhere
+    return me;
+  } catch {
+    return { login_enabled: false, user: null };
+  }
+}
+
+export async function logout() {
+  try {
+    await fetch(`${API_URL}/auth/logout`, { method: 'POST', headers: authHeaders() });
+  } finally {
+    localStorage.removeItem(LOGIN_KEY);
+  }
+}
+
+/** verdict: 'up' | 'down' | 'seen' | 'none' (undo). Throws a user-safe Error on failure. */
+export async function sendFeedback({ sessionId, rec, verdict, requestId, query }) {
+  const res = await fetch(`${API_URL}/feedback`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...authHeaders() },
+    body: JSON.stringify({
+      session_id: sessionId, anilist_id: rec.anilist_id, title: rec.title, verdict,
+      request_id: requestId ?? null, query: query ?? null,
+    }),
+  });
+  if (!res.ok) throw new Error("Couldn't save that. Try again.");
+}
+
+// ---------- recommendations ----------
 
 /**
  * POST /recommend/stream and parse Server-Sent Events.
@@ -14,7 +71,7 @@ export async function streamRecommendation(query, sessionId, onStatus) {
   try {
     res = await fetch(`${API_URL}/recommend/stream`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify({ query, session_id: sessionId }),
       signal: controller.signal,
     });

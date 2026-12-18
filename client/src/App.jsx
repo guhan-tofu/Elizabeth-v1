@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import './App.css';
+import { fetchMe, loginUrl, logout, takeLoginFromUrl } from './api';
 import { useChat } from './useChat';
 
 // A single stage. Elizabeth (the original PNG) holds up one sign:
@@ -12,35 +13,102 @@ const MASCOT = '/elizabeth-mascot.png';
 function toTurns(messages) {
   const turns = [];
   let pendingUser = null;
-  for (const m of messages) {
+  messages.forEach((m, index) => {
     if (m.sender === 'user') pendingUser = m.text;
     else {
-      turns.push({ user: pendingUser, bot: m });
+      turns.push({ user: pendingUser, bot: m, index });
       pendingUser = null;
     }
-  }
+  });
   return { turns, pendingUser };
 }
 
-function Cover({ rec }) {
+const ICONS = {
+  up: <path d="M7 21H4V10h3m0 11h9.3a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 17.7 10H13V5.5A2.5 2.5 0 0 0 10.5 3L7 10" />,
+  down: <path d="M7 3H4v11h3M7 3h9.3a2 2 0 0 1 2 1.6l1.4 7a2 2 0 0 1-2 2.4H13v4.5a2.5 2.5 0 0 1-2.5 2.5L7 14" />,
+  seen: (
+    <>
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+};
+
+const VOTES = [
+  ['up', 'More like this'],
+  ['down', 'Not for me'],
+  ['seen', 'Already seen it'],
+];
+
+function Cover({ rec, verdict, onVote }) {
+  const hidden = verdict === 'down' || verdict === 'seen';
   return (
-    <a
-      className="b-cover"
-      href={rec.site_url ?? `https://anilist.co/anime/${rec.anilist_id}`}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <img
-        src={rec.cover_image ?? ''}
-        alt=""
-        onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
-      />
-      <span>{rec.title}</span>
-    </a>
+    <div className={`b-cover${hidden ? ' hidden' : ''}`}>
+      <a
+        className="b-cover-link"
+        href={rec.site_url ?? `https://anilist.co/anime/${rec.anilist_id}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src={rec.cover_image ?? ''}
+          alt=""
+          onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
+        />
+        <span>{rec.title}</span>
+      </a>
+      {onVote && (
+        <div className="b-votes" role="group" aria-label={`Rate ${rec.title}`}>
+          {VOTES.map(([v, label]) => (
+            <button
+              key={v}
+              className={`b-vote ${v}`}
+              aria-pressed={verdict === v}
+              aria-label={label}
+              title={label}
+              onClick={() => onVote(rec, v)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[v]}</svg>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
-function Board({ bot, busyText }) {
+function Account() {
+  const [account, setAccount] = useState({ login_enabled: false, user: null });
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    setError(takeLoginFromUrl());
+    fetchMe().then(setAccount);
+  }, []);
+
+  if (!account.login_enabled) return null;
+  if (!account.user) {
+    return (
+      <>
+        {error && <span className="b-account-error" role="alert">{error}</span>}
+        <a className="b-button b-connect" href={loginUrl}>Connect AniList</a>
+      </>
+    );
+  }
+  const signOut = async () => {
+    await logout();
+    setAccount({ ...account, user: null });
+  };
+  return (
+    <span className="b-account">
+      {account.user.avatar && <img src={account.user.avatar} alt="" />}
+      <span className="b-account-name">{account.user.name}</span>
+      <button className="b-button" onClick={signOut}>Sign out</button>
+    </span>
+  );
+}
+
+function Board({ bot, busyText, onVote }) {
   if (busyText !== undefined) {
     return (
       <div className="b-board busy" role="status">
@@ -54,7 +122,9 @@ function Board({ bot, busyText }) {
       {bot.text && <p className={`b-sign-text${long ? ' long' : ''}`}>{bot.text}</p>}
       {bot.recommendations?.length > 0 && (
         <div className="b-covers">
-          {bot.recommendations.map((rec) => <Cover key={rec.anilist_id} rec={rec} />)}
+          {bot.recommendations.map((rec) => (
+            <Cover key={rec.anilist_id} rec={rec} verdict={bot.votes?.[rec.anilist_id]} onVote={onVote} />
+          ))}
         </div>
       )}
     </div>
@@ -62,7 +132,9 @@ function Board({ bot, busyText }) {
 }
 
 export default function App() {
-  const { input, setInput, messages, loading, status, inputRef, sendMessage, startNewChat, handleKeyDown } = useChat();
+  const {
+    input, setInput, messages, loading, status, inputRef, sendMessage, startNewChat, handleKeyDown, vote,
+  } = useChat();
   const { turns, pendingUser } = useMemo(() => toTurns(messages), [messages]);
   const [pinned, setPinned] = useState(null); // index of a past turn raised from history
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -86,6 +158,7 @@ export default function App() {
       <header className="b-header">
         <span className="b-logo">Elizabeth AI</span>
         <nav className="b-header-actions">
+          <Account />
           <button
             className="b-history-toggle"
             onClick={() => setHistoryOpen((v) => !v)}
@@ -133,7 +206,9 @@ export default function App() {
             )}
             <div className="b-elizabeth">
               <div className="b-board-slot" key={loading ? 'busy' : shownIndex} aria-live="polite">
-                {loading ? <Board busyText={status} /> : <Board bot={shown.bot} />}
+                {loading ? <Board busyText={status} /> : (
+                  <Board bot={shown.bot} onVote={(rec, v) => vote(shown.index, rec, v)} />
+                )}
               </div>
               <img className="b-mascot" src={MASCOT} alt="Elizabeth holding up a sign" />
             </div>

@@ -65,6 +65,7 @@ class Guards:
         self.s = s
         self.traces = traces
         self.limiter = RateLimiter([(s.rate_limit_per_minute, 60), (s.rate_limit_per_hour, 3600)])
+        self.feedback_limiter = RateLimiter([(60, 60)])  # clicks are cheap, but not free
         self.slots = asyncio.Semaphore(s.max_concurrent_requests)
         self.active = 0  # requests running or waiting; counted synchronously, unlike the semaphore
         self._budget_checked_at = 0.0

@@ -19,8 +19,10 @@ import time
 from collections.abc import Awaitable, Callable
 from pathlib import Path
 
+from app.accounts import Profile
 from app.agents.qa import QAAgent
 from app.config import Settings
+from app.feedback import FeedbackStore, Signals
 from app.models import (
     Candidate, ExtractedTitles, Intent, Recommendation, RankResult, Reply,
 )
@@ -80,6 +82,7 @@ def filter_candidates(
     excluded_genres: list[str],
     max_candidates: int,
     dropped: dict[int, str] | None = None,
+    personal_exclude: dict[int, str] | None = None,
 ) -> list[Candidate]:
     """Keep candidates that satisfy the request. If `dropped` is given, it is
     filled with {id: reason} for every candidate removed (used by traces)."""
@@ -95,6 +98,8 @@ def filter_candidates(
     def reason(cand: Candidate) -> str | None:
         if cand.id in exclude_ids:
             return "already shown or a reference title"
+        if personal_exclude and cand.id in personal_exclude:
+            return personal_exclude[cand.id]
         if cand.is_adult:
             return "adult"
         if cand.is_sequel:
@@ -171,6 +176,20 @@ def validate_picks(result: RankResult, candidate_ids: set[int], limit: int = 3) 
     return RankResult(message=result.message, picks=picks[:limit]), invalid
 
 
+def taste_text(profile: Profile | None, signals: Signals) -> str:
+    """What the LLM steps are told about this user, from their AniList list and
+    their thumbs up/down. Titles only: no names, no account details."""
+    lines = []
+    if profile and profile.favourites:
+        lines.append("Favourites on their AniList (scored highly): " + "; ".join(profile.favourites))
+    if signals.liked:
+        lines.append("Liked earlier picks: " + "; ".join(signals.liked))
+    dislikes = list(dict.fromkeys((profile.disliked if profile else []) + signals.disliked))[:10]
+    if dislikes:
+        lines.append("Dropped, scored low or disliked: " + "; ".join(dislikes))
+    return "\n".join(lines)
+
+
 def candidate_line(c: Candidate) -> str:
     return json.dumps({
         "id": c.id, "title": c.title, "year": c.year, "format": c.format, "episodes": c.episodes,
@@ -189,6 +208,7 @@ class Pipeline:
         sessions: SessionStore,
         qa: QAAgent,
         traces: TraceStore | None = None,
+        feedback: FeedbackStore | None = None,
     ):
         self.s = settings
         self.anilist = anilist
@@ -197,18 +217,20 @@ class Pipeline:
         self.sessions = sessions
         self.qa = qa
         self.traces = traces
+        self.feedback = feedback
 
     # ---------- entry point ----------
 
     async def handle(
-        self, query: str, session_id: str, emit: Emit = _noop, trace: Trace | None = None
+        self, query: str, session_id: str, emit: Emit = _noop, trace: Trace | None = None,
+        profile: Profile | None = None, user_id: int | None = None,
     ) -> Reply:
         """Answer one message. Every call produces a trace, saved even on failure."""
         trace = trace or Trace(session_id=session_id, query=query)
         token = current_trace.set(trace)
         t0 = time.perf_counter()
         try:
-            reply = await self._handle(query, session_id, emit, trace)
+            reply = await self._handle(query, session_id, emit, trace, profile, user_id)
             trace.mode = reply.mode
             reply.meta["request_id"] = trace.request_id
             return reply
@@ -227,7 +249,9 @@ class Pipeline:
                 except Exception:  # noqa: BLE001 - never fail a reply because a trace could not be saved
                     log.exception("could not save trace %s", trace.request_id)
 
-    async def _handle(self, query: str, session_id: str, emit: Emit, trace: Trace) -> Reply:
+    async def _handle(
+        self, query: str, session_id: str, emit: Emit, trace: Trace, profile: Profile | None, user_id: int | None,
+    ) -> Reply:
         t0 = time.perf_counter()
         timings = trace.timings_ms
 
@@ -240,11 +264,17 @@ class Pipeline:
         context = history_text(turns)
         prev_intent = next((t.intent for t in reversed(turns) if t.intent), None)
         trace.record("history", turns_used=len(turns), had_previous_intent=prev_intent is not None)
+        signals = (await self.feedback.signals(session_id, user_id) if self.feedback is not None
+                   else Signals(set(), [], []))
+        taste = taste_text(profile, signals)
+        trace.record("personal", signed_in=profile is not None, profile=profile.summary() if profile else None,
+                     feedback={"hidden": sorted(signals.hidden_ids), "liked": signals.liked,
+                               "disliked": signals.disliked})
 
         await emit("Understanding your request…")
         t = time.perf_counter()
         trace.current_stage = "understand"
-        intent = await self.understand(query, context, prev_intent)
+        intent = await self.understand(query, context, prev_intent, taste)
         trace.record("understand", intent=intent.model_dump())
         t = mark("understand", t)
 
@@ -275,12 +305,17 @@ class Pipeline:
 
         shown = await self.sessions.shown_ids(session_id)
         exclude = {r.id for r in refs} | shown
+        personal_exclude = {i: "you marked it down or seen" for i in signals.hidden_ids}
+        if profile is not None:
+            personal_exclude |= {i: "already on your AniList list" for i in profile.seen_ids}
+        personal_exclude = {i: r for i, r in personal_exclude.items() if i not in exclude}
         excluded_genres = resolve_exclusions(
             match_names(intent.genres, self.anilist.genres),
             match_names(intent.excluded_genres, self.anilist.genres),
         )
         dropped: dict[int, str] = {}
-        pool = filter_candidates(candidates, intent, exclude, excluded_genres, self.s.max_candidates, dropped)
+        pool = filter_candidates(candidates, intent, exclude, excluded_genres, self.s.max_candidates, dropped,
+                                 personal_exclude)
         trace.record(
             "filter", pool=[compact(c) for c in pool], dropped={str(k): v for k, v in dropped.items()},
             excluded_genres=excluded_genres, already_shown=sorted(shown),
@@ -296,7 +331,7 @@ class Pipeline:
         else:
             await emit("Picking the best matches…")
             trace.current_stage = "rank"
-            ranked = await self.rank(query, context, intent, pool)
+            ranked = await self.rank(query, context, intent, pool, taste)
             mark("rank", t)
             by_id = {c.id: c for c in pool}
             reply = Reply(
@@ -320,6 +355,7 @@ class Pipeline:
             "sources": source_stats,
             "candidates_retrieved": len(candidates),
             "candidates_after_filter": len(pool),
+            "personalised": bool(taste) or bool(personal_exclude),
         }
         return reply
 
@@ -332,7 +368,7 @@ class Pipeline:
 
     # ---------- ① understand ----------
 
-    async def understand(self, query: str, context: str, prev_intent: dict | None) -> Intent:
+    async def understand(self, query: str, context: str, prev_intent: dict | None, taste: str = "") -> Intent:
         instructions = (
             _prompt("understand")
             .replace("{genres}", ", ".join(self.anilist.genres))
@@ -343,6 +379,8 @@ class Pipeline:
             parts.append(f"Conversation so far:\n{context}")
         if prev_intent:
             parts.append(f"Previous intent:\n{json.dumps(prev_intent)}")
+        if taste:
+            parts.append(f"About this user:\n{taste}")
         parts.append(f"Latest user message:\n{query}")
         return await self.llm.parse(
             model=self.s.model_understand, instructions=instructions,
@@ -402,11 +440,14 @@ class Pipeline:
 
     # ---------- ④ rank + ⑤ validate ----------
 
-    async def rank(self, query: str, context: str, intent: Intent, pool: list[Candidate]) -> RankResult:
+    async def rank(
+        self, query: str, context: str, intent: Intent, pool: list[Candidate], taste: str = "",
+    ) -> RankResult:
         ids = {c.id for c in pool}
         base_input = "\n\n".join(filter(None, [
             f"Conversation so far:\n{context}" if context else "",
             f"User request: {query}",
+            f"About this user:\n{taste}" if taste else "",
             f"Interpreted intent: {intent.model_dump_json()}",
             "CANDIDATES (one JSON object per line):\n" + "\n".join(candidate_line(c) for c in pool),
         ]))

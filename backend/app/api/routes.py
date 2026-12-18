@@ -7,8 +7,9 @@ import openai
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
+from app.api.auth import current_viewer
 from app.api.guards import Guards, Refused
-from app.models import RecommendRequest, Reply
+from app.models import FeedbackRequest, RecommendRequest, Reply
 from app.pipeline.run import RetrievalFailed
 from app.services.anilist import AniListError
 
@@ -73,6 +74,15 @@ async def ready(request: Request) -> JSONResponse:
     return JSONResponse({"status": "ok" if ok else "degraded", "checks": checks}, status_code=200 if ok else 503)
 
 
+async def _personal(request: Request) -> dict:
+    """The signed-in user's id and AniList profile, or nothing for guests."""
+    viewer = await current_viewer(request)
+    if viewer is None:
+        return {}
+    profile = await request.app.state.profiles.get(request.app.state.pipeline.anilist, viewer)
+    return {"profile": profile, "user_id": viewer.anilist_id}
+
+
 def _refused(e: Refused) -> HTTPException:
     headers = {"Retry-After": str(e.retry_after)} if e.retry_after else None
     return HTTPException(status_code=e.status, detail=e.message, headers=headers)
@@ -87,7 +97,7 @@ async def recommend(body: RecommendRequest, request: Request) -> Reply:
         await guards.admit(request)
         async with asyncio.timeout(state.settings.request_timeout_seconds):
             async with guards.slot():
-                reply = await state.pipeline.handle(body.query, session_id)
+                reply = await state.pipeline.handle(body.query, session_id, **await _personal(request))
     except Refused as e:
         raise _refused(e) from e
     except Exception as e:  # noqa: BLE001
@@ -113,6 +123,7 @@ async def recommend_stream(body: RecommendRequest, request: Request) -> Streamin
     except Refused as e:
         raise _refused(e) from e
     session_id = body.session_id or str(uuid.uuid4())
+    personal = await _personal(request)
     queue: asyncio.Queue[dict] = asyncio.Queue()
 
     async def emit(message: str) -> None:
@@ -121,7 +132,7 @@ async def recommend_stream(body: RecommendRequest, request: Request) -> Streamin
     async def work() -> None:
         try:
             async with guards.slot(emit):
-                reply = await state.pipeline.handle(body.query, session_id, emit)
+                reply = await state.pipeline.handle(body.query, session_id, emit, **personal)
             reply.meta["session_id"] = session_id
             await queue.put({"type": "result", "reply": reply.model_dump()})
         except Refused as e:
@@ -154,3 +165,20 @@ async def recommend_stream(body: RecommendRequest, request: Request) -> Streamin
         events(), media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+@router.post("/feedback")
+async def feedback(body: FeedbackRequest, request: Request) -> dict:
+    """Up, down or "seen it" on one pick. Down and seen hide that title from
+    future picks; every vote is kept for the evals (see evals/feedback.py)."""
+    state = request.app.state
+    wait = state.guards.feedback_limiter.check(state.guards.client_key(request))
+    if wait is not None:
+        raise HTTPException(429, "Too many clicks. Slow down a little.", headers={"Retry-After": str(wait)})
+    store = state.pipeline.feedback
+    if store is None:
+        raise HTTPException(503, "Feedback is not available right now.")
+    viewer = await current_viewer(request)
+    await store.record(body.session_id, body.anilist_id, body.verdict, body.title, body.request_id,
+                       body.query, viewer.anilist_id if viewer else None)
+    return {"ok": True}

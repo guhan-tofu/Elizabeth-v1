@@ -76,6 +76,15 @@ class RecommendRequest(BaseModel):
     session_id: str | None = Field(default=None, max_length=64)
 
 
+class FeedbackRequest(BaseModel):
+    session_id: str = Field(min_length=1, max_length=64)
+    anilist_id: int = Field(gt=0)
+    verdict: Literal["up", "down", "seen", "none"]
+    title: str = Field(default="", max_length=300)
+    request_id: str | None = Field(default=None, max_length=64)
+    query: str | None = Field(default=None, max_length=500)
+
+
 class Recommendation(BaseModel):
     anilist_id: int
     title: str

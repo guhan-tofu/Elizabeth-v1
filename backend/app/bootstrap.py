@@ -10,6 +10,7 @@ from openai import AsyncOpenAI
 
 from app.agents.qa import QAAgent, build_mcp_server
 from app.config import Settings
+from app.feedback import FeedbackStore
 from app.pipeline.run import Pipeline
 from app.services.anilist import AniListClient
 from app.services.cache import ResponseCache
@@ -44,6 +45,8 @@ async def build_pipeline(s: Settings, stack: AsyncExitStack) -> tuple[Pipeline, 
     await sessions.init()
     traces = TraceStore(s.sessions_db_path)
     await traces.init()
+    feedback = FeedbackStore(s.sessions_db_path)
+    await feedback.init()
 
     mcp = None
     if s.enable_mcp:
@@ -56,5 +59,5 @@ async def build_pipeline(s: Settings, stack: AsyncExitStack) -> tuple[Pipeline, 
             mcp = None
 
     qa = QAAgent(s.model_qa, web, mcp)
-    pipeline = Pipeline(s, anilist, web, LLM(openai_client), sessions, qa, traces)
+    pipeline = Pipeline(s, anilist, web, LLM(openai_client), sessions, qa, traces, feedback)
     return pipeline, mcp is not None

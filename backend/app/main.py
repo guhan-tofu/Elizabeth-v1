@@ -8,6 +8,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.guards import Guards
+from app.accounts import AccountStore
+from app.api.auth import ProfileCache
+from app.api.auth import router as auth_router
 from app.api.routes import router
 from app.bootstrap import build_pipeline
 from app.config import Settings, get_settings
@@ -22,7 +25,14 @@ async def lifespan(app: FastAPI):
     async with AsyncExitStack() as stack:
         app.state.pipeline, app.state.mcp_ready = await build_pipeline(app.state.settings, stack)
         app.state.guards.traces = app.state.pipeline.traces
-        cleanup = asyncio.create_task(run_daily(app.state.pipeline, app.state.settings.retention_days))
+        s = app.state.settings
+        if s.login_enabled:
+            app.state.accounts = AccountStore(s.sessions_db_path, s.token_encryption_key.get_secret_value(),
+                                              s.login_days)
+            await app.state.accounts.init()
+            log.info("AniList sign-in enabled")
+        cleanup = asyncio.create_task(run_daily(app.state.pipeline, s.retention_days,
+                                                getattr(app.state, "accounts", None)))
         log.info("Elizabeth ready")
         try:
             yield
@@ -35,13 +45,16 @@ def create_app(settings: Settings | None = None, use_lifespan: bool = True) -> F
     app = FastAPI(title="Elizabeth AI", lifespan=lifespan if use_lifespan else None)
     app.state.settings = settings
     app.state.guards = Guards(settings)
+    app.state.accounts = None
+    app.state.profiles = ProfileCache(settings.profile_cache_minutes * 60)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
         allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type"],
+        allow_headers=["Content-Type", "Authorization"],
     )
     app.include_router(router)
+    app.include_router(auth_router)
     return app
 
 

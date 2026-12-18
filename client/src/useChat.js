@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { streamRecommendation } from './api';
+import { sendFeedback, streamRecommendation } from './api';
 
 // Conversation state: messages, the session ID and sending, kept apart from the UI.
 
@@ -41,7 +41,10 @@ export function useChat() {
       const reply = await streamRecommendation(query, sessionId, onStatus);
       setMessages((prev) => [
         ...prev,
-        { sender: 'bot', text: reply.message, recommendations: reply.recommendations ?? [] },
+        {
+          sender: 'bot', text: reply.message, recommendations: reply.recommendations ?? [],
+          requestId: reply.meta?.request_id, query, votes: {},
+        },
       ]);
     } catch (err) {
       setMessages((prev) => [...prev, { sender: 'bot', text: err.message, error: true }]);
@@ -49,6 +52,23 @@ export function useChat() {
       setLoading(false);
       setStatus('');
       inputRef.current?.focus();
+    }
+  };
+
+  // Thumbs up / down / seen on one pick. Clicking the same verdict again undoes it.
+  // The vote shows at once and is rolled back if the server doesn't take it.
+  const vote = async (messageIndex, rec, verdict) => {
+    const message = messages[messageIndex];
+    const before = message.votes?.[rec.anilist_id];
+    const next = before === verdict ? 'none' : verdict;
+    const setVote = (v) => setMessages((prev) => prev.map((m, i) => (
+      i === messageIndex ? { ...m, votes: { ...m.votes, [rec.anilist_id]: v } } : m
+    )));
+    setVote(next === 'none' ? undefined : next);
+    try {
+      await sendFeedback({ sessionId, rec, verdict: next, requestId: message.requestId, query: message.query });
+    } catch {
+      setVote(before);
     }
   };
 
@@ -67,5 +87,5 @@ export function useChat() {
     }
   };
 
-  return { input, setInput, messages, loading, status, inputRef, sendMessage, startNewChat, handleKeyDown };
+  return { input, setInput, messages, loading, status, inputRef, sendMessage, startNewChat, handleKeyDown, vote };
 }

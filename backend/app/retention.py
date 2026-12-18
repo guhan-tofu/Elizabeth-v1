@@ -8,23 +8,27 @@ import time
 log = logging.getLogger(__name__)
 
 
-async def purge_once(pipeline, retention_days: int) -> dict:
+async def purge_once(pipeline, retention_days: int, accounts=None) -> dict:
     counts = {}
     if retention_days > 0:
         cutoff = time.time() - retention_days * 86400
         counts["turns"] = await pipeline.sessions.delete_before(cutoff)
         if pipeline.traces is not None:
             counts["traces"] = await pipeline.traces.delete_before(cutoff)
+        if getattr(pipeline, "feedback", None) is not None:
+            counts["feedback"] = await pipeline.feedback.delete_before(cutoff)
+    if accounts is not None:
+        counts["expired_logins"] = await accounts.purge_expired()
     cache = getattr(pipeline.anilist, "cache", None)
     if cache is not None:
         counts["cache"] = await cache.purge_expired()
     return counts
 
 
-async def run_daily(pipeline, retention_days: int) -> None:
+async def run_daily(pipeline, retention_days: int, accounts=None) -> None:
     while True:
         try:
-            counts = await purge_once(pipeline, retention_days)
+            counts = await purge_once(pipeline, retention_days, accounts)
             log.info("retention: deleted %s", counts)
         except Exception:  # noqa: BLE001 - never take the server down over cleanup
             log.exception("retention run failed")

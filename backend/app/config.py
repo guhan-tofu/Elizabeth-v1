@@ -58,8 +58,21 @@ class Settings(BaseSettings):
     retention_days: int = 30                 # chats and traces older than this are deleted
     openai_agents_tracing: bool = False      # the Agents SDK uploads run traces to OpenAI if on
 
+    # Phase 4: AniList sign-in. Off until all three secrets are set (see README).
+    anilist_client_id: str = ""
+    anilist_client_secret: SecretStr | None = None
+    token_encryption_key: SecretStr | None = None   # Fernet key; encrypts stored AniList tokens
+    anilist_redirect_uri: str = "http://127.0.0.1:8080/auth/anilist/callback"
+    frontend_url: str = "http://localhost:5173"     # where to send the browser after sign-in
+    login_days: int = 30
+    profile_cache_minutes: float = 10.0             # how long a user's AniList list is reused
+
     max_candidates: int = 40
     history_turns: int = 3
+
+    @property
+    def login_enabled(self) -> bool:
+        return bool(self.anilist_client_id and self.anilist_client_secret and self.token_encryption_key)
 
     @property
     def cors_origin_list(self) -> list[str]:

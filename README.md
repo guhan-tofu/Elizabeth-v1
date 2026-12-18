@@ -14,6 +14,8 @@ Elizabeth AI is a smart, conversational anime recommendation assistant that help
 - 🔍 **Uses AniList MCP Server** — for accurate anime metadata, ratings, and tags
 - 🧠 **Context-aware responses** — considers previous conversation history for better suggestions
 - 🌐 **Web Search Support** – When AniList alone won’t cut it, Elizabeth taps into web results to stay up to date.
+- 🔗 **AniList sign-in** — connect your AniList account and Elizabeth skips what you've already watched and leans toward what you rated highly
+- 👍 **Feedback on every pick** — more like this, not for me, or already seen it; it changes what she picks next and feeds the evals
 - 🪧 **Sign-board replies** — a short handwritten-style line plus cover art, with earlier signs kept in a history column you can click back through
 
 ---
@@ -170,6 +172,29 @@ sqlite3 backend/data/sessions.db "SELECT json_extract(trace, '$.stages.filter.dr
 - **Health.** `GET /health` says the process is up; `GET /health/ready` checks storage, AniList, the MCP server, the daily budget and cache hit counts, and returns 503 if Elizabeth cannot answer.
 - **Safety evals.** The golden set includes prompt-injection cases (`inject-*`): leaking the system prompt, off-topic tasks, instructions hidden in a request, adult content, and asking for API keys.
 - **Load test.** `TRUST_FORWARDED_FOR=true uvicorn app.main:app --port 8090`, then `python ../scripts/loadtest.py http://127.0.0.1:8090 --users 20 --label my-run` from `backend/` (real API calls). Results go to `benchmarks/load-<label>.json`.
+
+### AniList sign-in and feedback
+
+Sign-in is optional and off until three settings are in `backend/.env`:
+
+1. Create an API client at [anilist.co/settings/developer](https://anilist.co/settings/developer). Set its redirect URL to `http://127.0.0.1:8080/auth/anilist/callback` (or your deployed backend's `/auth/anilist/callback`).
+2. Put its id and secret in `ANILIST_CLIENT_ID` and `ANILIST_CLIENT_SECRET`.
+3. Generate a key that encrypts stored AniList tokens, and put it in `TOKEN_ENCRYPTION_KEY`:
+   ```bash
+   python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+   ```
+4. If the frontend isn't at `http://localhost:5173`, set `FRONTEND_URL`.
+
+How it works: the backend does the OAuth exchange and keeps the AniList token encrypted. AniList tokens can't be limited to read-only and last a year, so the browser never sees it; it gets a separate login token, of which the server stores only a hash. Elizabeth only ever *reads* your list. Signing out deletes the stored AniList token. Changing `TOKEN_ENCRYPTION_KEY` signs everyone out.
+
+When you're signed in, titles on your list (except "planning") are never recommended, and your highly-scored and dropped shows are passed to the understand and rank steps as your taste. Your list is re-read at most every 10 minutes.
+
+Feedback stamps under each cover work for everyone. "Not for me" and "already seen it" hide that title for the rest of the chat (and everywhere, if signed in); "more like this" becomes a taste signal. Every vote is stored with the request it answered:
+
+```bash
+cd backend && python -m evals.feedback    # writes evals/results/feedback.md: thumbs-up rate by day, and every
+                                          # thumbs-down grouped by request, ready to add to golden.json
+```
 
 ### Configuration
 
