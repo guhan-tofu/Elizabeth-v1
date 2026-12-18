@@ -7,3 +7,5 @@ linkup-sdk==0.25.2
 pydantic==2.14.4
 pydantic-settings==2.16.4
 cryptography==51.0.1
+psycopg[binary]==3.3.10
+psycopg-pool==3.3.4

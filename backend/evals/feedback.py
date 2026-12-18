@@ -11,12 +11,12 @@ Writes evals/results/feedback.md:
 """
 import argparse
 import datetime as dt
-import sqlite3
 import time
 from collections import defaultdict
 from pathlib import Path
 
 from app.config import get_settings
+from app.db import Database
 
 OUT = Path(__file__).resolve().parent / "results" / "feedback.md"
 
@@ -59,10 +59,10 @@ def report(rows: list[tuple], days: int) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=30)
-    ap.add_argument("--db", type=Path, default=None)
+    ap.add_argument("--db", default=None, help="SQLite path or Postgres URL (default: the app's database)")
     a = ap.parse_args()
-    db = a.db or get_settings().sessions_db_path
-    with sqlite3.connect(db) as c:
+    db = Database(a.db or get_settings().database_target)
+    with db.connect() as c:
         rows = c.execute(
             "SELECT created_at, query, title, anilist_id, verdict, request_id FROM feedback "
             "WHERE created_at >= ? ORDER BY created_at", (time.time() - a.days * 86400,)

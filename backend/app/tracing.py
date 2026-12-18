@@ -8,18 +8,19 @@ reads them directly.
 """
 import asyncio
 import json
-import sqlite3
 import time
 import uuid
 from contextvars import ContextVar
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from app.db import Database, as_database
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS traces (
     request_id TEXT PRIMARY KEY,
     session_id TEXT NOT NULL,
-    created_at REAL NOT NULL,
+    created_at DOUBLE PRECISION NOT NULL,
     query TEXT NOT NULL,
     mode TEXT,
     ok INTEGER NOT NULL,
@@ -80,13 +81,11 @@ def compact(c) -> dict:
 
 
 class TraceStore:
-    def __init__(self, path: Path):
-        self.path = Path(path)
+    def __init__(self, db: "Database | Path | str"):
+        self.db = as_database(db)
 
     def _init(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(self.path) as db:
-            db.executescript(SCHEMA)
+        self.db.script(SCHEMA)
 
     async def init(self) -> None:
         await asyncio.to_thread(self._init)
@@ -94,10 +93,13 @@ class TraceStore:
     def _save(self, t: Trace) -> None:
         total = t.timings_ms.get("total")
         tin, tout = t.tokens
-        with sqlite3.connect(self.path) as db:
+        with self.db.connect() as db:
             db.execute(
-                "INSERT OR REPLACE INTO traces (request_id, session_id, created_at, query, mode, ok, error, "
-                "total_ms, input_tokens, output_tokens, trace) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO traces (request_id, session_id, created_at, query, mode, ok, error, "
+                "total_ms, input_tokens, output_tokens, trace) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+                "ON CONFLICT (request_id) DO UPDATE SET mode = excluded.mode, ok = excluded.ok, "
+                "error = excluded.error, total_ms = excluded.total_ms, input_tokens = excluded.input_tokens, "
+                "output_tokens = excluded.output_tokens, trace = excluded.trace",
                 (t.request_id, t.session_id, t.started_at, t.query, t.mode, int(t.error is None), t.error,
                  total, tin, tout, json.dumps(t.to_dict(), ensure_ascii=False)),
             )
@@ -106,7 +108,7 @@ class TraceStore:
         await asyncio.to_thread(self._save, t)
 
     def _get(self, request_id: str) -> dict | None:
-        with sqlite3.connect(self.path) as db:
+        with self.db.connect() as db:
             row = db.execute("SELECT trace FROM traces WHERE request_id = ?", (request_id,)).fetchone()
         return json.loads(row[0]) if row else None
 
@@ -114,7 +116,7 @@ class TraceStore:
         return await asyncio.to_thread(self._get, request_id)
 
     def _tokens_since(self, since: float) -> int:
-        with sqlite3.connect(self.path) as db:
+        with self.db.connect() as db:
             (total,) = db.execute(
                 "SELECT COALESCE(SUM(COALESCE(input_tokens, 0) + COALESCE(output_tokens, 0)), 0) "
                 "FROM traces WHERE created_at >= ?", (since,)
@@ -126,7 +128,7 @@ class TraceStore:
         return await asyncio.to_thread(self._tokens_since, since)
 
     def _delete_before(self, cutoff: float) -> int:
-        with sqlite3.connect(self.path) as db:
+        with self.db.connect() as db:
             return db.execute("DELETE FROM traces WHERE created_at < ?", (cutoff,)).rowcount
 
     async def delete_before(self, cutoff: float) -> int:

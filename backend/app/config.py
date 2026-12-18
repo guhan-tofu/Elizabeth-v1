@@ -45,6 +45,8 @@ class Settings(BaseSettings):
 
     web_search_depth: str = "fast"
     sessions_db_path: Path = BASE_DIR / "data" / "sessions.db"
+    # Postgres for production (Vercel's Neon integration sets this). Empty: the SQLite file above.
+    database_url: SecretStr | None = None
     tags_path: Path = BASE_DIR / "app" / "data" / "tags.json"
 
     # Phase 3 guardrails. 0 turns a limit off.
@@ -57,6 +59,9 @@ class Settings(BaseSettings):
     trust_forwarded_for: bool = False        # set True only behind a proxy you control
     retention_days: int = 30                 # chats and traces older than this are deleted
     openai_agents_tracing: bool = False      # the Agents SDK uploads run traces to OpenAI if on
+    # Serverless (Vercel sets VERCEL=1): no background loop; a daily cron calls /cron/retention instead.
+    serverless: bool = Field(default=False, validation_alias="VERCEL")
+    cron_secret: SecretStr | None = None     # Vercel sends it as "Authorization: Bearer <secret>"
 
     # Phase 4: AniList sign-in. Off until all three secrets are set (see README).
     anilist_client_id: str = ""
@@ -69,6 +74,11 @@ class Settings(BaseSettings):
 
     max_candidates: int = 40
     history_turns: int = 3
+
+    @property
+    def database_target(self) -> str:
+        url = self.database_url.get_secret_value() if self.database_url else ""
+        return url or str(self.sessions_db_path)
 
     @property
     def login_enabled(self) -> bool:

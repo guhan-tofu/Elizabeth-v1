@@ -13,12 +13,13 @@ How the pieces fit:
 import asyncio
 import hashlib
 import secrets
-import sqlite3
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from cryptography.fernet import Fernet, InvalidToken
+
+from app.db import Database, as_database
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
@@ -26,16 +27,16 @@ CREATE TABLE IF NOT EXISTS users (
     name TEXT NOT NULL,
     avatar TEXT,
     token_enc TEXT NOT NULL,
-    updated_at REAL NOT NULL
+    updated_at DOUBLE PRECISION NOT NULL
 );
 CREATE TABLE IF NOT EXISTS logins (
     token_hash TEXT PRIMARY KEY,
     anilist_id INTEGER NOT NULL,
-    expires_at REAL NOT NULL
+    expires_at DOUBLE PRECISION NOT NULL
 );
 CREATE TABLE IF NOT EXISTS oauth_states (
     state TEXT PRIMARY KEY,
-    created_at REAL NOT NULL
+    created_at DOUBLE PRECISION NOT NULL
 );
 """
 
@@ -92,18 +93,14 @@ def profile_from_list(collection: dict, max_titles: int = 10) -> Profile:
 
 
 class AccountStore:
-    def __init__(self, path: Path, encryption_key: str, login_days: int = 30):
-        self.path = Path(path)
+    def __init__(self, db: "Database | Path | str", encryption_key: str, login_days: int = 30):
+        self.db = as_database(db)
         self.fernet = Fernet(encryption_key.encode())
         self.login_seconds = login_days * 86400
 
-    def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.path)
 
     def _init(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self._connect() as db:
-            db.executescript(SCHEMA)
+        self.db.script(SCHEMA)
 
     async def init(self) -> None:
         await asyncio.to_thread(self._init)
@@ -112,7 +109,7 @@ class AccountStore:
 
     def _new_state(self) -> str:
         state = secrets.token_urlsafe(24)
-        with self._connect() as db:
+        with self.db.connect() as db:
             db.execute("DELETE FROM oauth_states WHERE created_at < ?", (time.time() - STATE_TTL_SECONDS,))
             db.execute("INSERT INTO oauth_states (state, created_at) VALUES (?, ?)", (state, time.time()))
         return state
@@ -121,7 +118,7 @@ class AccountStore:
         return await asyncio.to_thread(self._new_state)
 
     def _use_state(self, state: str) -> bool:
-        with self._connect() as db:
+        with self.db.connect() as db:
             return db.execute(
                 "DELETE FROM oauth_states WHERE state = ? AND created_at >= ?",
                 (state, time.time() - STATE_TTL_SECONDS),
@@ -136,7 +133,7 @@ class AccountStore:
     def _sign_in(self, anilist_id: int, name: str, avatar: str | None, anilist_token: str) -> str:
         login = secrets.token_urlsafe(32)
         enc = self.fernet.encrypt(anilist_token.encode()).decode()
-        with self._connect() as db:
+        with self.db.connect() as db:
             db.execute(
                 "INSERT INTO users (anilist_id, name, avatar, token_enc, updated_at) VALUES (?, ?, ?, ?, ?) "
                 "ON CONFLICT(anilist_id) DO UPDATE SET name=excluded.name, avatar=excluded.avatar, "
@@ -152,7 +149,7 @@ class AccountStore:
         return await asyncio.to_thread(self._sign_in, anilist_id, name, avatar, anilist_token)
 
     def _viewer(self, login: str) -> Viewer | None:
-        with self._connect() as db:
+        with self.db.connect() as db:
             row = db.execute(
                 "SELECT u.anilist_id, u.name, u.avatar, u.token_enc FROM logins l "
                 "JOIN users u ON u.anilist_id = l.anilist_id WHERE l.token_hash = ? AND l.expires_at > ?",
@@ -172,7 +169,7 @@ class AccountStore:
         return await asyncio.to_thread(self._viewer, login)
 
     def _sign_out(self, login: str) -> bool:
-        with self._connect() as db:
+        with self.db.connect() as db:
             row = db.execute("SELECT anilist_id FROM logins WHERE token_hash = ?", (_hash(login),)).fetchone()
             if not row:
                 return False
@@ -188,7 +185,7 @@ class AccountStore:
 
     def _purge(self) -> int:
         """Expired logins go; users with no login left lose their stored token."""
-        with self._connect() as db:
+        with self.db.connect() as db:
             n = db.execute("DELETE FROM logins WHERE expires_at <= ?", (time.time(),)).rowcount
             db.execute("DELETE FROM users WHERE anilist_id NOT IN (SELECT anilist_id FROM logins)")
             db.execute("DELETE FROM oauth_states WHERE created_at < ?", (time.time() - STATE_TTL_SECONDS,))

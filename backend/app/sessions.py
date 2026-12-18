@@ -2,20 +2,21 @@
 
 Each browser tab sends a session_id; turns are stored so follow-ups ("shorter
 ones", "more like the second one") have context, and so already-shown titles
-are not recommended again. Uses sqlite3 in a worker thread to keep it simple.
+are not recommended again. Uses app.db (SQLite locally, Postgres in production) in a worker thread.
 """
 import asyncio
 import json
-import sqlite3
 import time
 from dataclasses import dataclass
 from pathlib import Path
 
+from app.db import Database, as_database
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS turns (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id {serial_pk},
     session_id TEXT NOT NULL,
-    created_at REAL NOT NULL,
+    created_at DOUBLE PRECISION NOT NULL,
     user_message TEXT NOT NULL,
     reply_message TEXT NOT NULL,
     recommended TEXT NOT NULL,   -- JSON [{"id":..,"title":..}]
@@ -34,22 +35,18 @@ class Turn:
 
 
 class SessionStore:
-    def __init__(self, path: Path):
-        self.path = Path(path)
+    def __init__(self, db: "Database | Path | str"):
+        self.db = as_database(db)
 
-    def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.path)
 
     def _init(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self._connect() as db:
-            db.executescript(SCHEMA)
+        self.db.script(SCHEMA.replace("{serial_pk}", self.db.serial_pk))
 
     async def init(self) -> None:
         await asyncio.to_thread(self._init)
 
     def _history(self, session_id: str, limit: int) -> list[Turn]:
-        with self._connect() as db:
+        with self.db.connect() as db:
             rows = db.execute(
                 "SELECT user_message, reply_message, recommended, intent FROM turns "
                 "WHERE session_id = ? ORDER BY id DESC LIMIT ?",
@@ -63,7 +60,7 @@ class SessionStore:
         return await asyncio.to_thread(self._history, session_id, limit)
 
     def _shown_ids(self, session_id: str) -> set[int]:
-        with self._connect() as db:
+        with self.db.connect() as db:
             rows = db.execute("SELECT recommended FROM turns WHERE session_id = ?", (session_id,)).fetchall()
         return {item["id"] for (rec,) in rows for item in json.loads(rec)}
 
@@ -71,7 +68,7 @@ class SessionStore:
         return await asyncio.to_thread(self._shown_ids, session_id)
 
     def _add(self, session_id: str, user: str, reply: str, recommended: list[dict], intent: dict | None) -> None:
-        with self._connect() as db:
+        with self.db.connect() as db:
             db.execute(
                 "INSERT INTO turns (session_id, created_at, user_message, reply_message, recommended, intent) "
                 "VALUES (?, ?, ?, ?, ?, ?)",
@@ -82,7 +79,7 @@ class SessionStore:
         await asyncio.to_thread(self._add, session_id, user, reply, recommended, intent)
 
     def _delete_before(self, cutoff: float) -> int:
-        with self._connect() as db:
+        with self.db.connect() as db:
             return db.execute("DELETE FROM turns WHERE created_at < ?", (cutoff,)).rowcount
 
     async def delete_before(self, cutoff: float) -> int:

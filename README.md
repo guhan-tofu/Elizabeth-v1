@@ -196,6 +196,19 @@ cd backend && python -m evals.feedback    # writes evals/results/feedback.md: th
                                           # thumbs-down grouped by request, ready to add to golden.json
 ```
 
+### Deploying (Vercel) and CI
+
+Production runs as two Vercel projects from this repository: `client/` (Vite, static) and `backend/` (FastAPI as a Vercel Function, see [`backend/vercel.json`](backend/vercel.json)). Vercel functions have no lasting disk and can run as several copies at once, so the backend changes how it runs there:
+
+- **Storage:** with `DATABASE_URL` set (Postgres, e.g. Neon from the Vercel Marketplace), chats, traces, the AniList cache, feedback, logins and rate limits live in Postgres. Without it, everything uses the local SQLite file as before. The code is the same; [`backend/app/db.py`](backend/app/db.py) handles the difference.
+- **Cleanup:** a daily Vercel Cron calls `/cron/retention`, authenticated with `CRON_SECRET`, instead of a background loop.
+- **Q&A:** the AniList MCP subprocess is off (`VERCEL=1`); questions are answered with web search.
+- **Limits:** rate limits are counted in Postgres so all copies share them; the "at most N at once" cap is per copy.
+
+Backend environment variables in Vercel: `OPENAI_API_KEY`, `LINKUP_API_KEY`, `DATABASE_URL` (set by the Neon integration), `CRON_SECRET`, `CORS_ORIGINS` (the frontend URL), and for sign-in `ANILIST_CLIENT_ID`, `ANILIST_CLIENT_SECRET`, `TOKEN_ENCRYPTION_KEY`, `ANILIST_REDIRECT_URI` (`https://<backend>/auth/anilist/callback`, also set on the AniList client) and `FRONTEND_URL`. Frontend: `VITE_API_URL` (the backend URL).
+
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every pull request: backend tests against SQLite **and** a real Postgres, frontend lint and build. The golden-set evals cost money, so they only run when started by hand from the Actions tab, with `OPENAI_API_KEY` and `LINKUP_API_KEY` as repository secrets.
+
 ### Configuration
 
 All backend settings are in [`backend/app/config.py`](backend/app/config.py) and can be overridden with environment variables or `backend/.env`. See [`backend/.env.example`](backend/.env.example) (model per stage, host, port, CORS origins, MCP, web search depth). The frontend reads `VITE_API_URL` (see [`client/.env.example`](client/.env.example)).

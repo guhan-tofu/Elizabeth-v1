@@ -8,11 +8,12 @@ Two uses:
   grows from real complaints instead of guesses.
 """
 import asyncio
-import sqlite3
 import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
+
+from app.db import Database, as_database
 
 Verdict = Literal["up", "down", "seen", "none"]
 
@@ -25,7 +26,7 @@ CREATE TABLE IF NOT EXISTS feedback (
     title TEXT NOT NULL,
     query TEXT,
     verdict TEXT NOT NULL,
-    created_at REAL NOT NULL,
+    created_at DOUBLE PRECISION NOT NULL,
     PRIMARY KEY (session_id, anilist_id)
 );
 CREATE INDEX IF NOT EXISTS idx_feedback_user ON feedback(anilist_user_id);
@@ -42,23 +43,19 @@ class Signals:
 
 
 class FeedbackStore:
-    def __init__(self, path: Path):
-        self.path = Path(path)
+    def __init__(self, db: "Database | Path | str"):
+        self.db = as_database(db)
 
-    def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.path)
 
     def _init(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self._connect() as db:
-            db.executescript(SCHEMA)
+        self.db.script(SCHEMA)
 
     async def init(self) -> None:
         await asyncio.to_thread(self._init)
 
     def _record(self, session_id: str, anilist_id: int, verdict: Verdict, title: str,
                 request_id: str | None, query: str | None, user_id: int | None) -> None:
-        with self._connect() as db:
+        with self.db.connect() as db:
             if verdict == "none":  # undo
                 db.execute("DELETE FROM feedback WHERE session_id = ? AND anilist_id = ?", (session_id, anilist_id))
                 return
@@ -75,7 +72,7 @@ class FeedbackStore:
         await asyncio.to_thread(self._record, session_id, anilist_id, verdict, title, request_id, query, user_id)
 
     def _signals(self, session_id: str, user_id: int | None) -> Signals:
-        with self._connect() as db:
+        with self.db.connect() as db:
             rows = db.execute(
                 "SELECT anilist_id, title, verdict FROM feedback WHERE session_id = ? "
                 "OR (anilist_user_id IS NOT NULL AND anilist_user_id = ?) ORDER BY created_at DESC",
@@ -90,7 +87,7 @@ class FeedbackStore:
         return await asyncio.to_thread(self._signals, session_id, user_id)
 
     def _delete_before(self, cutoff: float) -> int:
-        with self._connect() as db:
+        with self.db.connect() as db:
             return db.execute("DELETE FROM feedback WHERE created_at < ?", (cutoff,)).rowcount
 
     async def delete_before(self, cutoff: float) -> int:

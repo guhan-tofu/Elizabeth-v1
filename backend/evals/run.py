@@ -163,6 +163,7 @@ async def main() -> int:
     db.unlink(missing_ok=True)
     settings = get_settings().model_copy(update={
         "sessions_db_path": db, "anilist_retries": 6, "anilist_max_wait_seconds": 65,
+        "database_url": None,  # never the production database, even if DATABASE_URL is set
     })
 
     results = []

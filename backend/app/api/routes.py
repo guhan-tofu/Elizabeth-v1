@@ -1,5 +1,6 @@
 import asyncio
 import json
+import secrets
 import logging
 import uuid
 
@@ -9,6 +10,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 
 from app.api.auth import current_viewer
 from app.api.guards import Guards, Refused
+from app.retention import purge_once
 from app.models import FeedbackRequest, RecommendRequest, Reply
 from app.pipeline.run import RetrievalFailed
 from app.services.anilist import AniListError
@@ -172,7 +174,7 @@ async def feedback(body: FeedbackRequest, request: Request) -> dict:
     """Up, down or "seen it" on one pick. Down and seen hide that title from
     future picks; every vote is kept for the evals (see evals/feedback.py)."""
     state = request.app.state
-    wait = state.guards.feedback_limiter.check(state.guards.client_key(request))
+    wait = await state.guards.check_rate(state.guards.feedback_limiter, request)
     if wait is not None:
         raise HTTPException(429, "Too many clicks. Slow down a little.", headers={"Retry-After": str(wait)})
     store = state.pipeline.feedback
@@ -182,3 +184,18 @@ async def feedback(body: FeedbackRequest, request: Request) -> dict:
     await store.record(body.session_id, body.anilist_id, body.verdict, body.title, body.request_id,
                        body.query, viewer.anilist_id if viewer else None)
     return {"ok": True}
+
+
+@router.get("/cron/retention")
+async def cron_retention(request: Request) -> dict:
+    """Daily cleanup for serverless hosting, called by Vercel Cron (see vercel.json).
+    Only Vercel knows CRON_SECRET, so nobody else can trigger it."""
+    s = request.app.state.settings
+    expected = s.cron_secret.get_secret_value() if s.cron_secret else ""
+    given = request.headers.get("authorization", "")
+    if not expected or not secrets.compare_digest(given, f"Bearer {expected}"):
+        raise HTTPException(401, "Not allowed.")
+    state = request.app.state
+    counts = await purge_once(state.pipeline, s.retention_days, state.accounts, state.guards)
+    log.info("retention: deleted %s", counts)
+    return {"deleted": counts}

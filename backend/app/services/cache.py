@@ -3,21 +3,22 @@
 AniList allows each client a fixed number of requests a minute (30 when it is
 degraded), and every recommendation needs 3-4. Anime data barely changes, so
 repeat lookups ("like Food Wars", the genre list, popular titles) are served
-from here instead. Lives in the same SQLite file as sessions, so it survives
-restarts. Keys are hashes: the raw query, which can contain user text, is never
+from here instead. Lives in the shared database with sessions, so it survives
+restarts and every server instance uses it. Keys are hashes: the raw query, which can contain user text, is never
 stored.
 """
 import asyncio
 import hashlib
 import json
-import sqlite3
 import time
 from pathlib import Path
+
+from app.db import Database, as_database
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS response_cache (
     key TEXT PRIMARY KEY,
-    created_at REAL NOT NULL,
+    created_at DOUBLE PRECISION NOT NULL,
     data TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_cache_created ON response_cache(created_at);
@@ -30,25 +31,21 @@ def cache_key(*parts: object) -> str:
 
 
 class ResponseCache:
-    def __init__(self, path: Path, ttl_seconds: float):
-        self.path = Path(path)
+    def __init__(self, db: "Database | Path | str", ttl_seconds: float):
+        self.db = as_database(db)
         self.ttl = ttl_seconds
         self.hits = 0
         self.misses = 0
 
-    def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.path)
 
     def _init(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self._connect() as db:
-            db.executescript(SCHEMA)
+        self.db.script(SCHEMA)
 
     async def init(self) -> None:
         await asyncio.to_thread(self._init)
 
     def _get(self, key: str) -> dict | None:
-        with self._connect() as db:
+        with self.db.connect() as db:
             row = db.execute(
                 "SELECT data FROM response_cache WHERE key = ? AND created_at > ?", (key, time.time() - self.ttl)
             ).fetchone()
@@ -63,9 +60,10 @@ class ResponseCache:
         return value
 
     def _set(self, key: str, value: dict) -> None:
-        with self._connect() as db:
+        with self.db.connect() as db:
             db.execute(
-                "INSERT OR REPLACE INTO response_cache (key, created_at, data) VALUES (?, ?, ?)",
+                "INSERT INTO response_cache (key, created_at, data) VALUES (?, ?, ?) "
+                "ON CONFLICT (key) DO UPDATE SET created_at = excluded.created_at, data = excluded.data",
                 (key, time.time(), json.dumps(value, ensure_ascii=False)),
             )
 
@@ -73,7 +71,7 @@ class ResponseCache:
         await asyncio.to_thread(self._set, key, value)
 
     def _purge(self) -> int:
-        with self._connect() as db:
+        with self.db.connect() as db:
             return db.execute("DELETE FROM response_cache WHERE created_at <= ?", (time.time() - self.ttl,)).rowcount
 
     async def purge_expired(self) -> int:

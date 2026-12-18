@@ -155,3 +155,21 @@ def test_readiness_reports_degraded_when_anilist_is_down():
     body = r.json()
     assert body["status"] == "degraded" and body["checks"]["storage"] == "ok"
     assert body["checks"]["anilist"].startswith("failed")
+
+
+def test_cron_cleanup_needs_the_secret():
+    from types import SimpleNamespace
+
+    class Store:
+        async def delete_before(self, cutoff):
+            return 0
+
+    p = FakePipeline()
+    p.sessions, p.traces, p.feedback = Store(), None, None
+    p.anilist = SimpleNamespace(cache=None)
+    c = make_client(p, cron_secret="s3cret")
+    assert c.get("/cron/retention").status_code == 401
+    assert c.get("/cron/retention", headers={"Authorization": "Bearer wrong"}).status_code == 401
+    ok = c.get("/cron/retention", headers={"Authorization": "Bearer s3cret"})
+    assert ok.status_code == 200 and ok.json()["deleted"]["turns"] == 0
+    assert make_client(p).get("/cron/retention", headers={"Authorization": "Bearer "}).status_code == 401

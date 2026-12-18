@@ -6,8 +6,10 @@
   then get a "busy" sign instead of all failing against AniList together.
 - A daily token budget: once spent, requests are refused until midnight UTC.
 
-All in memory, for a single server process. Several processes or servers
-would need a shared store such as Redis.
+Rate limits start in memory. With a shared database (Postgres on Vercel,
+where every function instance has its own memory) `use_database` moves them
+there, so all instances count the same hits. The concurrency cap stays per
+instance: it protects that instance, not the whole service.
 """
 import asyncio
 import datetime as dt
@@ -19,6 +21,7 @@ from contextlib import asynccontextmanager
 from fastapi import Request
 
 from app.config import Settings
+from app.db import Database
 from app.tracing import TraceStore
 
 
@@ -60,6 +63,53 @@ class RateLimiter:
         return None
 
 
+class DbRateLimiter:
+    """The same sliding windows, counted in the shared database. A check is a
+    read and a write, not atomic: two instances can both let a request through
+    at the edge of a limit. Fine for abuse protection; not a billing meter."""
+
+    SCHEMA = """
+    CREATE TABLE IF NOT EXISTS rate_hits (
+        scope TEXT NOT NULL,
+        client TEXT NOT NULL,
+        at DOUBLE PRECISION NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_rate_hits ON rate_hits(scope, client, at)
+    """
+
+    def __init__(self, db: Database, scope: str, limits: list[tuple[int, float]], clock=time.time):
+        self.db = db
+        self.scope = scope
+        self.limits = [(n, w) for n, w in limits if n > 0]
+        self.clock = clock
+
+    def init(self) -> None:
+        self.db.script(self.SCHEMA)
+
+    def _check(self, key: str) -> int | None:
+        if not self.limits:
+            return None
+        now = self.clock()
+        longest = max(w for _, w in self.limits)
+        with self.db.connect() as db:
+            times = [t for (t,) in db.execute(
+                "SELECT at FROM rate_hits WHERE scope = ? AND client = ? AND at > ? ORDER BY at",
+                (self.scope, key, now - longest)).fetchall()]
+            for n, window in self.limits:
+                recent = [t for t in times if t > now - window]
+                if len(recent) >= n:
+                    return max(1, int(recent[0] + window - now) + 1)
+            db.execute("INSERT INTO rate_hits (scope, client, at) VALUES (?, ?, ?)", (self.scope, key, now))
+        return None
+
+    async def check(self, key: str) -> int | None:
+        return await asyncio.to_thread(self._check, key)
+
+    def _purge(self, before: float) -> int:
+        with self.db.connect() as db:
+            return db.execute("DELETE FROM rate_hits WHERE at < ?", (before,)).rowcount
+
+
 class Guards:
     def __init__(self, s: Settings, traces: TraceStore | None = None):
         self.s = s
@@ -69,7 +119,25 @@ class Guards:
         self.slots = asyncio.Semaphore(s.max_concurrent_requests)
         self.active = 0  # requests running or waiting; counted synchronously, unlike the semaphore
         self._budget_checked_at = 0.0
+        self.shared: list[DbRateLimiter] = []
         self._budget_used = 0
+
+    async def use_database(self, db: Database) -> None:
+        """Count rate limits in the shared database (needed when several instances run)."""
+        self.limiter = DbRateLimiter(db, "recommend", self.limiter.limits)
+        self.feedback_limiter = DbRateLimiter(db, "feedback", self.feedback_limiter.limits)
+        self.shared = [self.limiter, self.feedback_limiter]
+        await asyncio.to_thread(self.limiter.init)
+
+    async def purge_rate_hits(self) -> int:
+        """Hits older than an hour no longer count towards any limit."""
+        if not self.shared:
+            return 0
+        return await asyncio.to_thread(self.shared[0]._purge, time.time() - 3600)
+
+    async def check_rate(self, limiter, request: Request) -> int | None:
+        result = limiter.check(self.client_key(request))
+        return await result if asyncio.iscoroutine(result) else result
 
     def client_key(self, request: Request) -> str:
         if self.s.trust_forwarded_for:
@@ -91,7 +159,7 @@ class Guards:
 
     async def admit(self, request: Request) -> None:
         """Raises Refused if this request may not start."""
-        wait = self.limiter.check(self.client_key(request))
+        wait = await self.check_rate(self.limiter, request)
         if wait is not None:
             raise Refused(429, "Too many messages. Give me a minute.", retry_after=wait)
         budget = self.s.daily_token_budget

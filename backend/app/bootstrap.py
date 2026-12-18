@@ -10,6 +10,7 @@ from openai import AsyncOpenAI
 
 from app.agents.qa import QAAgent, build_mcp_server
 from app.config import Settings
+from app.db import Database
 from app.feedback import FeedbackStore
 from app.pipeline.run import Pipeline
 from app.services.anilist import AniListClient
@@ -33,7 +34,10 @@ async def build_pipeline(s: Settings, stack: AsyncExitStack) -> tuple[Pipeline, 
     # trace dashboard unless told not to. Our own traces stay in our database.
     set_tracing_disabled(not s.openai_agents_tracing)
 
-    cache = ResponseCache(s.sessions_db_path, ttl_seconds=s.anilist_cache_ttl_hours * 3600)
+    # One database (and, on Postgres, one connection pool) shared by every store.
+    db = Database(s.database_target)
+    stack.callback(db.close)
+    cache = ResponseCache(db, ttl_seconds=s.anilist_cache_ttl_hours * 3600)
     await cache.init()
     anilist = AniListClient(
         http, s.anilist_url, s.tags_path, retries=s.anilist_retries, max_wait_seconds=s.anilist_max_wait_seconds,
@@ -41,15 +45,16 @@ async def build_pipeline(s: Settings, stack: AsyncExitStack) -> tuple[Pipeline, 
     )
     await anilist.load_genres()
     web = WebSearch(s.linkup_api_key.get_secret_value(), depth=s.web_search_depth)
-    sessions = SessionStore(s.sessions_db_path)
+    sessions = SessionStore(db)
     await sessions.init()
-    traces = TraceStore(s.sessions_db_path)
+    traces = TraceStore(db)
     await traces.init()
-    feedback = FeedbackStore(s.sessions_db_path)
+    feedback = FeedbackStore(db)
     await feedback.init()
 
     mcp = None
-    if s.enable_mcp:
+    # Serverless functions can't keep a subprocess alive between requests: Q&A uses web search there.
+    if s.enable_mcp and not s.serverless:
         try:
             mcp = build_mcp_server(s.anilist_mcp_command, shlex.split(s.anilist_mcp_args))
             await stack.enter_async_context(mcp)
